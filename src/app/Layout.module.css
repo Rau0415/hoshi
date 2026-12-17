@@ -1,0 +1,29 @@
+.layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  /* Deja sitio al notch arriba y a la tab bar abajo */
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom));
+  /* Sin "fill-mode": al acabar, la animación deja de aplicarse y no crea un contexto
+     de apilamiento que dejaría las hojas emergentes por debajo de la tab bar */
+  animation: entrar var(--transition);
+}
+
+/* Transición suave al cambiar de pantalla */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

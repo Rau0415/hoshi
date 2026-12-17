@@ -1,0 +1,117 @@
+/* Estilos comunes del apartado Gym: estética de manga en tinta
+   (papel crema, negro tinta, rojo carmesí, tramas y viñetas) */
+
+/* Contenedor de todo el apartado: fondo con trama de puntos, como el papel de un manga */
+.gym {
+  min-height: 100%;
+  background-image: radial-gradient(rgb(239 230 210 / 0.05) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+
+/* Viñeta: panel oscuro con borde de tinta crema y sombra dura */
+.panel {
+  position: relative;
+  background-color: var(--color-surface);
+  /* Rayado diagonal muy suave (hatching) */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(239 230 210 / 0.025) 0 1px,
+    transparent 1px 7px
+  );
+  border: 2px solid rgb(239 230 210 / 0.85);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Viñeta de papel: crema con texto en tinta */
+.papel {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--crimson);
+}
+
+/* Trama de puntos roja en una esquina de la viñeta de papel */
+.papel::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 90px;
+  height: 90px;
+  background-image: radial-gradient(var(--crimson) 1.3px, transparent 1.6px);
+  background-size: 6px 6px;
+  /* Los puntos se desvanecen hacia el centro, como una trama de manga */
+  mask-image: radial-gradient(circle at 100% 100%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 10%, transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Cartela de texto (como los recuadros de narración de un manga) */
+.cartela {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 5px 10px 3px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--crimson);
+  transform: rotate(-1.5deg);
+  margin: 26px 0 12px;
+}
+
+/* Título con "impresión" desplazada en rojo */
+.tinta {
+  font-family: var(--font-display);
+  color: var(--paper);
+  text-shadow: 3px 3px 0 var(--crimson);
+  letter-spacing: 0.05em;
+}
+
+/* Botón de acción principal: rojo, borde de tinta y sombra dura */
+.accion {
+  width: 100%;
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  background: var(--crimson);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--paper);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Al pulsar, el botón "se hunde" en la página */
+.accion:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--paper);
+}
+
+/* Botón secundario: viñeta oscura con borde de tinta crema */
+.secundario {
+  width: 100%;
+  min-height: 52px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  background: var(--color-surface);
+  border: 2px solid rgb(239 230 210 / 0.85);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--crimson);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.secundario:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--crimson);
+}

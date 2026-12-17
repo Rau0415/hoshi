@@ -1,0 +1,49 @@
+// Barra de navegación inferior, tipo app nativa
+import { NavLink } from 'react-router-dom';
+import styles from './TabBar.module.css';
+
+// Icono de mancuerna (SVG propio, hereda el color con currentColor)
+function IconoGym() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+    </svg>
+  );
+}
+
+// Icono de engranaje para Ajustes
+function IconoAjustes() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+    </svg>
+  );
+}
+
+// Lista de apartados: para añadir uno nuevo, se añade aquí y en App.jsx.
+// Ajustes va siempre el último.
+const TABS = [
+  { to: '/gym', label: 'Gym', Icono: IconoGym, modulo: 'gym' },
+  { to: '/ajustes', label: 'Ajustes', Icono: IconoAjustes, modulo: 'ajustes' },
+];
+
+export default function TabBar() {
+  return (
+    <nav className={styles.tabbar} aria-label="Apartados">
+      {TABS.map(({ to, label, Icono, modulo }) => (
+        <NavLink
+          key={to}
+          to={to}
+          data-module={modulo}
+          className={({ isActive }) => `${styles.tab} ${isActive ? styles.active : ''}`}
+        >
+          <Icono />
+          <span className={styles.label}>{label}</span>
+        </NavLink>
+      ))}
+    </nav>
+  );
+}

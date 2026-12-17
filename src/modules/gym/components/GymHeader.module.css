@@ -1,0 +1,89 @@
+.cabecera {
+  position: relative;
+  /* Sube por debajo del notch: la imagen ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(86vw, 62vh) + var(--safe-top));
+  overflow: hidden;
+  /* Línea de tinta que cierra la viñeta por abajo */
+  border-bottom: 3px solid var(--ink);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Encuadre: los ojos y la lente con el lema "LUCK: 1%" */
+  object-position: center 30%;
+  display: block;
+  /* Entrada: la imagen "aparece" con un leve zoom */
+  animation: revelar 700ms ease-out both;
+}
+
+/* Trama de puntos en la parte baja, como el sombreado de un manga */
+.trama {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--ink) 1.4px, transparent 1.8px);
+  background-size: 6px 6px;
+  /* Empieza tarde para no tapar la lente con el lema */
+  mask-image: linear-gradient(to bottom, transparent 78%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 78%, #000 100%);
+  opacity: 0.6;
+}
+
+/* Fundido hacia el negro del fondo para que el contenido empiece limpio */
+.fundido {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 85%, var(--color-bg) 100%);
+}
+
+.titulo {
+  position: absolute;
+  left: 16px;
+  bottom: 8px;
+  font-size: 64px;
+  line-height: 1;
+  /* Contorno de tinta alrededor de las letras */
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+}
+
+/* Las imágenes elegidas por el usuario se encuadran por el centro */
+.centrada {
+  object-position: center;
+}
+
+/* Botones de cambiar/restaurar imagen, arriba a la derecha (bajo el notch) */
+.acciones {
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.boton {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper);
+  background: rgb(10 10 10 / 0.6);
+  border: 2px solid rgb(239 230 210 / 0.7);
+  border-radius: 3px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.boton:disabled {
+  opacity: 0.5;
+}
+
+@keyframes revelar {
+  from {
+    transform: scale(1.08);
+    filter: contrast(1.4) brightness(0.6);
+  }
+}

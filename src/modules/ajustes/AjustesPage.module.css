@@ -1,0 +1,38 @@
+.titulo {
+  font-size: 44px;
+}
+
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.texto {
+  font-size: 15px;
+}
+
+.boton {
+  min-height: 50px;
+}
+
+.boton:disabled {
+  opacity: 0.5;
+}
+
+.aviso {
+  font-size: 13px;
+}
+
+.mensaje {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+.error {
+  border-color: var(--accent-gym);
+  color: #f0a3a3;
+}

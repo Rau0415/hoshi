@@ -1,0 +1,138 @@
+/* Capa semitransparente: la pantalla sigue viéndose detrás */
+.capa {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* por encima de la tab bar */
+  display: flex;
+  /* Si hay muchas viñetas y no caben, la capa permite hacer scroll */
+  overflow-y: auto;
+  padding: calc(var(--safe-top) + 28px) 24px calc(var(--safe-bottom) + 28px);
+  background: rgb(0 0 0 / 0.6);
+  animation: aparecer 200ms ease-out both;
+}
+
+/* La página: papel crema con las viñetas separadas por el "blanco" del papel */
+.pagina {
+  position: relative; /* referencia para colocar la X */
+  margin: auto; /* centrada, y arriba del todo si hay scroll */
+  width: min(100%, 360px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  background: var(--paper);
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 var(--crimson);
+  transform: rotate(-1deg);
+  animation: posar 260ms ease-out both;
+}
+
+/* Viñeta: borde de tinta; se "dibuja" de izquierda a derecha */
+.vineta {
+  position: relative;
+  border: 3px solid var(--ink);
+  background-repeat: no-repeat;
+  animation: dibujar 380ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+/* Botón de cerrar: círculo de tinta en la esquina de la página */
+.cerrar {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  box-shadow: 2px 2px 0 var(--crimson);
+  animation: aparecer 300ms 400ms both;
+}
+
+.cerrar:active {
+  transform: scale(0.92);
+}
+
+/* Viñeta con un recorte de foto. El zoom y el encuadre de cada una
+   se definen en Celebracion.jsx (lista VINETAS) */
+.foto {
+  aspect-ratio: 1;
+}
+
+/* Viñeta de foto que ocupa las dos columnas */
+.ancha {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+}
+
+/* Viñeta inferior a todo el ancho con el logro */
+.logro {
+  grid-column: 1 / -1;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  background-color: var(--paper);
+  /* Trama de puntos roja que se desvanece hacia el centro */
+  background-image: radial-gradient(var(--crimson) 1.2px, transparent 1.5px);
+  background-size: 6px 6px;
+  animation-name: dibujarAbajo;
+}
+
+/* Fondo liso detrás del texto para que la trama no lo ensucie */
+.logro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--paper) 45%, transparent 85%);
+}
+
+.texto {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  text-align: center;
+  color: var(--ink);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes posar {
+  from {
+    opacity: 0;
+    transform: rotate(-1deg) translateY(16px);
+  }
+}
+
+/* "Dibujo" de la viñeta: se descubre de izquierda a derecha */
+@keyframes dibujar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* La de abajo se descubre de arriba abajo */
+@keyframes dibujarAbajo {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
