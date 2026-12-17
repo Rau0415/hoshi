@@ -12,6 +12,19 @@ function IconoGym() {
   );
 }
 
+// Icono de pantalla con un botón de reproducir y una estrella, para Anime
+function IconoAnime() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2.5" y="5" width="19" height="13" rx="2.5" />
+      <path d="M10 9l4.5 2.5L10 14z" />
+      <path d="M8 21h8" />
+      <path d="M18.5 1.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" />
+    </svg>
+  );
+}
+
 // Icono de engranaje para Ajustes
 function IconoAjustes() {
   return (
@@ -27,6 +40,7 @@ function IconoAjustes() {
 // Ajustes va siempre el último.
 const TABS = [
   { to: '/gym', label: 'Gym', Icono: IconoGym, modulo: 'gym' },
+  { to: '/anime', label: 'Anime', Icono: IconoAnime, modulo: 'anime' },
   { to: '/ajustes', label: 'Ajustes', Icono: IconoAjustes, modulo: 'ajustes' },
 ];
 

@@ -156,5 +156,49 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 ### Fase 4 — Ajustes y copia de seguridad
 - Pantalla de Ajustes con exportar e importar en JSON.
 
+### Fase 5 — Anime (ver sección 8)
+- **Esperar** a que el usuario pase las fotos de ambiente y su lista de animes antes de empezar.
+- Pestaña Anime, lista con estados, búsqueda en AniList, progreso por episodios, próximo episodio y enlace a Crunchyroll.
+- Registrar la lista de animes del usuario.
+
 ### Fases futuras
 - Nuevos apartados (Economía, Pendientes, Hábitos, Noticias…). **Se definirán con el usuario antes de construirlos**; no los empieces sin una especificación.
+
+## 8. Apartado Anime (definido el 2026-12-18, construido en la Fase 5)
+
+### 8.1 Funciones
+- **Mi lista**: los animes que sigue el usuario, con portada, título y progreso ("Ep. 7 / 12").
+  - **Estados**: Viendo, **Al día** (vista hasta lo emitido, esperando capítulos), Pendiente, Terminado, Abandonado (filtro por estado).
+  - **Una ficha por serie**, enlazada a su temporada más reciente (aunque aún no se haya estrenado), para que el próximo episodio y Crunchyroll apunten a lo último.
+  - Botón **"+1 episodio"** para avanzar el progreso; al llegar al último de una serie finalizada pasa a Terminado, y al alcanzar lo emitido de una en emisión pasa a Al día.
+  - Las series Al día con un episodio nuevo emitido salen arriba en **"Episodios por ver"**.
+  - Nota opcional por anime.
+- **Añadir anime**: buscador que consulta **AniList** y rellena solo título, portada, número de episodios y estado de emisión.
+- **Próximo episodio**: para series en emisión, mostrar cuándo sale el siguiente ("Ep. 12 en 2 días"). Se actualiza al abrir el apartado si hay conexión. Sin notificaciones push.
+- **"Ver en Crunchyroll"**: botón que abre la serie en Crunchyroll (en el iPhone abre la app). El enlace viene de los `externalLinks` de AniList (`site: "Crunchyroll"`).
+- **Sin conexión**: la lista y el progreso funcionan siempre; buscar y actualizar emisiones necesita internet.
+
+### 8.2 Integración con AniList (comprobado el 2026-12-18)
+- API GraphQL pública: `POST https://graphql.anilist.co`, sin cuenta ni clave. Permite CORS (`Access-Control-Allow-Origin: *`).
+- Campos útiles de `Media`: `id`, `title { romaji english }`, `episodes`, `status`, `coverImage { large }`, `nextAiringEpisode { episode airingAt }`, `externalLinks { site url }`.
+- Límite de peticiones (~30-90 por minuto): agrupar las actualizaciones en una sola consulta (`id_in`) y no refrescar más de una vez cada pocas horas.
+- Las portadas (CDN de AniList) permiten CORS: **descargarlas y guardarlas como Blob** para que se vean sin conexión.
+- **No** se conecta con la cuenta de Crunchyroll: no tiene API pública y las no oficiales piden la contraseña. El progreso lo apunta el usuario en Hoshi.
+
+### 8.3 Modelo de datos (Dexie, nueva versión del esquema)
+```
+animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
+// estado: viendo|aldia|pendiente|terminado|abandonado
+// además: titulo, temporada, episodios, progreso, emision (RELEASING|FINISHED|…),
+//         proximo { episodio, fecha }, crunchyrollUrl, portadaUrl, portada (Blob), nota, createdAt
+```
+- Incluirlo en la copia de seguridad (sale solo, porque `backup.js` exporta todas las tablas).
+
+### 8.4 Estilo
+- **Cielo nocturno** (elegido por el usuario; no sigue la estética manga del Gym): fondo azul noche con estrellas que parpadean, acento **azul cielo** (`--accent-anime`) con **lavanda** como segundo color, tarjetas de cristal (desenfoque) y títulos con brillo.
+- **Fotos de ambiente del usuario** en `src/modules/anime/assets/` (lista en `fotos.js`): rotan en la cabecera (una distinta cada vez que se entra) y decoran los estados vacíos.
+- La ficha de cada anime usa su portada desenfocada como fondo; el botón de Crunchyroll va en naranja.
+
+### 8.5 Lista inicial
+- Cargada en `src/modules/anime/listaInicial.json` (resuelta en AniList el 2026-12-18). Se añade sola **la primera vez** que se abre el apartado si la lista está vacía (marca `anime.listaInicial` en `settings`).
+- Vistos → Terminado (o Al día si su última temporada está en emisión o por estrenar). "Seguir viendo" → Viendo, primera temporada, episodio 0. Dropped → Abandonado.

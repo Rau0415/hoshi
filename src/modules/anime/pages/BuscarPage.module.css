@@ -1,0 +1,84 @@
+.pagina {
+  padding: 8px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.estado {
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.error {
+  color: #ff9a9a;
+  text-align: center;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resultado {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  animation: subir 350ms ease-out both;
+}
+
+.portada {
+  flex: none;
+  width: 70px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titulo {
+  font-family: var(--font-body); /* los títulos largos se leen mejor en Inter */
+  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.acciones button {
+  flex: 1;
+  padding: 0 10px;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

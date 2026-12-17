@@ -1,0 +1,183 @@
+/* Fondo con la portada desenfocada (detrás de todo el contenido) */
+.fondo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--safe-top));
+}
+
+.fondoImagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.4) brightness(0.55);
+  transform: scale(1.3);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+
+.pagina {
+  position: relative; /* por encima del fondo desenfocado */
+  padding: 8px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* El botón de volver se queda a la izquierda (no se estira) */
+.pagina > :first-child {
+  align-self: flex-start;
+}
+
+.aviso {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 24px;
+}
+
+.cabecera {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  animation: entrar 500ms ease-out both;
+}
+
+.portada {
+  flex: none;
+  width: 118px;
+  height: 168px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(160 190 255 / 0.25);
+  box-shadow:
+    0 12px 30px rgb(0 0 0 / 0.55),
+    0 0 26px rgb(142 197 255 / 0.25);
+}
+
+.datos {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titulo {
+  font-family: var(--font-body); /* los títulos largos se leen mejor en Inter */
+  letter-spacing: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.temporada {
+  font-size: 13px;
+  color: var(--anime-lavanda);
+}
+
+.emision {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.proximo {
+  font-size: 13px;
+  color: var(--accent-anime);
+}
+
+/* Estados: pastillas que pueden ocupar dos filas */
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.estado {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(160 190 255 / 0.15);
+  transition: all var(--transition-fast);
+}
+
+.estadoActivo {
+  color: #0a1030;
+  background: linear-gradient(90deg, var(--accent-anime), var(--anime-lavanda));
+  border-color: transparent;
+  box-shadow: 0 0 14px rgb(142 197 255 / 0.4);
+}
+
+.bloque {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progresoFila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progresoFila button {
+  min-width: 64px;
+}
+
+.progresoFila button:disabled {
+  opacity: 0.35;
+}
+
+.progresoTexto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progresoNumero {
+  font-size: 30px;
+}
+
+.emitidos {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.crunchy {
+  align-self: stretch;
+  /* Naranja de Crunchyroll mezclado con el degradado del apartado */
+  background: linear-gradient(90deg, #ff8a3d, #ffb36b);
+  box-shadow: 0 0 18px rgb(255 138 61 / 0.35);
+}
+
+.etiqueta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.nota {
+  resize: vertical;
+}
+
+.borrar {
+  align-self: center;
+  min-height: var(--tap-min);
+  padding: 0 16px;
+  font-size: 14px;
+  color: #ff8a8a;
+  opacity: 0.8;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

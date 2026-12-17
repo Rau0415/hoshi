@@ -1,0 +1,27 @@
+.vacio {
+  overflow: hidden;
+  animation: aparecer 500ms ease-out both;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  /* Fundido de la foto hacia el cristal de la tarjeta */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.texto {
+  padding: 4px 18px 18px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

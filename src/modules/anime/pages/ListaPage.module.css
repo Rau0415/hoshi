@@ -1,0 +1,180 @@
+.resumen {
+  margin-top: 4px;
+  color: rgb(230 236 255 / 0.85);
+  font-size: 14px;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+}
+
+.pagina {
+  padding: 12px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.anadir {
+  align-self: stretch;
+}
+
+/* Bloque de "episodios por ver" */
+.nuevos {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-color: rgb(185 167 255 / 0.4);
+  box-shadow: 0 0 24px rgb(185 167 255 / 0.18);
+}
+
+.nuevosTitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Filtros: fila de "pastillas" que se desplaza en horizontal */
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 2px 16px 6px;
+  scrollbar-width: none;
+}
+
+.filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.filtro {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(160 190 255 / 0.15);
+  transition: all var(--transition-fast);
+}
+
+.activo {
+  color: #0a1030;
+  background: linear-gradient(90deg, var(--accent-anime), var(--anime-lavanda));
+  border-color: transparent;
+  box-shadow: 0 0 14px rgb(142 197 255 / 0.4);
+}
+
+.contador {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Las tarjetas entran una tras otra */
+.lista > li {
+  animation: subir 400ms ease-out both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.enlace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.portada {
+  flex: none;
+  width: 62px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.45);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.titulo {
+  font-family: var(--font-body); /* los títulos largos se leen mejor en Inter */
+  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  /* Máximo dos líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.progreso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.proximo {
+  font-size: 12px;
+  color: var(--accent-anime);
+}
+
+/* Botón +1 a la derecha de la tarjeta */
+.mas {
+  flex: none;
+  width: 56px;
+  min-height: var(--tap-min);
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--accent-anime);
+  border-left: 1px solid rgb(160 190 255 / 0.15);
+  background: rgb(142 197 255 / 0.06);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.mas:active {
+  background: rgb(142 197 255 / 0.2);
+  transform: scale(0.95);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

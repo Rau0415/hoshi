@@ -17,6 +17,9 @@
 
   /* Acentos por apartado */
   --accent-gym: #a3181f;        /* rojo oscuro */
+  --accent-anime: #8ec5ff;      /* azul cielo */
+  --anime-lavanda: #b9a7ff;     /* lavanda, segundo color de Anime */
+  --anime-noche: #070b1c;       /* azul noche, fondo de Anime */
   --accent: var(--color-text);  /* acento por defecto si no hay apartado */
   --on-accent: var(--color-bg); /* color del texto encima del acento (oscuro sobre crema) */
 
@@ -44,4 +47,9 @@
 [data-module='gym'] {
   --accent: var(--accent-gym);
   --on-accent: var(--color-text); /* crema sobre rojo */
+}
+
+[data-module='anime'] {
+  --accent: var(--accent-anime);
+  --on-accent: #0a1030; /* azul muy oscuro sobre azul cielo */
 }

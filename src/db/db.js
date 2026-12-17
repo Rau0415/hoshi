@@ -25,3 +25,10 @@ db.version(1).stores({
 db.version(2).stores({
   workouts: '++id, &date, type, notes, createdAt',
 });
+
+// Versión 3: apartado Anime. Una ficha por serie, enlazada a su entrada de AniList.
+// Campos no indexados: titulo, temporada, episodios, progreso, emision, proximo,
+// crunchyrollUrl, portadaUrl, portada (Blob), nota, createdAt
+db.version(3).stores({
+  animes: '++id, &anilistId, estado, updatedAt',
+});
