@@ -5,7 +5,9 @@ import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { cargarDiasEntrenados, contarPorTipo } from '../data.js';
+import { cargarEjercicios } from '../marcas.js';
 import BackButton from '../../../shared/BackButton.jsx';
+import MapaCuerpo from '../components/MapaCuerpo.jsx';
 import ui from '../../../shared/ui.module.css';
 import gym from '../gym.module.css';
 import styles from './ProgressPage.module.css';
@@ -16,6 +18,7 @@ const sinAnimacion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 export default function ProgressPage() {
   const [periodo, setPeriodo] = useState('mes'); // 'mes' | 'total'
   const dias = useLiveQuery(cargarDiasEntrenados);
+  const ejercicios = useLiveQuery(cargarEjercicios);
 
   const hoy = new Date();
   const nombreMes = format(hoy, 'LLLL', { locale: es });
@@ -36,6 +39,13 @@ export default function ProgressPage() {
         <h1 className={`${ui.title} ${gym.tinta} ${styles.titulo}`}>Progreso</h1>
       </header>
 
+      {/* Mapa del cuerpo: rango de cada músculo según la marca de su ejercicio clave */}
+      <h2 className={`${gym.cartela} ${styles.primeraCartela}`}>Cuerpo</h2>
+      <div className={gym.panel}>
+        {ejercicios && <MapaCuerpo ejercicios={ejercicios} />}
+      </div>
+
+      <h2 className={gym.cartela}>Entrenos</h2>
       {/* Selector de periodo */}
       <div className={styles.periodo} role="tablist" aria-label="Periodo">
         {[

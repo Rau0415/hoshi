@@ -1,0 +1,59 @@
+.racha {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: rgb(168 230 255 / 0.35);
+}
+
+.llama {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.nucleo {
+  fill: rgb(255 255 255 / 0.25);
+}
+
+.numero {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Racha viva: llama azul que oscila con brillo */
+.activa {
+  color: #6cc4ff;
+}
+
+.activa .llama {
+  filter: drop-shadow(0 0 4px #4fb3ff) drop-shadow(0 0 10px rgb(79 179 255 / 0.6));
+  transform-origin: 50% 90%;
+  animation: oscilar 1.4s ease-in-out infinite alternate;
+}
+
+.activa .nucleo {
+  fill: #e6f7ff;
+}
+
+.activa .numero {
+  color: #e6f7ff;
+}
+
+.grande .llama {
+  width: 22px;
+  height: 22px;
+}
+
+.grande .numero {
+  font-size: 20px;
+}
+
+@keyframes oscilar {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  to {
+    transform: scale(1.06, 1.12) rotate(3deg);
+  }
+}

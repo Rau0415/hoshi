@@ -1,0 +1,169 @@
+/* Pantallas de edición del Sistema (misiones diarias y retos) */
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 12px 16px 28px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #e6f7ff;
+}
+
+.titulo {
+  font-size: 34px;
+  letter-spacing: 0.1em;
+}
+
+.campoEtiqueta {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.enviar {
+  margin-top: 16px;
+}
+
+.enviar:disabled {
+  opacity: 0.4;
+}
+
+/* Selector de dificultad: seis placas de rango */
+.rangos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.rangoOpcion {
+  min-height: 56px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.45;
+  transition: opacity var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.rangoElegido {
+  opacity: 1;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.rangoLetra {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.rangoXp {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lista {
+  list-style: none;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  color: #e6f7ff;
+  border-bottom: 1px solid rgb(110 195 255 / 0.15);
+}
+
+.fila:last-child {
+  border-bottom: none;
+}
+
+.nombre {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+}
+
+.detalle {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.fecha {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* Botón de 44 px con la casilla dentro */
+.marcar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.borrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(168 230 255 / 0.55);
+}
+
+.nota {
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* Fila de misión: todo el texto es un botón para modificarla */
+.editar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  color: inherit;
+}
+
+.editar svg {
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+/* Fila en modo edición */
+.edicion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgb(110 195 255 / 0.15);
+}
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.botones .enlace,
+.botones button:last-child {
+  width: auto;
+}
+
+.botones button:disabled {
+  opacity: 0.4;
+}

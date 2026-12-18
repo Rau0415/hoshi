@@ -1,0 +1,176 @@
+.titulo {
+  font-size: 36px;
+}
+
+/* ---------- Resumen: rango y progreso ---------- */
+
+.resumen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+}
+
+.placa {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 1;
+  color: var(--rango);
+  border: 3px solid var(--rango);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.mejor {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.barra {
+  display: block;
+  height: 8px;
+  margin-top: 8px;
+  background: rgb(239 230 210 / 0.12);
+  border: 1px solid rgb(239 230 210 / 0.3);
+  overflow: hidden;
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  background: var(--rango);
+  transition: width 500ms ease;
+}
+
+.siguiente {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.etiqueta {
+  position: relative; /* por encima de la trama de la esquina */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+}
+
+.campo {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff8ea;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  outline: none;
+}
+
+.campo:focus {
+  box-shadow: 3px 3px 0 var(--crimson);
+}
+
+.formulario button,
+.objetivoForm button {
+  position: relative;
+  z-index: 1;
+}
+
+.formulario button:disabled,
+.objetivoForm button:disabled {
+  opacity: 0.45;
+}
+
+.objetivoForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.objetivoForm .campo {
+  flex: 1;
+  color: var(--paper);
+  background: var(--color-bg);
+  border-color: rgb(239 230 210 / 0.6);
+}
+
+.objetivoForm button {
+  width: auto;
+  padding: 0 16px;
+}
+
+.unidad {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Historial ---------- */
+
+.historial {
+  list-style: none;
+  padding: 4px 12px;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-bottom: 1px dashed rgb(239 230 210 / 0.2);
+}
+
+.fila:last-child {
+  border-bottom: none;
+}
+
+.fecha {
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.valor {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--paper);
+}
+
+/* La mejor marca, en rojo */
+.top {
+  color: var(--crimson);
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.borrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}

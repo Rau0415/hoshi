@@ -5,6 +5,7 @@ import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './Layout.jsx';
 import GymPage from '../modules/gym/GymPage.jsx';
 import AnimePage from '../modules/anime/AnimePage.jsx';
+import SistemaPage from '../modules/sistema/SistemaPage.jsx';
 import AjustesPage from '../modules/ajustes/AjustesPage.jsx';
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/gym/*" element={<GymPage />} />
           <Route path="/anime/*" element={<AnimePage />} />
+          <Route path="/sistema/*" element={<SistemaPage />} />
           <Route path="/ajustes" element={<AjustesPage />} />
           {/* Cualquier otra ruta lleva a Gym (el primer apartado) */}
           <Route path="*" element={<Navigate to="/gym" replace />} />

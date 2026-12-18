@@ -1,0 +1,180 @@
+/* Sello de rango: hoja de papel con la silueta en tinta y una letra que cae como un sello */
+
+.capa {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* por encima de la tab bar */
+  display: flex;
+  overflow-y: auto;
+  padding: calc(var(--safe-top) + 28px) 24px calc(var(--safe-bottom) + 28px);
+  background: rgb(0 0 0 / 0.7);
+  animation: aparecer 200ms ease-out both;
+}
+
+.hoja {
+  position: relative;
+  margin: auto;
+  width: min(100%, 360px);
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 6px 6px 0 var(--rango);
+  animation: posar 280ms ease-out both;
+}
+
+/* Líneas de acción radiales en tinta */
+.lineas {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 45%,
+    rgb(10 10 10 / 0.14) 0deg 2deg,
+    transparent 2deg 9deg
+  );
+  animation: girar 18s linear infinite;
+}
+
+.silueta {
+  position: relative;
+  width: 62%;
+  margin: 0 auto;
+}
+
+/* Contorno de tinta y el músculo que "se enciende" */
+.silueta :global(.rbh) polygon {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* La silueta se "enciende" con el color del rango */
+.silueta :global(.rbh) {
+  animation: encender 900ms 250ms ease-out both;
+}
+
+/* La letra del rango cae desde grande y "estampa" sobre la hoja */
+.sello {
+  position: absolute;
+  top: 26%;
+  right: 8%;
+  transform: rotate(-12deg);
+}
+
+.letra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  font-family: var(--font-display);
+  font-size: 104px;
+  line-height: 1;
+  color: var(--rango);
+  -webkit-text-stroke: 3px var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 6px;
+  background: rgb(239 230 210 / 0.75);
+  box-shadow: 5px 5px 0 var(--ink);
+  animation: estampar 520ms 600ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.cartela {
+  position: relative;
+  margin-top: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  animation: aparecer 300ms 1000ms both;
+}
+
+.zona {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.texto {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.record {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--crimson);
+}
+
+/* Botón de cerrar: círculo de tinta */
+.cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  box-shadow: 2px 2px 0 var(--rango);
+}
+
+.cerrar:active {
+  transform: scale(0.92);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes posar {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-1deg);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes encender {
+  from {
+    filter: brightness(0.3);
+  }
+  60% {
+    filter: brightness(1.25) drop-shadow(0 0 8px var(--rango));
+  }
+}
+
+@keyframes estampar {
+  0% {
+    opacity: 0;
+    transform: scale(3) rotate(10deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

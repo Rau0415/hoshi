@@ -1,0 +1,269 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 14px 16px 28px;
+}
+
+/* ---------- Estado ---------- */
+
+.estado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.nivel {
+  font-family: var(--font-display);
+  font-size: 76px;
+  line-height: 0.95;
+}
+
+.rango {
+  text-align: center;
+}
+
+.placaGrande {
+  min-width: 64px;
+  height: 64px;
+  margin-top: 4px;
+  font-size: 52px;
+  border-width: 2px;
+  box-shadow: 0 0 12px currentColor, inset 0 0 12px rgb(255 255 255 / 0.08);
+}
+
+/* Barra de XP con brillo */
+.barra {
+  height: 10px;
+  margin-top: 14px;
+  background: rgb(110 195 255 / 0.12);
+  border: 1px solid rgb(110 195 255 / 0.45);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  background: linear-gradient(90deg, #1f6fd6, var(--accent-sistema), #d6f2ff);
+  box-shadow: 0 0 10px var(--accent-sistema);
+  transition: width 600ms ease;
+}
+
+.xp {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* Desglose de XP en cuatro casillas */
+.desglose {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.desglose div {
+  padding: 6px 2px;
+  text-align: center;
+  border: 1px solid rgb(110 195 255 / 0.25);
+  border-radius: 2px;
+}
+
+.desglose dt {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.desglose dd {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.1;
+  color: #e6f7ff;
+}
+
+/* ---------- Misión diaria ---------- */
+
+.llegada {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+
+.bonus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: -4px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #e6f7ff;
+}
+
+.misiones {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.mision {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+  text-align: left;
+  color: #e6f7ff;
+}
+
+.misionNombre {
+  flex: 1;
+  font-size: 17px;
+}
+
+.misionObjetivo {
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.hecha .misionNombre,
+.hecha .misionObjetivo {
+  text-shadow: 0 0 8px rgb(79 179 255 / 0.9);
+}
+
+.advertencia {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.advertencia strong {
+  color: var(--accent-sistema);
+}
+
+.completa {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  animation: encender 600ms ease-out both;
+}
+
+.botonEnlace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Estadísticas ---------- */
+
+.stats {
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid rgb(110 195 255 / 0.15);
+}
+
+.statCorto {
+  width: 38px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.statNombre {
+  flex: 1;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.statValor {
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+
+.mas {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  font-size: 22px;
+  line-height: 1;
+  color: #e6f7ff;
+  border: 1px solid var(--accent-sistema);
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgb(60 160 255 / 0.4);
+}
+
+.mas:active {
+  background: rgb(79 179 255 / 0.3);
+}
+
+.puntos {
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.puntos strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+/* ---------- Retos ---------- */
+
+.retos {
+  list-style: none;
+}
+
+.reto {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+  text-align: left;
+  color: #e6f7ff;
+  border-bottom: 1px solid rgb(110 195 255 / 0.15);
+}
+
+.retoNombre {
+  flex: 1;
+  font-size: 16px;
+}
+
+.retoXp {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-sistema);
+}
+
+@keyframes encender {
+  from {
+    opacity: 0;
+    filter: brightness(3);
+  }
+}

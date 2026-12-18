@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import CalendarPage from './pages/CalendarPage.jsx';
 import WorkoutPage from './pages/WorkoutPage.jsx';
+import MarcaPage from './pages/MarcaPage.jsx';
 import gym from './gym.module.css';
 
 // Progreso se carga solo al abrirlo: la librería de gráficas (Recharts) pesa bastante
@@ -18,6 +19,7 @@ export default function GymPage() {
           <Route index element={<CalendarPage />} />
           <Route path="dia/:fecha" element={<WorkoutPage />} />
           <Route path="progreso" element={<ProgressPage />} />
+          <Route path="marca/:id" element={<MarcaPage />} />
           <Route path="*" element={<Navigate to="/gym" replace />} />
         </Routes>
       </Suspense>

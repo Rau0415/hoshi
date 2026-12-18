@@ -32,3 +32,19 @@ db.version(2).stores({
 db.version(3).stores({
   animes: '++id, &anilistId, estado, updatedAt',
 });
+
+// Versión 4: apartado Sistema (inspirado en Solo Leveling).
+//   misiones:  plantillas de misión diaria (nombre, objetivo, borradaEn)
+//   cumplidas: una fila por misión hecha en un día; [misionId+fecha] evita duplicados
+//   retos:     misiones únicas del usuario (nombre, rango, completadoEn)
+db.version(4).stores({
+  misiones: '++id, createdAt',
+  cumplidas: '++id, &[misionId+fecha], fecha, misionId',
+  retos: '++id, createdAt',
+});
+
+// Versión 5: marcas personales del Gym (mapa del cuerpo).
+//   marcas: una fila por marca apuntada (ejercicio, valor, fecha 'YYYY-MM-DD', createdAt)
+db.version(5).stores({
+  marcas: '++id, ejercicio, fecha',
+});

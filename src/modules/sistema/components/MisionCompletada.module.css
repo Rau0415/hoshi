@@ -1,0 +1,161 @@
+.capa {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* por encima de la tab bar */
+  display: flex;
+  overflow-y: auto;
+  padding: calc(var(--safe-top) + 28px) 22px calc(var(--safe-bottom) + 28px);
+  background: rgb(0 4 12 / 0.78);
+  animation: aparecer 200ms ease-out both;
+}
+
+/* Barrido de luz azul de arriba abajo al abrirse */
+.destello {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(79 179 255 / 0.35), transparent);
+  animation: barrer 900ms ease-out both;
+}
+
+.ventana {
+  margin: auto;
+  width: min(100%, 380px);
+  text-align: center;
+  animation: desplegar 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.mensaje {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* "MISIÓN COMPLETADA": dos líneas que se encienden con un escaneo de luz */
+.titulo {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: 50px;
+  line-height: 0.95;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.titulo span {
+  animation: escanear 700ms 300ms ease-out both;
+}
+
+.titulo span + span {
+  animation-delay: 500ms;
+}
+
+.meta {
+  margin-bottom: 8px;
+}
+
+.recompensas {
+  list-style: none;
+  text-align: left;
+}
+
+/* Cada recompensa entra de una en una, como líneas de texto del Sistema */
+.recompensas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  border-bottom: 1px solid rgb(110 195 255 / 0.18);
+  animation: entrar 350ms ease-out both;
+}
+
+.recompensas span {
+  font-size: 15px;
+}
+
+.recompensas strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: #e6f7ff;
+}
+
+.pie {
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: 0.75;
+  animation: aparecer 400ms ease-out both;
+}
+
+/* X para cerrar */
+.cerrar {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #e6f7ff;
+  background: var(--sistema-fondo);
+  border: 1px solid rgb(110 195 255 / 0.8);
+  box-shadow: 0 0 10px rgb(60 160 255 / 0.5);
+}
+
+.cerrar:active {
+  transform: scale(0.92);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes barrer {
+  from {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+@keyframes desplegar {
+  from {
+    opacity: 0;
+    clip-path: inset(48% 0 48% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-30px -30px -30px -30px);
+  }
+}
+
+/* El texto se descubre de izquierda a derecha con un borde muy brillante */
+@keyframes escanear {
+  /* Margen negativo arriba y abajo: si no, se cortaría la tilde de "MISIÓN" */
+  from {
+    clip-path: inset(-30% 100% -30% 0);
+    filter: brightness(3);
+  }
+  to {
+    clip-path: inset(-30% 0 -30% 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}

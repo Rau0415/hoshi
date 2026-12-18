@@ -1,0 +1,307 @@
+/* Estilos comunes del apartado Sistema: la "ventana del Sistema" de Solo Leveling
+   (paneles azul noche translúcidos, borde luminoso, texto cian con brillo, rayas de fondo) */
+
+/* Contenedor de todo el apartado */
+.sistema {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
+  color: var(--sistema-cian);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(40 120 255 / 0.18), transparent 60%),
+    radial-gradient(ellipse at 100% 70%, rgb(40 120 255 / 0.1), transparent 50%),
+    var(--sistema-fondo);
+}
+
+/* Rayas diagonales muy suaves, como los arañazos del fondo de las ventanas */
+.sistema::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    62deg,
+    rgb(120 190 255 / 0.035) 0 1px,
+    transparent 1px 23px
+  );
+}
+
+/* Debajo de la tab bar (translúcida) también se ve el fondo del Sistema */
+:global(div[data-module='sistema']) {
+  background: var(--sistema-fondo);
+}
+
+/* Ventana del Sistema: panel con borde luminoso */
+.ventana {
+  position: relative;
+  padding: 16px 14px;
+  background: linear-gradient(180deg, rgb(8 22 48 / 0.88), rgb(3 9 22 / 0.92));
+  border: 1px solid rgb(110 195 255 / 0.65);
+  border-radius: 3px;
+  box-shadow:
+    0 0 14px rgb(60 160 255 / 0.35),
+    inset 0 0 22px rgb(60 160 255 / 0.12);
+}
+
+/* Esquinas más brillantes (arriba a la izquierda y abajo a la derecha) */
+.ventana::before,
+.ventana::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: #d6f2ff;
+  border-style: solid;
+  filter: drop-shadow(0 0 4px var(--accent-sistema));
+}
+
+.ventana::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2px 0 0 2px;
+}
+
+.ventana::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Rótulo de ventana: [!] + título en una caja, como "QUEST INFO" */
+.rotulo {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.rotuloIcono,
+.rotuloTexto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(168 230 255 / 0.6);
+  box-shadow: inset 0 0 10px rgb(60 160 255 / 0.2);
+}
+
+.rotuloIcono {
+  width: 34px;
+  font-weight: 600;
+}
+
+.rotuloIcono span {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.rotuloTexto {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* La "!" como botón: parpadea suave para que se note que se puede tocar */
+.rotuloBoton {
+  min-width: 44px;
+  width: 44px;
+  min-height: 0;
+  color: inherit;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.rotuloBoton span {
+  animation: llamar 2.4s ease-in-out infinite;
+}
+
+.rotuloBoton:active {
+  background: rgb(79 179 255 / 0.25);
+}
+
+.rotuloAbierto {
+  background: rgb(79 179 255 / 0.2);
+  box-shadow: inset 0 0 12px rgb(79 179 255 / 0.5), 0 0 8px rgb(79 179 255 / 0.5);
+}
+
+.rotuloAbierto span {
+  animation: none;
+}
+
+/* Panel de explicación desplegado bajo el rótulo */
+.ayuda {
+  margin: -6px 0 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d6f2ff;
+  background: rgb(79 179 255 / 0.08);
+  border-left: 2px solid var(--accent-sistema);
+  box-shadow: inset 0 0 14px rgb(60 160 255 / 0.12);
+  animation: desplegarAyuda 260ms ease-out both;
+}
+
+.ayuda p + p,
+.ayuda p + ul,
+.ayuda ul + p {
+  margin-top: 6px;
+}
+
+.ayuda ul {
+  padding-left: 16px;
+}
+
+.ayuda strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+@keyframes llamar {
+  50% {
+    text-shadow: 0 0 10px #4fb3ff, 0 0 20px #4fb3ff;
+  }
+}
+
+@keyframes desplegarAyuda {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Texto con brillo azul */
+.brillo {
+  color: #e6f7ff;
+  text-shadow:
+    0 0 6px rgb(79 179 255 / 0.9),
+    0 0 16px rgb(79 179 255 / 0.5);
+}
+
+/* Subtítulo centrado y subrayado doble, como "GOAL" */
+.meta {
+  display: block;
+  width: fit-content;
+  margin: 4px auto 14px;
+  padding-bottom: 3px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  border-bottom: 3px double rgb(168 230 255 / 0.8);
+}
+
+/* Botón del Sistema: borde luminoso y texto en mayúsculas */
+.boton {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e6f7ff;
+  background: rgb(30 90 180 / 0.25);
+  border: 1px solid rgb(110 195 255 / 0.7);
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgb(60 160 255 / 0.25);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.boton:active {
+  transform: scale(0.98);
+  background: rgb(30 90 180 / 0.45);
+}
+
+/* Botón discreto (texto) */
+.enlace {
+  min-height: var(--tap-min);
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-sistema);
+}
+
+/* Campo de texto del Sistema */
+.campo {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 8px 12px;
+  background: rgb(3 9 22 / 0.8);
+  border: 1px solid rgb(110 195 255 / 0.4);
+  border-radius: 3px;
+  outline: none;
+}
+
+.campo:focus {
+  border-color: var(--accent-sistema);
+  box-shadow: 0 0 8px rgb(60 160 255 / 0.4);
+}
+
+.campo::placeholder {
+  color: rgb(168 230 255 / 0.4);
+}
+
+/* Casilla cuadrada, como las de las misiones diarias */
+.casilla {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgb(168 230 255 / 0.85);
+  border-radius: 4px;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.casillaMarcada {
+  background: var(--accent-sistema);
+  border-color: #d6f2ff;
+  color: var(--sistema-fondo);
+  box-shadow: 0 0 10px var(--accent-sistema);
+}
+
+/* Placa de rango (E, D, C, B, A, S) */
+.placa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+
+/* Colores por rango: de gris (E) a dorado (S) */
+.rango-e { color: #b7c3d0; }
+.rango-d { color: #7fe0a0; }
+.rango-c { color: #7fd0ff; }
+.rango-b { color: #b59bff; }
+.rango-a { color: #ff8a8a; }
+.rango-s { color: #ffd66b; text-shadow: 0 0 8px rgb(255 214 107 / 0.7); }
+
+.vacio {
+  padding: 8px 0;
+  text-align: center;
+  font-size: 14px;
+  color: rgb(168 230 255 / 0.55);
+}

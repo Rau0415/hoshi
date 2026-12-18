@@ -23,6 +23,10 @@
   --accent-ajustes: #b6e35a;    /* verde lima (luz de la petrificación, Dr. Stone) */
   --pizarra: #161b18;           /* verde pizarra, fondo de Ajustes */
   --tiza: #eef0e8;              /* blanco tiza */
+  --accent-sistema: #4fb3ff;    /* azul eléctrico de la ventana del Sistema (Solo Leveling) */
+  --sistema-cian: #a8e6ff;      /* texto luminoso del Sistema */
+  --sistema-fondo: #03070f;     /* azul casi negro, fondo del Sistema */
+  --sistema-rojo: #ff3b4e;      /* rojo de la penalización */
   --accent: var(--color-text);  /* acento por defecto si no hay apartado */
   --on-accent: var(--color-bg); /* color del texto encima del acento (oscuro sobre crema) */
 
@@ -60,4 +64,9 @@
 [data-module='anime'] {
   --accent: var(--accent-anime);
   --on-accent: #0a1030; /* azul muy oscuro sobre azul cielo */
+}
+
+[data-module='sistema'] {
+  --accent: var(--accent-sistema);
+  --on-accent: #021022; /* azul muy oscuro sobre azul eléctrico */
 }

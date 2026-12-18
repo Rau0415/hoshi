@@ -1,0 +1,65 @@
+.cabecera {
+  position: relative;
+  /* Sube por debajo del notch: la foto ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(64vw, 42vh) + var(--safe-top));
+  overflow: hidden;
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  display: block;
+  animation: entrar 1100ms ease-out both;
+}
+
+/* Fundido hacia el fondo del Sistema */
+.fundido {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(3 7 15 / 0.45) 0%, transparent 28%),
+    linear-gradient(to bottom, transparent 45%, rgb(3 7 15 / 0.7) 75%, var(--sistema-fondo) 100%);
+}
+
+.contenido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+}
+
+.aviso {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--sistema-cian);
+  opacity: 0.85;
+  /* Aparece letra a letra, como un mensaje del Sistema */
+  animation: escribir 900ms 500ms steps(34) both;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.titulo {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+@keyframes entrar {
+  from {
+    transform: scale(1.1);
+    filter: brightness(0.3) saturate(0.4);
+  }
+}
+
+@keyframes escribir {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 100%;
+  }
+}

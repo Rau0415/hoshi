@@ -80,14 +80,30 @@ src/
    - Campo opcional de notas del entreno.
 3. **Progreso** (estadísticas por tipo)
    - Cuántas veces se ha hecho cada tipo (en el mes y en total) y una gráfica del reparto, para ver si se descuida alguno.
+   - **Mapa del cuerpo** (librería `react-body-highlighter`, MIT; inspirado en la ventana de "Equipo" de Solo Leveling): siluetas de frente y de espaldas donde cada músculo toma el color del **rango (E → S, mismos colores que el Sistema)** de su ejercicio clave. Tocar un músculo o su casilla abre la ficha del ejercicio.
+4. **Marcas personales** (`marcas.js`, pantalla `/gym/marca/:id`): un ejercicio clave por músculo con un **objetivo a largo plazo** (editable desde la app). Se apunta el **peso máximo** (aunque sea a 1 repetición) o, en dominadas y abdominales, las repeticiones seguidas. Hay historial y se puede borrar una marca.
 
-**Fuera de alcance**: ejercicios y series, rutinas, temporizador de descanso, mantener la pantalla encendida y notificaciones.
+   | Músculo | Ejercicio | Objetivo inicial |
+   |---|---|---|
+   | Pecho | Press banca | 100 kg (dato del usuario) |
+   | Espalda | Dominadas | 20 reps (dato del usuario) |
+   | Bíceps | Curl con mancuerna | 25 kg por mano |
+   | Tríceps | Cable pushdown | 60 kg |
+   | Pierna | Hack squat | 180 kg (discos, sin el carro) |
+   | Abdomen | Abdominales | 100 seguidas |
+
+   - **Rango** según el % del objetivo que marca la **última marca** (la fuerza actual, no el récord): E desde 0 · D 30 % · C 50 % · B 65 % · A 80 % · S 100 %. Si se apunta menos que antes, el rango baja y se pierde su XP. El récord se guarda aparte.
+   - Gemelos, cuádriceps, glúteos, femorales y aductores van con la pierna (hack squat).
+   - **Subir de rango** un músculo lanza el **"sello de rango"** (`SelloRango.jsx`): silueta en tinta con el músculo en el color del rango nuevo, líneas de acción y la letra cayendo como un sello. **Batir una marca** sin subir de rango lanza la página de manga "LUCK: 1%". Ambas dan XP en el Sistema.
+
+**Fuera de alcance**: registrar todos los ejercicios y series (solo las marcas de los seis ejercicios clave), rutinas, temporizador de descanso, mantener la pantalla encendida y notificaciones.
 
 ### 5.2 Modelo de datos (Dexie)
 
 ```
 workouts:  ++id, &date, type, notes, createdAt  // date 'YYYY-MM-DD', uno por día; type: push|pull|legs|upper|lower|null
-settings:  key                                   // pares clave/valor (p. ej. imagen de cabecera)
+marcas:    ++id, ejercicio, fecha                // db.version(5): valor (kg o reps), createdAt
+settings:  key                                   // pares clave/valor (imagen de cabecera, 'gym.objetivos'…)
 exercises, sets                                  // de la versión 1; ya no se usan, se conservan por compatibilidad
 ```
 
@@ -166,6 +182,12 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 - Pestaña Anime, lista con estados, búsqueda en AniList, progreso por episodios, próximo episodio y enlace a Crunchyroll.
 - Registrar la lista de animes del usuario.
 
+### Fase 6 — Sistema (ver sección 9) ✅
+- Pestaña Sistema: estado del cazador (nivel, rango, XP, stats), misiones diarias, retos y penalización.
+
+### Fase 7 — Links (por definir)
+- Apartado para guardar enlaces y verlos más tarde. **Se definirá con el usuario** antes de construirlo.
+
 ### Fases futuras
 - Nuevos apartados (Economía, Pendientes, Hábitos, Noticias…). **Se definirán con el usuario antes de construirlos**; no los empieces sin una especificación.
 
@@ -207,3 +229,41 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 ### 8.5 Lista inicial
 - Cargada en `src/modules/anime/listaInicial.json` (resuelta en AniList el 2026-12-18). Se añade sola **la primera vez** que se abre el apartado si la lista está vacía (marca `anime.listaInicial` en `settings`).
 - Vistos → Terminado (o Al día si su última temporada está en emisión o por estrenar). "Seguir viendo" → Viendo, primera temporada, episodio 0. Dropped → Abandonado.
+
+## 9. Apartado Sistema (definido y construido el 2026-12-18, Fase 6; inspirado en Solo Leveling)
+
+### 9.1 Funciones
+- **Estado del cazador**: nivel, barra de XP, **rango** (E, D, C, B, A, S) y **estadísticas** (Fuerza, Agilidad, Inteligencia, Vitalidad, Percepción).
+- **Misiones diarias**: las define el usuario (p. ej. "Leer 20 min"); se marcan cada día y se reinician a medianoche.
+- **Retos** (misiones únicas): objetivos que se pone el usuario (p. ej. "Llegar a 10 dominadas"), con un rango de dificultad (E–S) que decide su XP. Se marcan una vez como completados.
+- **Entrenos del Gym**: cada día con tipo marcado en Gym da XP automáticamente.
+- **Penalización**: si un día con misiones diarias no se completaron todas, al abrir la app (en cualquier apartado; `AvisoPenalizacion` va en el Layout) sale una ventana roja de **"Penalización"** y se pierde la racha de días completos (no se pierde XP). Solo se miran los últimos 30 días y los ya avisados no se repiten.
+- Las misiones tienen un **objetivo** opcional en texto ("100", "10km") que se muestra como `[0/100]`. Se pueden **modificar** (nombre y objetivo) tocándolas en "Editar misiones".
+- Al completar **todas** las misiones del día sale la ventana **"Misión completada"** con las recompensas: XP ganada, racha y multiplicador. Una misión nueva cuenta desde el día en que se crea; borrarla la archiva desde ese día (la XP ganada se conserva).
+- Las ventanas emergentes del Sistema (penalización, LEVEL UP, rango ascendido) **se cierran solo con la X**. La primera vez que se abre el apartado se toma el nivel actual sin avisar.
+- **Subir de nivel**: ventana de "LEVEL UP" y puntos para repartir entre las estadísticas. Al cambiar de rango, ventana de "rango ascendido".
+
+### 9.2 Números (valores iniciales, ajustables)
+- XP: misión diaria **10**; bonus por completar todas las del día **20**; día de Gym **30**; reto según rango E 50 · D 100 · C 200 · B 400 · A 700 · S 1000.
+- Marcas del Gym (cuentan en "Gym"): **25** por cada marca batida y **100** por cada rango actual de un músculo (D = 100 … S = 500).
+- **Racha de misiones** (días seguidos con todas las misiones hechas): la XP de las misiones de cada día se multiplica **+10 % por día de racha, hasta ×2** (día 1 ×1, día 2 ×1,1 … día 11 ×2). Se muestra con una **llama azul** y el número de días.
+- **Bajar de nivel** (al perder XP): se retiran los últimos puntos de estadística repartidos que ya no corresponden y sale una ventana roja de **"LEVEL DOWN"** (con el rango si también baja).
+- XP para pasar del nivel *n* al *n+1*: **100 + 20·(n−1)**.
+- Estadísticas: empiezan en 10; **3 puntos** para repartir por nivel.
+- Rango por nivel: E 1–9 · D 10–19 · C 20–34 · B 35–49 · A 50–74 · S 75+.
+- La XP total **se calcula** a partir de los registros (misiones, retos y entrenos), así desmarcar algo resta lo que dio.
+
+### 9.3 Modelo de datos (Dexie, `db.version(4)`)
+```
+misiones:   ++id, createdAt                  // plantillas: nombre, objetivo, desde ('YYYY-MM-DD'), borradaEn
+cumplidas:  ++id, &[misionId+fecha], fecha    // misión diaria hecha un día ('YYYY-MM-DD')
+retos:      ++id, completado, createdAt       // nombre, rango (e|d|c|b|a|s), completado, completadoEn
+// settings: 'sistema.stats' (puntos asignados), 'sistema.statsOrden' (orden en que se repartieron),
+//           'sistema.nivelVisto', 'sistema.ultimaPenalizacion'
+```
+
+### 9.4 Estilo
+- La **"!"** del rótulo de cada ventana (Estado, Misión diaria, Estadísticas, Retos y los formularios) es un botón que **despliega una explicación** de esa zona (`ayudas.jsx`; los números salen de las constantes, así siempre coinciden).
+- Interfaz de la **ventana del Sistema**: paneles azules translúcidos con borde luminoso, texto blanco/cian, tipografía tipo HUD. Acento azul eléctrico; rojo para la penalización.
+- Fotos del usuario en `src/modules/sistema/assets/`: `jinwoo-dagas.jpg` (cabecera), `jinwoo-sombras.jpg` (ventana de LEVEL UP), `despertar.jpg` (rango ascendido) y `estatua.jpg` (penalización, teñida de rojo).
+- Colores: `--accent-sistema` (azul eléctrico), `--sistema-cian` (texto), `--sistema-fondo`, `--sistema-rojo`.

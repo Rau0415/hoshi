@@ -1,0 +1,285 @@
+// Pantalla principal del Sistema: estado del cazador, misión diaria,
+// estadísticas y retos. Aquí también salen las ventanas de LEVEL UP / LEVEL DOWN,
+// de rango y de misión diaria completada.
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  alternarMision,
+  alternarReto,
+  ajustarStats,
+  cargarCumplidas,
+  cargarEstado,
+  cargarMisiones,
+  cargarNivelVisto,
+  cargarRetos,
+  claveHoy,
+  guardarNivelVisto,
+  rangoDeNivel,
+  PUNTOS_POR_NIVEL,
+  STATS,
+  subirStat,
+  xpReto,
+} from '../data.js';
+import Racha from '../components/Racha.jsx';
+import MisionCompletada from '../components/MisionCompletada.jsx';
+import { AYUDA_ESTADO, AYUDA_MISIONES, AYUDA_RETOS, AYUDA_STATS } from '../ayudas.jsx';
+import SistemaHeader from '../components/SistemaHeader.jsx';
+import Rotulo from '../components/Rotulo.jsx';
+import VentanaSistema from '../components/VentanaSistema.jsx';
+import sombras from '../assets/jinwoo-sombras.jpg';
+import despertar from '../assets/despertar.jpg';
+import sistema from '../sistema.module.css';
+import avisos from '../components/Avisos.module.css';
+import styles from './EstadoPage.module.css';
+
+export default function EstadoPage() {
+  const hoy = claveHoy();
+  const estado = useLiveQuery(cargarEstado);
+  const misiones = useLiveQuery(cargarMisiones);
+  const hechas = useLiveQuery(() => cargarCumplidas(hoy), [hoy]);
+  const retos = useLiveQuery(cargarRetos);
+
+  // Subida de nivel pendiente de mostrar: { desde, hasta, paso }
+  const [subida, setSubida] = useState(null);
+  // Bajada de nivel: { desde, hasta, quitados }
+  const [bajada, setBajada] = useState(null);
+  // Misión diaria recién completada: { xp, mult, racha }
+  const [completada, setCompletada] = useState(null);
+  // Mientras hay una ventana de nivel abierta no se vuelve a comprobar
+  const avisando = useRef(false);
+
+  useEffect(() => {
+    if (!estado || avisando.current) return;
+    let cancelado = false;
+    cargarNivelVisto(estado.nivel).then(async (visto) => {
+      if (cancelado) return;
+      if (estado.nivel > visto) {
+        avisando.current = true;
+        setSubida({ desde: visto, hasta: estado.nivel });
+      } else if (estado.nivel < visto) {
+        // Se ha perdido XP: se baja el nivel y se retiran los puntos que sobran
+        avisando.current = true;
+        const quitados = await ajustarStats(estado.nivel);
+        await guardarNivelVisto(estado.nivel);
+        setBajada({ desde: visto, hasta: estado.nivel, quitados });
+      }
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [estado]);
+
+  // Marca o desmarca una misión; si con ella se completan todas, sale la ventana
+  const marcarMision = async (id) => {
+    const marcando = !hechas.has(id);
+    await alternarMision(id, hoy);
+    if (marcando && misiones.every((m) => m.id === id || hechas.has(m.id))) {
+      const e = await cargarEstado();
+      setCompletada({ xp: e.xpHoy, mult: e.multiplicadorHoy, racha: e.racha, misiones: misiones.length });
+    }
+  };
+
+  const cerrarBajada = () => {
+    avisando.current = false;
+    setBajada(null);
+  };
+
+  const cerrarSubida = async () => {
+    await guardarNivelVisto(subida.hasta);
+    // Si además ha cambiado de rango, se enseña después la ventana de rango
+    const rangoNuevo = rangoDeNivel(subida.hasta);
+    if (subida.paso !== 'rango' && rangoNuevo !== rangoDeNivel(subida.desde)) {
+      setSubida({ ...subida, paso: 'rango' });
+    } else {
+      avisando.current = false;
+      setSubida(null);
+    }
+  };
+
+  if (!estado || !misiones || !hechas || !retos) return null;
+
+  const pendientes = retos.filter((r) => !r.completadoEn);
+  const completados = retos.length - pendientes.length;
+  const todasHechas = misiones.length > 0 && misiones.every((m) => hechas.has(m.id));
+  const porcentaje = Math.round((estado.xpNivel / estado.xpSiguiente) * 100);
+
+  return (
+    <>
+      <SistemaHeader />
+
+      <div className={styles.pagina}>
+        {/* ---------- Estado ---------- */}
+        <section className={sistema.ventana}>
+          <Rotulo ayuda={AYUDA_ESTADO}>Estado</Rotulo>
+          <div className={styles.estado}>
+            <div>
+              <p className={styles.etiqueta}>Nivel</p>
+              <p className={`${sistema.brillo} ${styles.nivel}`}>{estado.nivel}</p>
+            </div>
+            <div className={styles.rango}>
+              <p className={styles.etiqueta}>Rango</p>
+              <span className={`${sistema.placa} ${sistema[`rango-${estado.rango.toLowerCase()}`]} ${styles.placaGrande}`}>
+                {estado.rango}
+              </span>
+            </div>
+          </div>
+
+          <div className={styles.barra} role="progressbar" aria-valuenow={porcentaje} aria-valuemin={0} aria-valuemax={100}
+            aria-label="Experiencia del nivel">
+            <div className={styles.relleno} style={{ width: `${porcentaje}%` }} />
+          </div>
+          <p className={styles.xp}>
+            <span>XP {estado.xpNivel} / {estado.xpSiguiente}</span>
+            <span>Total {estado.xpTotal}</span>
+          </p>
+
+          <dl className={styles.desglose}>
+            <div><dt>Misiones</dt><dd>{estado.desglose.misiones}</dd></div>
+            <div><dt>Gym</dt><dd>{estado.desglose.gym}</dd></div>
+            <div><dt>Retos</dt><dd>{estado.desglose.retos}</dd></div>
+            <div><dt>Racha</dt><dd><Racha dias={estado.racha} /></dd></div>
+          </dl>
+        </section>
+
+        {/* ---------- Misión diaria ---------- */}
+        <section className={sistema.ventana}>
+          <Rotulo ayuda={AYUDA_MISIONES}>Misión diaria</Rotulo>
+          {misiones.length === 0 ? (
+            <>
+              <p className={sistema.vacio}>[Aún no tienes misiones diarias.]</p>
+              <Link to="misiones" className={`${sistema.boton} ${styles.botonEnlace}`}>Crear misiones</Link>
+            </>
+          ) : (
+            <>
+              <p className={styles.llegada}>[Misión diaria: Entrenamiento ha llegado.]</p>
+              {estado.multiplicadorHoy > 1 && (
+                <p className={styles.bonus}>
+                  <Racha dias={estado.racha} grande /> Racha activa · XP ×{estado.multiplicadorHoy.toFixed(1).replace('.', ',')}
+                </p>
+              )}
+              <span className={`${sistema.meta} ${sistema.brillo}`}>Objetivo</span>
+              <ul className={styles.misiones}>
+                {misiones.map((m) => {
+                  const hecha = hechas.has(m.id);
+                  return (
+                    <li key={m.id}>
+                      <button
+                        className={`${styles.mision} ${hecha ? styles.hecha : ''}`}
+                        onClick={() => marcarMision(m.id)}
+                        aria-pressed={hecha}
+                      >
+                        <span className={styles.misionNombre}>{m.nombre}</span>
+                        {m.objetivo && (
+                          <span className={styles.misionObjetivo}>[{hecha ? m.objetivo : 0}/{m.objetivo}]</span>
+                        )}
+                        <span className={`${sistema.casilla} ${hecha ? sistema.casillaMarcada : ''}`} aria-hidden="true">
+                          {hecha && '✓'}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {todasHechas ? (
+                <p className={`${sistema.brillo} ${styles.completa}`}>[Misión diaria completada]</p>
+              ) : (
+                <p className={styles.advertencia}>
+                  <strong>AVISO:</strong> no completar la misión diaria tendrá una penalización.
+                </p>
+              )}
+              <Link to="misiones" className={sistema.enlace}>Editar misiones</Link>
+            </>
+          )}
+        </section>
+
+        {/* ---------- Estadísticas ---------- */}
+        <section className={sistema.ventana}>
+          <Rotulo ayuda={AYUDA_STATS}>Estadísticas</Rotulo>
+          <ul className={styles.stats}>
+            {estado.stats.map((s) => (
+              <li key={s.id} className={styles.stat}>
+                <span className={`${sistema.brillo} ${styles.statCorto}`}>{s.corto}</span>
+                <span className={styles.statNombre}>{s.nombre}</span>
+                <span className={`${sistema.brillo} ${styles.statValor}`}>{s.valor}</span>
+                {estado.puntosLibres > 0 && (
+                  <button
+                    className={styles.mas}
+                    onClick={() => subirStat(s.id, estado.puntosLibres)}
+                    aria-label={`Subir ${s.nombre}`}
+                  >
+                    +
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className={styles.puntos}>
+            Puntos disponibles: <strong className={sistema.brillo}>{estado.puntosLibres}</strong>
+          </p>
+        </section>
+
+        {/* ---------- Retos ---------- */}
+        <section className={sistema.ventana}>
+          <Rotulo ayuda={AYUDA_RETOS}>Retos</Rotulo>
+          {pendientes.length === 0 ? (
+            <p className={sistema.vacio}>[No tienes retos activos.]</p>
+          ) : (
+            <ul className={styles.retos}>
+              {pendientes.map((r) => (
+                <li key={r.id}>
+                  <button className={styles.reto} onClick={() => alternarReto(r)}>
+                    <span className={`${sistema.placa} ${sistema[`rango-${r.rango}`]}`}>{r.rango.toUpperCase()}</span>
+                    <span className={styles.retoNombre}>{r.nombre}</span>
+                    <span className={styles.retoXp}>+{xpReto(r.rango)}</span>
+                    <span className={sistema.casilla} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className={styles.puntos}>Completados: {completados}</p>
+          <Link to="retos" className={sistema.enlace}>Gestionar retos</Link>
+        </section>
+      </div>
+
+      {/* ---------- Ventanas emergentes (de una en una) ---------- */}
+      {completada && <MisionCompletada {...completada} onCerrar={() => setCompletada(null)} />}
+      {!completada && bajada && (
+        <VentanaSistema tono="rojo" imagen={sombras} encuadre="50% 18%" rotulo="Aviso" onCerrar={cerrarBajada}>
+          <p className={`${sistema.brillo} ${avisos.levelUp}`}>Level down</p>
+          <p className={avisos.nivel}>Nivel {bajada.desde} → {bajada.hasta}</p>
+          {rangoDeNivel(bajada.hasta) !== rangoDeNivel(bajada.desde) && (
+            <p className={avisos.nivel}>Rango {rangoDeNivel(bajada.desde)} → {rangoDeNivel(bajada.hasta)}</p>
+          )}
+          {Object.keys(bajada.quitados).length > 0 && (
+            <p className={avisos.mensaje}>
+              Puntos retirados:{' '}
+              {STATS.filter((s) => bajada.quitados[s.id])
+                .map((s) => `${s.corto} −${bajada.quitados[s.id]}`)
+                .join(' · ')}
+            </p>
+          )}
+        </VentanaSistema>
+      )}
+      {!completada && subida && subida.paso !== 'rango' && (
+        <VentanaSistema imagen={sombras} encuadre="50% 18%" rotulo="Aviso" onCerrar={cerrarSubida}>
+          <p className={`${sistema.brillo} ${avisos.levelUp}`}>Level up!</p>
+          <p className={avisos.nivel}>Nivel {subida.desde} → {subida.hasta}</p>
+          <p className={avisos.mensaje}>
+            Tienes {(subida.hasta - subida.desde) * PUNTOS_POR_NIVEL} puntos nuevos para repartir entre tus estadísticas.
+          </p>
+        </VentanaSistema>
+      )}
+      {!completada && subida?.paso === 'rango' && (
+        <VentanaSistema imagen={despertar} encuadre="50% 55%" rotulo="Rango ascendido" onCerrar={cerrarSubida}>
+          <p className={avisos.mensaje}>[Has despertado a un nuevo rango.]</p>
+          <span className={`${sistema[`rango-${rangoDeNivel(subida.hasta).toLowerCase()}`]} ${avisos.rango}`}>
+            {rangoDeNivel(subida.hasta)}
+          </span>
+          <p className={avisos.nivel}>Cazador de rango {rangoDeNivel(subida.hasta)}</p>
+        </VentanaSistema>
+      )}
+    </>
+  );
+}

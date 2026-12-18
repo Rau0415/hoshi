@@ -2,6 +2,11 @@
   font-size: 40px;
 }
 
+/* La primera cartela, más pegada al título */
+.primeraCartela {
+  margin-top: 4px;
+}
+
 /* Selector Mes / Total: dos viñetas unidas */
 .periodo {
   display: grid;

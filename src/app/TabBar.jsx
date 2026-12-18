@@ -25,6 +25,18 @@ function IconoAnime() {
   );
 }
 
+// Icono de la ventana del Sistema: un rombo con una exclamación
+function IconoSistema() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2.5l9.5 9.5-9.5 9.5L2.5 12z" />
+      <path d="M12 7.5v5.5" />
+      <path d="M12 16.3v.2" />
+    </svg>
+  );
+}
+
 // Icono de engranaje para Ajustes
 function IconoAjustes() {
   return (
@@ -41,6 +53,7 @@ function IconoAjustes() {
 const TABS = [
   { to: '/gym', label: 'Gym', Icono: IconoGym, modulo: 'gym' },
   { to: '/anime', label: 'Anime', Icono: IconoAnime, modulo: 'anime' },
+  { to: '/sistema', label: 'Sistema', Icono: IconoSistema, modulo: 'sistema' },
   { to: '/ajustes', label: 'Ajustes', Icono: IconoAjustes, modulo: 'ajustes' },
 ];
 

@@ -1,0 +1,44 @@
+// Ventana roja de "Penalización": sale al abrir la app (en cualquier apartado)
+// si algún día anterior no se completaron todas las misiones diarias.
+// Se monta en el Layout para que aparezca nada más abrir Hoshi.
+import { useCallback, useEffect, useState } from 'react';
+import { aceptarPenalizacion, diasFallados } from '../data.js';
+import estatua from '../assets/estatua.jpg';
+import VentanaSistema from './VentanaSistema.jsx';
+import sistema from '../sistema.module.css';
+import styles from './Avisos.module.css';
+
+export default function AvisoPenalizacion() {
+  const [fallados, setFallados] = useState([]);
+
+  const comprobar = useCallback(() => {
+    diasFallados().then(setFallados).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    comprobar();
+    // Al volver a la app (p. ej. al día siguiente sin cerrarla), se comprueba otra vez
+    const alVolver = () => document.visibilityState === 'visible' && comprobar();
+    document.addEventListener('visibilitychange', alVolver);
+    return () => document.removeEventListener('visibilitychange', alVolver);
+  }, [comprobar]);
+
+  if (!fallados.length) return null;
+
+  const cerrar = async () => {
+    await aceptarPenalizacion();
+    setFallados([]);
+  };
+
+  return (
+    <VentanaSistema tono="rojo" imagen={estatua} encuadre="50% 40%" rotulo="Penalización" onCerrar={cerrar}>
+      <p className={styles.mensaje}>[No has completado la misión diaria.]</p>
+      <p className={`${sistema.brillo} ${styles.grande}`}>
+        {fallados.length === 1 ? '1 día fallado' : `${fallados.length} días fallados`}
+      </p>
+      <p className={styles.mensaje}>
+        La racha de días completos se ha perdido. Completa las misiones de hoy para empezar una nueva.
+      </p>
+    </VentanaSistema>
+  );
+}
