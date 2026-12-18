@@ -1,6 +1,6 @@
 # CLAUDE.md — Hoshi (PWA personal para iPhone)
 
-> Nombre de la app: **Hoshi** (星, "estrella" en japonés). Úsalo en el manifest (`name` y `short_name`), en el título de la página y en la UI. **Icono** (elegido por el usuario): recorte de su imagen "LUCK: 1%" (los ojos rojos y la lente), en `public/icon.png`; los tamaños se generan con `npm run icons`.
+> Nombre de la app: **Hoshi** (星, "estrella" en japonés). Úsalo en el manifest (`name` y `short_name`), en el título de la página y en la UI. **Icono** (elegido por el usuario): el ojo rojo de Senku saliendo de la piedra (recorte de `src/modules/ajustes/assets/senku-piedra.jpg`), en `public/icon.png`; los tamaños se generan con `npm run icons`.
 
 ## 1. Qué es este proyecto
 

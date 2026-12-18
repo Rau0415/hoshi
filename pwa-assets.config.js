@@ -1,5 +1,5 @@
 // Configuración para generar los iconos PNG a partir de public/icon.png
-// (recorte de la imagen "LUCK: 1%" del usuario: los ojos y la lente).
+// (recorte de senku-piedra.jpg: el ojo rojo de Senku saliendo de la piedra).
 // Uso: npm run icons
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
