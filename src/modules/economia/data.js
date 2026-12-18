@@ -2,6 +2,7 @@
 // y suscripciones (que cuentan en el gasto del mes al llegar su día de cobro).
 import { addMonths, addYears, format, getDaysInMonth, parseISO, startOfMonth, subMonths } from 'date-fns';
 import { db } from '../../db/db.js';
+import suscripcionesIniciales from './suscripcionesIniciales.json';
 
 // ---------- Formato ----------
 
@@ -75,6 +76,24 @@ export function anadirSuscripcion(nombre, importe, periodo, proximoCobro) {
 }
 
 export const borrarSuscripcion = (id) => db.suscripciones.delete(id);
+
+/**
+ * Añade las suscripciones del usuario (suscripcionesIniciales.json) la primera vez que se
+ * abre el apartado. La marca 'economia.suscripcionesIniciales' en settings evita repetirlo
+ * (así, si borra alguna, no vuelve a aparecer). Se salta las que ya existan con el mismo nombre.
+ */
+export async function cargarSuscripcionesIniciales() {
+  if (await db.settings.get('economia.suscripcionesIniciales')) return;
+  await db.transaction('rw', db.suscripciones, db.settings, async () => {
+    if (await db.settings.get('economia.suscripcionesIniciales')) return;
+    const nombres = new Set((await db.suscripciones.toArray()).map((s) => s.nombre.toLowerCase()));
+    for (const s of suscripcionesIniciales) {
+      if (nombres.has(s.nombre.toLowerCase())) continue;
+      await anadirSuscripcion(s.nombre, s.importe, s.periodo, s.proximoCobro);
+    }
+    await db.settings.put({ key: 'economia.suscripcionesIniciales', value: true });
+  });
+}
 
 export async function cargarSuscripciones() {
   const lista = await db.suscripciones.toArray();

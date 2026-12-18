@@ -332,18 +332,22 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 
 ### Logos de servicios
 - `shared/LogoServicio.jsx` dibuja el logo de un servicio (Netflix, Spotify, Crunchyroll, YouTube…) a partir de su nombre, con la librería **simple-icons** (CC0). Se usa en las suscripciones de Economía, las renovaciones y estrenos del Calendario, las canciones y playlists de Música y el botón "Ver en Crunchyroll" de Anime.
-- Las marcas que no están en simple-icons (Amazon/Prime Video, Disney+, Xbox, ChatGPT, Filmin) salen con su inicial en el color de la marca.
+- Las marcas que no están en simple-icons (Amazon/Prime Video, Disney+, Xbox, ChatGPT, Filmin) salen con su inicial en el color de la marca. Claude sí tiene logo.
 
 ## 12. Inicio (definido el 2026-12-18, Fase 9)
 - Pantalla de entrada de la app (ruta `/`): **mosaico de tarjetas**, una por apartado, con la foto de su cabecera, su nombre y un **dato vivo** (p. ej. "3/5 misiones", "2 episodios por ver", "3 cartas pendientes").
 - Sustituye a la tab bar: **no hay barra inferior**. Cada apartado lleva arriba a la izquierda un botón **☆** (`shared/BotonInicio.jsx`, puesto en `Layout.jsx`) que vuelve a Inicio. La pantalla está en `src/modules/inicio/`. Los botones de volver que quedan arriba del todo llevan un margen izquierdo de 46 px para no quedar debajo de la estrella.
 - Estilo propio de Hoshi (星): cielo nocturno con estrellas, tarjetas con el color de acento de cada apartado.
+- **Cabecera** (rediseño del 2026-12-18): fecha y botón Editar arriba; en el centro, el kanji 星 dorado con un halo que late y "HOSHI" debajo en degradado blanco-dorado (sin saludo: decisión del usuario). Estrellas que parpadean y una estrella fugaz de vez en cuando. Las tarjetas entran escalonadas y les cruza un destello del color del apartado. Todo respeta `prefers-reduced-motion`.
+- **Modo editar** (botón "Editar" / "Listo"): las tarjetas tiemblan como en el iPhone; se **pulsan y arrastran** para cambiarlas de sitio (una copia sigue al dedo), el botón **1/2** hace que ocupen una o las dos columnas (cualquier tarjeta; de serie, Sistema y Ajustes van anchas) y un ojo las oculta. Se guarda en `settings` ('inicio.orden', 'inicio.ocultos' e 'inicio.anchas'). Si queda un número impar de tarjetas pequeñas, la última se pone ancha para no dejar hueco.
+- La versión anterior de Inicio está en la etiqueta de Git **`inicio-mosaico-v1`**, por si se quiere volver a ella.
 
 ## 13. Apartado Economía (definido el 2026-12-18, Fase 10; Tensei Shitara Slime Datta Ken)
 - **Gastos**: importe en €, categoría (Comida, Súper, Transporte, Ocio, Ropa, Casa, Salud, Otros), fecha y nota opcional. Se apuntan en dos toques.
 - **Presupuesto mensual** total, con barra de lo que se lleva gastado en el mes.
 - **Gráfica por categoría** del mes y comparación con meses anteriores.
 - **Suscripciones**: nombre, importe, periodicidad (mensual o anual) y día de cobro. Total al mes y al año y próxima renovación de cada una. **Cuentan en el gasto del mes** al llegar su día de cobro.
+- **Suscripciones del usuario** (Spotify, Gym, Claude y Crunchyroll, mensuales) en `src/modules/economia/suscripcionesIniciales.json`, con la fecha de su próximo cobro. Se añaden solas **la primera vez** que se abre Economía (marca `economia.suscripcionesIniciales`), saltándose las que ya existan con el mismo nombre.
 - **Modelo de datos** (`db.version(8)`): `gastos: ++id, fecha, categoria, createdAt` (importe, nota) y `suscripciones: ++id, createdAt` (nombre, importe, periodo mes|anio, dia, mes, desde). Presupuesto en `settings` ('economia.presupuesto'). Los cobros de suscripciones no se guardan: se calculan (`cobrosDelMes` en `data.js`) y salen en los gastos con la categoría "Suscripciones".
 - **Estilo Tempest**: fondo azul noche, acento **azul Rimuru** (`--accent-economia`), cantidades en **oro** (`--economia-oro`) y paneles redondeados y translúcidos como un slime. Pestañas Gastos / Suscripciones.
 - Fotos del usuario en `src/modules/economia/assets/`: `tempest-valle.jpg` (cabecera: Rimuru sobre el tocón ante Tempest), `rimuru-perfil.jpg` (tarjeta de Inicio y sin suscripciones), `rimuru-mascara.jpg` (mes sin gastos) y `guy-pagar.jpg` (Guy Crimson, aviso de presupuesto superado).

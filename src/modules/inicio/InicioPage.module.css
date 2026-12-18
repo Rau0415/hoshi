@@ -4,28 +4,70 @@
   isolation: isolate;
   min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
   padding: 8px 16px 24px;
+  overflow-x: hidden;
 }
 
-/* Estrellas fijas de fondo, dibujadas con degradados (sin imágenes) */
+/* Cielo de fondo: nebulosa y estrellas fijas, dibujadas con degradados (sin imágenes) */
 .inicio::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   background:
     radial-gradient(1px 1px at 12% 18%, #fff9 50%, transparent),
     radial-gradient(1px 1px at 78% 9%, #fff8 50%, transparent),
-    radial-gradient(1.5px 1.5px at 55% 30%, #fffb 50%, transparent),
     radial-gradient(1px 1px at 30% 62%, #fff6 50%, transparent),
     radial-gradient(1px 1px at 88% 48%, #fff7 50%, transparent),
-    radial-gradient(1.5px 1.5px at 8% 85%, #fff9 50%, transparent),
     radial-gradient(1px 1px at 66% 78%, #fff6 50%, transparent),
-    radial-gradient(ellipse at 50% -10%, #1b2350 0%, transparent 60%),
+    radial-gradient(1px 1px at 44% 92%, #fff5 50%, transparent),
+    radial-gradient(ellipse 70% 40% at 85% -5%, #3a2a6b88 0%, transparent 70%),
+    radial-gradient(ellipse 80% 45% at 10% 0%, #1b2a6088 0%, transparent 70%),
     var(--color-bg);
 }
 
+/* Estrellas que parpadean (otra capa encima, con su propia animación) */
+.inicio::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 55% 30%, #fff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 8% 85%, #fff 50%, transparent),
+    radial-gradient(2px 2px at 92% 22%, #ffe9a8 50%, transparent),
+    radial-gradient(1.5px 1.5px at 22% 40%, #cfe0ff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 74% 64%, #fff 50%, transparent);
+  animation: parpadeo 4.5s ease-in-out infinite alternate;
+}
+
+/* Estrella fugaz: cruza el cielo cada ~11 s */
+.fugaz {
+  position: fixed;
+  top: 9%;
+  left: 70%;
+  z-index: -1;
+  width: 90px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(to left, #fff0, #fffbe0);
+  transform: rotate(-24deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: fugaz 11s ease-out 2s infinite;
+}
+
+/* ---------- Cabecera ---------- */
+
 .cabecera {
-  padding: 18px 4px 18px;
+  padding: 14px 4px 20px;
+}
+
+.lineaSuperior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .fecha {
@@ -35,25 +77,100 @@
   letter-spacing: 0.03em;
 }
 
-.titulo {
-  margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-size: 3.2rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
+/* Botón Editar / Listo: pastilla de cristal */
+.editar {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #ffffff2a;
+  border-radius: 999px;
+  background: #ffffff10;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  /* Zona táctil de 44 px aunque se vea más baja */
+  position: relative;
 }
 
-.kanji {
-  font-family: serif;
-  font-weight: 700;
-  color: #ffe27a;
-  text-shadow: 0 0 18px #ffd84a88;
+.editar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
+
+.editarActivo {
+  border-color: #ffd84a;
+  background: #ffd84a;
+  color: #1a1400;
+}
+
+/* Título centrado: el 星 encima y "HOSHI" debajo */
+.titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+
+/* El kanji 星 brilla como una estrella, con un halo que late despacio */
+.estrella {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  font-family: serif;
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffe27a;
+  text-shadow:
+    0 0 10px #ffd84acc,
+    0 0 26px #ffb84a66;
+  animation: latido 3.6s ease-in-out infinite;
+}
+
+.halo {
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd84a40 0%, #ffd84a10 45%, transparent 70%);
+  animation: halo 3.6s ease-in-out infinite;
+}
+
+.nombreApp {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  /* El espaciado deja un hueco a la derecha: se compensa para que quede centrado */
+  letter-spacing: 0.22em;
+  margin-right: -0.22em;
+  text-transform: uppercase;
+  /* Degradado del blanco al dorado, como luz de estrella */
+  background: linear-gradient(180deg, #ffffff 30%, #ffe7a3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+.ayudaEditar {
+  margin: -6px 4px 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Mosaico ---------- */
 
 .mosaico {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  /* "dense" rellena los huecos que dejan las tarjetas anchas al reordenar */
+  grid-auto-flow: dense;
   gap: 12px;
 }
 
@@ -68,13 +185,13 @@
   box-shadow: 0 6px 18px #0008, 0 0 0 0 var(--accent);
   color: var(--color-text);
   text-decoration: none;
-  animation: aparecer 420ms ease-out both;
+  animation: entrar 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .tarjeta:active {
   transform: scale(0.97);
-  box-shadow: 0 2px 8px #0008, 0 0 16px -2px var(--accent);
+  box-shadow: 0 2px 8px #0008, 0 0 18px -2px var(--accent);
 }
 
 .ancha {
@@ -88,12 +205,32 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.tarjeta:active .foto {
+  transform: scale(1.04);
 }
 
 .fundido {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, transparent 35%, #000c 100%);
+}
+
+/* Destello de luz que cruza cada tarjeta una vez al aparecer */
+.brillo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--accent) 30%, #ffffff40) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: destello 900ms ease-out both;
+  pointer-events: none;
 }
 
 .texto {
@@ -122,10 +259,111 @@
   text-shadow: 0 1px 4px #000;
 }
 
+/* ---------- Modo editar ---------- */
+
+/* Las tarjetas tiemblan un poco, como al editar la pantalla de inicio del iPhone */
+.editando .tarjeta {
+  animation: temblor 300ms ease-in-out infinite alternate;
+}
+
+.editando .tarjeta:nth-child(even) {
+  animation-delay: 150ms;
+}
+
+.editando .tarjeta:active {
+  transform: none;
+}
+
+.oculta .foto {
+  filter: grayscale(1) brightness(0.45);
+}
+
+.oculta {
+  border-style: dashed;
+}
+
+/* En modo editar la tarjeta se arrastra con el dedo: sin scroll ni selección de texto */
+.editando .tarjeta {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+
+/* Botones de la tarjeta en modo editar: ancho (izquierda) y ojo (derecha) */
+.anchoBtn,
+.ojo {
+  position: absolute;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #000a;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.ojo {
+  right: 8px;
+}
+
+/* Muestra a cuántas columnas pasará al pulsarlo (1 o 2) */
+.anchoBtn {
+  left: 8px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.ojo[aria-pressed='true'] {
+  border-color: #ffd84a;
+  color: #ffd84a;
+}
+
+/* Sitio que dejará la tarjeta que se está arrastrando */
+.editando .hueco {
+  animation: none;
+  opacity: 0.25;
+  border-style: dashed;
+}
+
+/* Copia que sigue al dedo al arrastrar */
+.fantasma {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  box-shadow: 0 18px 40px #000c, 0 0 24px -4px var(--accent);
+  pointer-events: none;
+  color: var(--color-text);
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 @keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -133,8 +371,82 @@
   }
 }
 
+@keyframes destello {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes latido {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes parpadeo {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fugaz {
+  0% {
+    opacity: 0;
+    transform: rotate(-24deg) translateX(0);
+  }
+  2% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 0;
+    transform: rotate(-24deg) translateX(-260px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-24deg) translateX(-260px);
+  }
+}
+
+@keyframes temblor {
+  from {
+    transform: rotate(-0.6deg);
+  }
+  to {
+    transform: rotate(0.6deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tarjeta {
+  .tarjeta,
+  .editando .tarjeta,
+  .brillo,
+  .estrella,
+  .halo,
+  .inicio::after {
     animation: none;
+  }
+
+  .brillo,
+  .fugaz {
+    display: none;
   }
 }

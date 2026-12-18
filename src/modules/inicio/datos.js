@@ -44,3 +44,25 @@ export async function cargarResumen() {
     ajustes: 'Copia de seguridad',
   };
 }
+
+// ---------- Orden y apartados ocultos (modo editar de Inicio) ----------
+// Se guardan en settings: 'inicio.orden' (ids en orden), 'inicio.ocultos' (ids ocultos)
+// e 'inicio.anchas' (ids de las tarjetas que ocupan las dos columnas; null = las de serie).
+
+export async function cargarDisposicion() {
+  const [orden, ocultos, anchas] = await Promise.all([
+    db.settings.get('inicio.orden'),
+    db.settings.get('inicio.ocultos'),
+    db.settings.get('inicio.anchas'),
+  ]);
+  return { orden: orden?.value ?? [], ocultos: ocultos?.value ?? [], anchas: anchas?.value ?? null };
+}
+
+/** Guarda solo lo que se pase (orden, ocultos y/o anchas). */
+export function guardarDisposicion({ orden, ocultos, anchas }) {
+  const filas = [];
+  if (orden) filas.push({ key: 'inicio.orden', value: orden });
+  if (ocultos) filas.push({ key: 'inicio.ocultos', value: ocultos });
+  if (anchas) filas.push({ key: 'inicio.anchas', value: anchas });
+  return db.settings.bulkPut(filas);
+}

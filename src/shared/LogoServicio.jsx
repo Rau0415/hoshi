@@ -4,7 +4,7 @@
 // Las marcas que no están en la colección (Amazon/Prime, Disney+…) se muestran
 // con su inicial en el color de la marca.
 import {
-  siApplemusic, siAppletv, siAudible, siCrunchyroll, siDazn, siDiscord, siDuolingo,
+  siApplemusic, siAppletv, siAudible, siClaude, siCrunchyroll, siDazn, siDiscord, siDuolingo,
   siHbomax, siIcloud, siMovistar, siNetflix, siPatreon, siPlaystation, siSpotify,
   siSteam, siTwitch, siYoutube, siYoutubemusic,
 } from 'simple-icons';
@@ -31,6 +31,7 @@ const SERVICIOS = [
   { claves: ['dazn'], icono: siDazn },
   { claves: ['steam'], icono: siSteam, color: '#c7d5e0' },
   { claves: ['patreon'], icono: siPatreon, color: '#ff424d' },
+  { claves: ['claude', 'anthropic'], icono: siClaude },
   // Sin logo en la colección: inicial con el color de la marca
   { claves: ['prime', 'amazon'], inicial: 'a', color: '#1aa1ff' },
   { claves: ['disney'], inicial: 'D', color: '#3d6bff' },
