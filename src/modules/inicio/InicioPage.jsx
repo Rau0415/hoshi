@@ -17,6 +17,7 @@ import calendario from '../calendario/assets/frieren-bosque.jpg';
 import ajustes from '../ajustes/assets/senku-pizarra.jpg';
 import { cargarResumen, cargarDisposicion, guardarDisposicion } from './datos.js';
 import { crearMisionesBase } from '../sistema/data.js';
+import { cargarSuscripcionesIniciales } from '../economia/data.js';
 import styles from './InicioPage.module.css';
 
 // Para añadir un apartado: se añade aquí (y su ruta en App.jsx).
@@ -49,8 +50,10 @@ export default function InicioPage() {
   arrastreRef.current = arrastre;
 
   // Misiones de agua y sueño: se crean solas la primera vez (también desde el Sistema)
+  // y también las suscripciones del usuario (el total de Economía sale aquí)
   useEffect(() => {
     crearMisionesBase();
+    cargarSuscripcionesIniciales();
   }, []);
 
   // Mientras se arrastra, se sigue el dedo en toda la ventana (aunque salga de la tarjeta)

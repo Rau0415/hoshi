@@ -40,7 +40,11 @@ export async function cargarResumen() {
     economia: economia.presupuesto
       ? `${formatoEuros(economia.total)} de ${formatoEuros(economia.presupuesto)}`
       : `${formatoEuros(economia.total)} este mes`,
-    calendario: proximas[0] ? `${cuentaAtras(proximas[0].fecha)}: ${proximas[0].titulo}` : 'Nada a la vista',
+    calendario: (() => {
+      // Lo más cercano entre pagos y fechas
+      const p = [...proximas.pagos, ...proximas.fechas].sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+      return p ? `${cuentaAtras(p.fecha)}: ${p.titulo}` : 'Nada a la vista';
+    })(),
     ajustes: 'Copia de seguridad',
   };
 }

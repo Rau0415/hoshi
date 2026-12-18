@@ -53,9 +53,11 @@ export function buscarServicio(nombre) {
  * - `nombre`: nombre libre del servicio; si no se conoce, se usa `alternativa`.
  * - `tamano`: lado en px. `suelto`: solo el dibujo, sin círculo (para botones).
  * - `color`: color fijo del dibujo (si no, el de la marca).
+ * - `conInicial`: si el servicio no se conoce (p. ej. "Gym"), su inicial en ese color.
  */
-export default function LogoServicio({ nombre, tamano = 40, suelto = false, alternativa = null, color: colorFijo }) {
-  const s = buscarServicio(nombre);
+export default function LogoServicio({ nombre, tamano = 40, suelto = false, alternativa = null, color: colorFijo, conInicial }) {
+  let s = buscarServicio(nombre);
+  if (!s && conInicial && nombre) s = { inicial: nombre.trim().charAt(0).toUpperCase(), color: conInicial };
   if (!s) return alternativa;
 
   const color = colorFijo ?? s.color ?? `#${s.icono?.hex}`;

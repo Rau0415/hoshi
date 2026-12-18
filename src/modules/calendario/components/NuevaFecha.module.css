@@ -33,6 +33,20 @@
   flex: 0 0 7.5em;
 }
 
+/* Día y mes del cumpleaños (se cambian tocando el calendario) */
+.diaCumple {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  color: #dfe9e2;
+}
+
+.edad {
+  margin: -2px 2px 0;
+  font-size: 13px;
+  color: rgb(223 233 226 / 0.75);
+}
+
 .casilla {
   display: flex;
   align-items: center;
@@ -51,4 +65,40 @@
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 8px;
+}
+
+/* Elegir el emoji del evento */
+.emojis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+.emoji {
+  height: 44px;
+  font-size: 22px;
+  line-height: 1;
+  border: 1px solid rgb(168 213 186 / 0.25);
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.emojiElegido {
+  border-color: var(--accent-calendario);
+  background: rgb(168 213 186 / 0.25);
+  box-shadow: 0 0 0 1px var(--accent-calendario);
+}
+
+/* Casilla para escribir otro emoji (ocupa dos huecos) */
+.emojiLibre {
+  grid-column: span 2;
+  width: 100%;
+  padding: 0 8px;
+  text-align: center;
+  color: #dfe9e2;
+  font-size: 16px;
+}
+
+.emojiLibre:not(:placeholder-shown) {
+  font-size: 22px;
 }

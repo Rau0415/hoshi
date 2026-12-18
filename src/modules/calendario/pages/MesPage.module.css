@@ -258,3 +258,37 @@
   font-size: 12px;
   color: #7f988a;
 }
+
+/* Al cambiar de mes, la rejilla entra desde el lado hacia el que se deslizó */
+.rejilla {
+  touch-action: pan-y; /* el scroll vertical sigue funcionando; el horizontal es nuestro */
+}
+
+.desdeDerecha {
+  animation: desdeDerecha 260ms ease-out;
+}
+
+.desdeIzquierda {
+  animation: desdeIzquierda 260ms ease-out;
+}
+
+@keyframes desdeDerecha {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes desdeIzquierda {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desdeDerecha,
+  .desdeIzquierda {
+    animation: none;
+  }
+}

@@ -18,21 +18,24 @@ export const TIPOS = {
 
 // ---------- Guardar y borrar ----------
 
-/** Cumpleaños: fecha 'YYYY-MM-DD'; si no se sabe el año, conAnio = false. */
-export function anadirCumple(nombre, fecha, conAnio) {
+/** Cumpleaños: el día y el mes salen de `fecha` ('YYYY-MM-DD'); `anio` de nacimiento o null. */
+export function anadirCumple(nombre, fecha, anio) {
   const f = parseISO(fecha);
   return db.fechas.add({
     tipo: 'cumple',
     nombre: nombre.trim(),
     dia: f.getDate(),
     mes: f.getMonth() + 1,
-    anio: conAnio ? f.getFullYear() : null,
+    anio: anio || null,
     createdAt: Date.now(),
   });
 }
 
-export const anadirEvento = (titulo, fecha, hora = '', nota = '') =>
-  db.fechas.add({ tipo: 'evento', titulo: titulo.trim(), fecha, hora, nota: nota.trim(), createdAt: Date.now() });
+// Emojis para elegir al apuntar un evento (también se puede escribir otro)
+export const EMOJIS_EVENTO = ['📌', '🩺', '🦷', '💊', '✈️', '🎉', '🍽️', '💼', '📚', '🎮', '🎬', '🎵', '🏋️', '⚽', '❤️', '🛒'];
+
+export const anadirEvento = (titulo, fecha, hora = '', nota = '', emoji = '📌') =>
+  db.fechas.add({ tipo: 'evento', titulo: titulo.trim(), fecha, hora, nota: nota.trim(), emoji, createdAt: Date.now() });
 
 export const borrarFecha = (id) => db.fechas.delete(id);
 
@@ -73,7 +76,7 @@ export async function cargarFechas(desde, hasta) {
   for (const e of propias.filter((f) => f.tipo === 'evento' && f.fecha >= desde && f.fecha <= hasta)) {
     lista.push({
       id: `e${e.id}`, idPropio: e.id, fecha: e.fecha, tipo: 'evento', titulo: e.titulo,
-      detalle: e.nota, hora: e.hora, borrable: true,
+      detalle: e.nota, hora: e.hora, emoji: e.emoji ?? TIPOS.evento.icono, borrable: true,
     });
   }
 
@@ -105,20 +108,25 @@ export async function cargarEntrenos(desde, hasta) {
   return new Set(w.filter((x) => x.type).map((x) => x.date));
 }
 
-/** Próximas fechas a partir de hoy (los próximos 365 días), como mucho `max`. */
+/**
+ * Lo que viene a partir de hoy (los próximos 365 días), separado en dos listas:
+ * `pagos` (el próximo cobro de cada suscripción) y `fechas` (estrenos, cumpleaños
+ * y eventos), cada una como mucho `max`.
+ */
 export async function cargarProximas(max = 12) {
   const hoy = claveHoy();
   const lista = await cargarFechas(hoy, clave(addDays(new Date(), 365)));
   // Las suscripciones solo una vez (su próximo cobro), no cada mes
   const vistas = new Set();
-  return lista
-    .filter((f) => {
-      if (f.tipo !== 'renovacion') return true;
-      if (vistas.has(f.titulo)) return false;
-      vistas.add(f.titulo);
-      return true;
-    })
-    .slice(0, max);
+  const pagos = lista.filter((f) => {
+    if (f.tipo !== 'renovacion' || vistas.has(f.titulo)) return false;
+    vistas.add(f.titulo);
+    return true;
+  });
+  return {
+    pagos: pagos.slice(0, max),
+    fechas: lista.filter((f) => f.tipo !== 'renovacion').slice(0, max),
+  };
 }
 
 /** "Hoy", "Mañana", "En 5 días" */

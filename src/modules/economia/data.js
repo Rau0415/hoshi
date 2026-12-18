@@ -83,6 +83,7 @@ export const borrarSuscripcion = (id) => db.suscripciones.delete(id);
  * (así, si borra alguna, no vuelve a aparecer). Se salta las que ya existan con el mismo nombre.
  */
 export async function cargarSuscripcionesIniciales() {
+  await corregirCrunchyroll();
   if (await db.settings.get('economia.suscripcionesIniciales')) return;
   await db.transaction('rw', db.suscripciones, db.settings, async () => {
     if (await db.settings.get('economia.suscripcionesIniciales')) return;
@@ -93,6 +94,17 @@ export async function cargarSuscripcionesIniciales() {
     }
     await db.settings.put({ key: 'economia.suscripcionesIniciales', value: true });
   });
+}
+
+/**
+ * Arreglo de una sola vez: Crunchyroll se cargó con su primer cobro el 15 de enero, pero
+ * el usuario también lo pagó el 15 de diciembre. Solo toca la que se cargó así.
+ */
+async function corregirCrunchyroll() {
+  if (await db.settings.get('economia.ajusteCrunchyroll')) return;
+  const s = await db.suscripciones.filter((x) => /crunchyroll/i.test(x.nombre) && x.desde === '2027-01-15').first();
+  if (s) await db.suscripciones.update(s.id, { desde: '2026-12-15', dia: 15, mes: 12 });
+  await db.settings.put({ key: 'economia.ajusteCrunchyroll', value: true });
 }
 
 export async function cargarSuscripciones() {

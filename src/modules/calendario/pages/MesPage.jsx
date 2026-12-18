@@ -1,6 +1,6 @@
 // Calendario: vista de mes con todas las fechas, el día elegido, las próximas
 // fechas con cuenta atrás y la lista de cumpleaños.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -25,10 +25,11 @@ const clave = (d) => format(d, 'yyyy-MM-dd');
 /** Una fila de fecha (en el día elegido o en las próximas) */
 function Fila({ f, conCuenta, onBorrar }) {
   const t = TIPOS[f.tipo];
-  const icono = <span className={styles.icono} style={{ '--color': t.color }} aria-hidden="true">{t.icono}</span>;
+  const icono = <span className={styles.icono} style={{ '--color': t.color }} aria-hidden="true">{f.emoji ?? t.icono}</span>;
   const contenido = (
     <>
-      {f.tipo === 'renovacion' ? <LogoServicio nombre={f.titulo} tamano={38} alternativa={icono} />
+      {/* Pagos: el logo del servicio o, si no tiene (p. ej. Gym), su inicial */}
+      {f.tipo === 'renovacion' ? <LogoServicio nombre={f.titulo} tamano={38} conInicial={t.color} />
         : f.tipo === 'estreno' ? <LogoServicio nombre="Crunchyroll" tamano={38} /> : icono}
       <span className={styles.texto}>
         <span className={styles.titulo}>{f.titulo}</span>
@@ -59,6 +60,9 @@ export default function MesPage() {
   const mes = params.get('mes') ?? hoy.slice(0, 7);
   const elegido = params.get('dia') ?? hoy;
   const [anadiendo, setAnadiendo] = useState(false);
+  // Dirección del último cambio de mes, para animar la rejilla (deslizar o flechas)
+  const [direccion, setDireccion] = useState(0);
+  const toque = useRef(null);
 
   // Rejilla del mes: de lunes a domingo, con los días de los meses vecinos
   const inicioMes = parseISO(`${mes}-01`);
@@ -76,8 +80,24 @@ export default function MesPage() {
 
   const ir = (cambios) => setParams({ mes, dia: elegido, ...cambios }, { replace: true });
   const cambiarMes = (delta) => {
+    setDireccion(delta);
     const nuevo = (delta > 0 ? addMonths : subMonths)(inicioMes, 1);
     ir({ mes: format(nuevo, 'yyyy-MM'), dia: clave(nuevo) === hoy.slice(0, 7) + '-01' ? hoy : clave(nuevo) });
+  };
+
+  // Deslizar el dedo a izquierda o derecha sobre el mes lo cambia
+  const alTocar = (e) => {
+    const t = e.touches[0];
+    toque.current = { x: t.clientX, y: t.clientY };
+  };
+  const alSoltar = (e) => {
+    if (!toque.current) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - toque.current.x;
+    const dy = t.clientY - toque.current.y;
+    toque.current = null;
+    // Solo si el gesto es claramente horizontal (si no, es scroll de la página)
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) cambiarMes(dx < 0 ? 1 : -1);
   };
 
   const borrar = (f) => {
@@ -116,12 +136,19 @@ export default function MesPage() {
             <h2 className={styles.nombreMes}>{format(inicioMes, 'MMMM yyyy', { locale: es })}</h2>
             <button className={styles.flecha} onClick={() => cambiarMes(1)} aria-label="Mes siguiente">›</button>
           </div>
-          <div className={styles.rejilla}>
+          <div
+            key={mes}
+            className={`${styles.rejilla} ${direccion > 0 ? styles.desdeDerecha : direccion < 0 ? styles.desdeIzquierda : ''}`}
+            onTouchStart={alTocar}
+            onTouchEnd={alSoltar}
+          >
             {DIAS_SEMANA.map((d) => <span key={d} className={styles.diaSemana}>{d}</span>)}
             {dias.map((d) => {
               const k = clave(d);
               const delDia = porDia.get(k) ?? [];
               const tipos = [...new Set(delDia.map((f) => f.tipo))];
+              // Arriba a la derecha: la tarta si hay cumpleaños; si no, el emoji del primer evento
+              const marca = tipos.includes('cumple') ? '🎂' : delDia.find((f) => f.tipo === 'evento')?.emoji;
               return (
                 <button
                   key={k}
@@ -136,9 +163,9 @@ export default function MesPage() {
                   aria-pressed={k === elegido}
                 >
                   <span className={styles.numero}>{d.getDate()}</span>
-                  {tipos.includes('cumple') && <span className={styles.tarta} aria-hidden="true">🎂</span>}
+                  {marca && <span className={styles.tarta} aria-hidden="true">{marca}</span>}
                   <span className={styles.puntos} aria-hidden="true">
-                    {tipos.filter((t) => t !== 'cumple').map((t) => (
+                    {tipos.filter((t) => t !== 'cumple' && !(t === 'evento' && marca !== '🎂')).map((t) => (
                       <span key={t} style={{ background: TIPOS[t].color }} />
                     ))}
                   </span>
@@ -178,12 +205,22 @@ export default function MesPage() {
 
         {anadiendo && <NuevaFecha fechaInicial={elegido} onHecho={alGuardar} />}
 
-        {/* ---------- Próximas fechas ---------- */}
+        {/* ---------- Próximos pagos (suscripciones) ---------- */}
+        {proximas?.pagos.length > 0 && (
+          <section className={calendario.panel}>
+            <h2 className={calendario.rotulo}>Próximos pagos</h2>
+            <ul className={styles.lista}>
+              {proximas.pagos.map((f) => <Fila key={f.id} f={f} conCuenta />)}
+            </ul>
+          </section>
+        )}
+
+        {/* ---------- Próximas fechas (estrenos, cumpleaños y eventos) ---------- */}
         <section className={calendario.panel}>
           <h2 className={calendario.rotulo}>Próximas fechas</h2>
-          {proximas?.length ? (
+          {proximas?.fechas.length ? (
             <ul className={styles.lista}>
-              {proximas.map((f) => <Fila key={f.id} f={f} conCuenta />)}
+              {proximas.fechas.map((f) => <Fila key={f.id} f={f} conCuenta />)}
             </ul>
           ) : (
             <div className={calendario.vacio}>
