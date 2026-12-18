@@ -196,7 +196,7 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 
 ### 8.4 Estilo
 - **Cielo nocturno** (elegido por el usuario; no sigue la estética manga del Gym): fondo azul noche con estrellas que parpadean, acento **azul cielo** (`--accent-anime`) con **lavanda** como segundo color, tarjetas de cristal (desenfoque) y títulos con brillo.
-- **Fotos de ambiente del usuario** en `src/modules/anime/assets/` (lista en `fotos.js`): rotan en la cabecera (una distinta cada vez que se entra) y decoran los estados vacíos.
+- **Foto de ambiente**: solo **Lucy en la luna** (`src/modules/anime/assets/lucy-luna.jpg`, elegida por el usuario; las demás se quitaron). Es la cabecera fija del apartado y decora los estados vacíos con distintos encuadres (`fotos.js`).
 - La ficha de cada anime usa su portada desenfocada como fondo; el botón de Crunchyroll va en naranja.
 
 ### 8.5 Lista inicial

@@ -146,7 +146,9 @@ export async function descargarPortadas() {
     const sinPortada = (await db.animes.toArray()).filter((a) => !a.portada && a.portadaUrl);
     for (const a of sinPortada) {
       try {
-        const r = await fetch(a.portadaUrl);
+        // no-store: si el navegador ya mostró la portada en un <img>, su copia en caché
+        // no lleva el permiso CORS y fetch fallaría; así se pide una copia nueva.
+        const r = await fetch(a.portadaUrl, { cache: 'no-store' });
         if (r.ok) await db.animes.update(a.id, { portada: await r.blob() });
       } catch {
         // sin conexión o imagen caída: se reintentará la próxima vez
