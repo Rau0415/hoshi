@@ -37,6 +37,30 @@ function IconoSistema() {
   );
 }
 
+// Icono de carta (Greed Island) para Links
+function IconoLinks() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="5" y="2.5" width="14" height="19" rx="2" />
+      <path d="M8 6h8M8 15h8M8 18h5" />
+      <path d="M9.5 9.5l2.5-1.5 2.5 1.5v2.5l-2.5 1-2.5-1z" />
+    </svg>
+  );
+}
+
+// Icono de vinilo para Música
+function IconoMusica() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 5.5a6.5 6.5 0 0 0-6.5 6.5M18.5 12a6.5 6.5 0 0 1-6.5 6.5" />
+    </svg>
+  );
+}
+
 // Icono de engranaje para Ajustes
 function IconoAjustes() {
   return (
@@ -54,6 +78,8 @@ const TABS = [
   { to: '/gym', label: 'Gym', Icono: IconoGym, modulo: 'gym' },
   { to: '/anime', label: 'Anime', Icono: IconoAnime, modulo: 'anime' },
   { to: '/sistema', label: 'Sistema', Icono: IconoSistema, modulo: 'sistema' },
+  { to: '/links', label: 'Links', Icono: IconoLinks, modulo: 'links' },
+  { to: '/musica', label: 'Música', Icono: IconoMusica, modulo: 'musica' },
   { to: '/ajustes', label: 'Ajustes', Icono: IconoAjustes, modulo: 'ajustes' },
 ];
 

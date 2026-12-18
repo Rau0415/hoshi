@@ -1,0 +1,54 @@
+.cabecera {
+  position: relative;
+  /* Sube por debajo del notch: la foto ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(70vw, 44vh) + var(--safe-top));
+  overflow: hidden;
+}
+
+/* La foto es vertical: se encuadra en el ojo de arriba, y el título queda debajo */
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+  filter: saturate(1.1) contrast(1.05);
+  animation: entrar 1200ms ease-out both;
+}
+
+.fundido {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(18 11 28 / 0.4) 0%, transparent 25%),
+    linear-gradient(to bottom, transparent 40%, rgb(18 11 28 / 0.7) 75%, #160d23 100%);
+}
+
+.contenido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+}
+
+.subtitulo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-musica);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+}
+
+.titulo {
+  font-size: 58px;
+  line-height: 1;
+}
+
+@keyframes entrar {
+  from {
+    transform: scale(1.1);
+    filter: brightness(0.4) blur(3px);
+  }
+}

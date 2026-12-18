@@ -1,0 +1,138 @@
+/* Estilos comunes del apartado Música: noche de lluvia del arco de Reze
+   (morado oscuro, gotas cayendo, verde de sus ojos, detalles de vinilo) */
+
+.musica {
+  position: relative;
+  min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
+  background:
+    radial-gradient(ellipse at 80% 0%, rgb(155 227 109 / 0.08), transparent 50%),
+    radial-gradient(ellipse at 10% 60%, rgb(140 90 220 / 0.14), transparent 55%),
+    linear-gradient(180deg, #160d23 0%, var(--musica-fondo) 60%, #0d0814 100%);
+  isolation: isolate;
+}
+
+/* Lluvia: líneas finas que caen en diagonal, fija detrás del contenido */
+.musica::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(100deg, transparent 0 49.6%, rgb(200 185 255 / 0.16) 50%, transparent 50.4%),
+    linear-gradient(100deg, transparent 0 49.7%, rgb(200 185 255 / 0.1) 50%, transparent 50.3%);
+  background-size: 37px 110px, 23px 70px;
+  animation: llover 0.9s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+
+/* Debajo de la tab bar (translúcida) también es de noche */
+:global(div[data-module='musica']) {
+  background: var(--musica-fondo);
+}
+
+/* Panel de cristal mojado */
+.panel {
+  background: rgb(40 26 60 / 0.55);
+  border: 1px solid rgb(200 185 255 / 0.18);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Botón principal: verde Reze */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 700;
+  color: #0f1a08;
+  background: var(--accent-musica);
+  border-radius: 24px;
+  box-shadow: 0 0 18px rgb(155 227 109 / 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton:disabled {
+  opacity: 0.45;
+}
+
+/* Botón secundario */
+.secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  font-weight: 600;
+  color: #ece4ff;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(200 185 255 / 0.25);
+  border-radius: 24px;
+}
+
+.secundario:active {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.secundario:disabled {
+  opacity: 0.4;
+}
+
+.peligro {
+  color: #ff9aa8;
+  border-color: rgb(255 130 150 / 0.35);
+}
+
+.campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  color: #ece4ff;
+  background: rgb(0 0 0 / 0.3);
+  border: 1px solid rgb(200 185 255 / 0.25);
+  border-radius: 24px;
+  outline: none;
+}
+
+.campo::placeholder {
+  color: #8f80ad;
+}
+
+.campo:focus {
+  border-color: var(--accent-musica);
+}
+
+/* Título tipo cartel de cine */
+.titulo {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  color: #f2ecff;
+  text-shadow: 0 0 18px rgb(155 227 109 / 0.35), 0 2px 8px rgb(0 0 0 / 0.6);
+}
+
+.muted {
+  color: #a597c2;
+  font-size: 14px;
+}
+
+@keyframes llover {
+  to {
+    background-position: -20px 110px, -12px 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .musica::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,172 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 16px) 20px calc(var(--safe-bottom) + 16px);
+  background: rgb(5 14 9 / 0.88);
+  overflow: hidden;
+  animation: aparecer 250ms ease-out both;
+}
+
+/* Rayos dorados que giran detrás de la carta */
+.rayos {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -80vmax;
+  background: repeating-conic-gradient(
+    rgb(255 214 107 / 0.18) 0deg 6deg,
+    transparent 6deg 18deg
+  );
+  mask-image: radial-gradient(circle, #000 0%, transparent 45%);
+  animation: rotar 18s linear infinite, aparecer 800ms 500ms ease-out both;
+}
+
+.contenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 300px);
+}
+
+.aviso {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  color: #cfe9c8;
+  animation: aparecer 400ms 100ms ease-out both;
+}
+
+.titulo {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  text-align: center;
+  color: #ffe08a;
+  text-shadow: 2px 2px 0 #7a5410, 0 0 20px rgb(255 214 107 / 0.6);
+  animation: golpe 500ms 200ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+/* ---------- Giro de la carta ---------- */
+
+.giro {
+  position: relative;
+  width: 210px;
+  margin: 8px 0;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  animation: voltear 900ms 450ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.anverso,
+.reverso {
+  backface-visibility: hidden;
+}
+
+.anverso {
+  /* El anverso empieza girado 180º y aparece al voltear el conjunto */
+  transform: rotateY(180deg);
+  font-size: 1.1em;
+}
+
+.anverso > * {
+  font-size: 9.5px;
+  box-shadow:
+    0 0 0 1px #c9a54a,
+    0 0 30px rgb(255 214 107 / 0.55);
+}
+
+/* Reverso: dorso de Greed Island con las iniciales G I */
+.reverso {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: #ffe08a;
+  background:
+    radial-gradient(circle, rgb(255 214 107 / 0.25), transparent 60%),
+    repeating-linear-gradient(45deg, #1a3a24 0 6px, #14301d 6px 12px);
+  border: 6px solid #f1ecdc;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #7a7465;
+}
+
+.pie {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e9f3e6;
+  animation: aparecer 400ms 1300ms ease-out both;
+}
+
+/* X para cerrar */
+.cerrar {
+  position: absolute;
+  top: -56px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #f1ecdc;
+  background: #0c1a14;
+  border: 2px solid #f1ecdc;
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 #1d5e30;
+}
+
+/* El reverso se ve hasta la mitad del giro; luego, el anverso */
+@keyframes voltear {
+  from {
+    transform: rotateY(0deg) scale(0.6);
+  }
+  45% {
+    transform: rotateY(90deg) scale(1.1);
+  }
+  to {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+@keyframes golpe {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rotar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giro {
+    animation: none;
+    transform: rotateY(180deg);
+  }
+
+  .rayos,
+  .titulo {
+    animation: none;
+  }
+}

@@ -48,3 +48,17 @@ db.version(4).stores({
 db.version(5).stores({
   marcas: '++id, ejercicio, fecha',
 });
+
+// Versión 6: apartado Links (cartas de Greed Island).
+//   links: url, titulo, descripcion, imagen, categoria, dominio, vistaEn
+//   numero: número de carta, único y que no se reutiliza
+db.version(6).stores({
+  links: '++id, &numero, estado, createdAt',
+});
+
+// Versión 7: apartado Música (canciones y playlists guardadas por link).
+//   canciones: url, titulo, artista, portada, plataforma, escuchadaEn
+//   tipo: cancion|playlist · estado: pendiente|escuchada (las playlists no tienen estado)
+db.version(7).stores({
+  canciones: '++id, tipo, estado, createdAt',
+});

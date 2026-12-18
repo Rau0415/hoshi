@@ -1,0 +1,157 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 12px 16px 28px;
+}
+
+.contador {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9f3e6;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.7);
+}
+
+.enlaceLibro {
+  color: var(--accent-links);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Nueva carta ---------- */
+
+.nuevo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 14px 14px;
+}
+
+.nuevoTitulo {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pegar {
+  width: 100%;
+  font-size: 17px;
+}
+
+.manual {
+  display: flex;
+  gap: 8px;
+}
+
+.manual input {
+  flex: 1;
+  min-width: 0;
+}
+
+.manual button {
+  color: #1a1a1a;
+  border-color: #7a7465;
+  background: transparent;
+}
+
+.manual button:disabled {
+  opacity: 0.4;
+}
+
+.aviso {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #1d5e30;
+  animation: aparecer 250ms ease-out both;
+}
+
+.avisoError {
+  color: #a3181f;
+}
+
+/* ---------- Filtros ---------- */
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 0 16px;
+}
+
+.filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.filtro {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9f3e6;
+  border: 1.5px solid color-mix(in srgb, var(--color) 70%, transparent);
+  border-radius: 20px;
+}
+
+.filtroActivo {
+  color: #0c1a14;
+  background: var(--color);
+  border-color: var(--color);
+}
+
+/* ---------- Cartas ---------- */
+
+.cartas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.cartas li {
+  animation: repartir 360ms ease-out both;
+}
+
+/* Las cartas entran una tras otra, como si se repartieran */
+.cartas li:nth-child(2) { animation-delay: 50ms; }
+.cartas li:nth-child(3) { animation-delay: 100ms; }
+.cartas li:nth-child(4) { animation-delay: 150ms; }
+.cartas li:nth-child(5) { animation-delay: 200ms; }
+.cartas li:nth-child(6) { animation-delay: 250ms; }
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 16px;
+  text-align: center;
+  color: #a9bba6;
+}
+
+.vacio img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #f1ecdc;
+  box-shadow: 0 0 0 2px #7a7465, 0 8px 20px rgb(0 0 0 / 0.4);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes repartir {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-3deg);
+  }
+}

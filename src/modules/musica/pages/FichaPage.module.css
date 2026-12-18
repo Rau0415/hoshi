@@ -1,0 +1,91 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 16px 32px;
+}
+
+.volver {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-musica);
+}
+
+.portada {
+  display: flex;
+  justify-content: center;
+  /* El vinilo asoma a la derecha: se compensa para que el conjunto quede centrado */
+  padding: 6px 0 10px 50px;
+  animation: entrar 500ms ease-out both;
+}
+
+.portada:has(> div:only-child:not([class*='conVinilo'])) {
+  padding-left: 0;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.titulo {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.artista {
+  font-size: 15px;
+  color: #a597c2;
+}
+
+.abrir {
+  width: 100%;
+  font-size: 17px;
+}
+
+.escuchada {
+  color: var(--accent-musica);
+  border-color: rgb(155 227 109 / 0.45);
+}
+
+.editar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+}
+
+.fila > * {
+  flex: 1;
+}
+
+.reproductor {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.3);
+}
+
+.url {
+  font-size: 12px;
+  color: #7f7199;
+  word-break: break-all;
+  text-align: center;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}

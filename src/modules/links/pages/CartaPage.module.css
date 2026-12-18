@@ -1,0 +1,83 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 16px 32px;
+}
+
+.volver {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-links);
+}
+
+.carta {
+  margin-bottom: 6px;
+  animation: girar 500ms ease-out both;
+}
+
+.abrir {
+  width: 100%;
+  font-size: 17px;
+}
+
+.conseguir {
+  color: #ffe08a;
+  border-color: rgb(255 224 138 / 0.4);
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+}
+
+.fila > * {
+  flex: 1;
+}
+
+.editar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.categoria {
+  min-height: 38px;
+  padding: 0 13px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9f3e6;
+  border: 1.5px solid color-mix(in srgb, var(--color) 70%, transparent);
+  border-radius: 20px;
+}
+
+.categoriaActiva {
+  color: #0c1a14;
+  background: var(--color);
+  border-color: var(--color);
+}
+
+.url {
+  font-size: 12px;
+  color: #8fa48c;
+  word-break: break-all;
+  text-align: center;
+}
+
+/* La carta entra girando, como si se diera la vuelta */
+@keyframes girar {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-70deg) scale(0.9);
+  }
+}

@@ -1,0 +1,52 @@
+.cabecera {
+  position: relative;
+  /* Sube por debajo del notch: la foto ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(66vw, 42vh) + var(--safe-top));
+  overflow: hidden;
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: entrar 1000ms ease-out both;
+}
+
+/* Fundido hacia el verde del bosque */
+.fundido {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(12 26 20 / 0.35) 0%, transparent 25%),
+    linear-gradient(to bottom, transparent 45%, rgb(12 26 20 / 0.6) 75%, #0c1a14 100%);
+}
+
+.contenido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+}
+
+.subtitulo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #cfe9c8;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.7);
+}
+
+.titulo {
+  font-size: 56px;
+  line-height: 1;
+}
+
+@keyframes entrar {
+  from {
+    transform: scale(1.08);
+    filter: brightness(0.5);
+  }
+}

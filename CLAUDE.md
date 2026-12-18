@@ -185,8 +185,11 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 ### Fase 6 — Sistema (ver sección 9) ✅
 - Pestaña Sistema: estado del cazador (nivel, rango, XP, stats), misiones diarias, retos y penalización.
 
-### Fase 7 — Links (por definir)
-- Apartado para guardar enlaces y verlos más tarde. **Se definirá con el usuario** antes de construirlo.
+### Fase 7 — Links (ver sección 10)
+- Apartado para guardar enlaces y verlos más tarde, con las cartas de Greed Island (Hunter x Hunter).
+
+### Fase 8 — Música (ver sección 11)
+- Apartado para guardar canciones y playlists, con el ambiente de Reze (Chainsaw Man).
 
 ### Fases futuras
 - Nuevos apartados (Economía, Pendientes, Hábitos, Noticias…). **Se definirán con el usuario antes de construirlos**; no los empieces sin una especificación.
@@ -267,3 +270,46 @@ retos:      ++id, completado, createdAt       // nombre, rango (e|d|c|b|a|s), co
 - Interfaz de la **ventana del Sistema**: paneles azules translúcidos con borde luminoso, texto blanco/cian, tipografía tipo HUD. Acento azul eléctrico; rojo para la penalización.
 - Fotos del usuario en `src/modules/sistema/assets/`: `jinwoo-dagas.jpg` (cabecera), `jinwoo-sombras.jpg` (ventana de LEVEL UP), `despertar.jpg` (rango ascendido) y `estatua.jpg` (penalización, teñida de rojo).
 - Colores: `--accent-sistema` (azul eléctrico), `--sistema-cian` (texto), `--sistema-fondo`, `--sistema-rojo`.
+
+## 10. Apartado Links (definido el 2026-12-18, Fase 7; Hunter x Hunter)
+
+### 10.1 Funciones
+- **Guardar un link**: el usuario lo **pega** (el iPhone no deja que una PWA salga en el menú Compartir). Botón "Pegar" que lee el portapapeles y campo para pegarlo a mano.
+- **Título y miniatura automáticos**: primero **noembed** (`https://noembed.com/embed?url=…`; YouTube, TikTok, X, Vimeo…) y, si no lo reconoce, **microlink** (`https://api.microlink.io/?url=…`; cualquier web, **límite gratuito de ~5 consultas al día**). Ambos permiten CORS. La carta se guarda al momento con el dominio como título y se completa cuando llegan los datos; sin conexión o si fallan, se queda así y el título se puede editar.
+- **Categoría automática** según el dominio: Vídeo, TikTok, Red social, **Wish list** (un producto concreto de una tienda), **Tiendas** (la portada de una tienda), Anime y Web (el resto). Se puede cambiar a mano en la ficha de la carta. La música va en su propio apartado (sección 11).
+- **Cartas pendientes**: cada link es una **carta de Greed Island** numerada (el número no se reutiliza), con su miniatura, título, categoría y web. Filtro por categoría. Tocar una carta la abre en grande: abrir el link, editar el título, marcar como vista o borrar.
+- **El Libro**: al marcarla como vista, la carta pasa al Libro (colección de cartas conseguidas), con una animación de "carta conseguida". Desde el Libro se puede volver a abrir, devolver a pendientes o borrar.
+
+### 10.2 Modelo de datos (Dexie, `db.version(6)`)
+```
+links: ++id, &numero, estado, createdAt   // estado: pendiente|vista
+// además: url, titulo, descripcion, imagen (URL de la miniatura), categoria, dominio, vistaEn
+```
+
+### 10.3 Estilo
+- Diseño de las **cartas de Greed Island**: marco negro, cabecera con el número, el nombre y el código de categoría en cajas color papel, ilustración en el centro y caja de texto inferior con un borde de textura del color de la categoría.
+- Fondo verde bosque y cielo (la isla), acento **verde** de Gon (`--accent-links`).
+- Fotos del usuario en `src/modules/links/assets/`: `gon-pescando.jpg` (cabecera), `gon-killua.jpg` (cabecera del Libro), `killua-lengua.jpg` (sin cartas pendientes), `hisoka.jpg` (Libro vacío) y `killua-99.jpg` (ilustración de las cartas sin miniatura).
+
+## 11. Apartado Música (definido el 2026-12-18, Fase 8; Chainsaw Man, arco de Reze)
+
+### 11.1 Funciones
+- **Guardar canciones y playlists pegando su link** (Spotify, YouTube / YouTube Music, Apple Music u otros). Botón "Pegar link" y campo manual, como en Links.
+- **Datos automáticos**: Spotify con su oEmbed (`https://open.spotify.com/oembed?url=…`: título y portada; **no da el artista**, se escribe a mano), Apple Music con la API de iTunes (`https://itunes.apple.com/lookup?id=…`: título, artista y portada), YouTube con noembed y el resto con microlink (~5 al día). Todos permiten CORS.
+- **Tipo** según el link: canción, o **playlist** (playlists y álbumes).
+- **Canciones**: **Por escuchar** y **Escuchadas** (se marcan con un toque). Título y artista editables.
+- **Playlists**: tarjeta con nombre y portada; en su ficha se ve el **reproductor oficial de Spotify** (o la lista de YouTube) con sus canciones. Hoshi no lee las canciones de la playlist (eso pediría conectar la cuenta de Spotify).
+- **Abrir** en la app correspondiente (Spotify, YouTube…). No se reproduce dentro de Hoshi salvo el reproductor de las playlists.
+- **Compartir**: botón que abre el menú Compartir del iPhone (`navigator.share`, p. ej. AirDrop) y botón **QR** que muestra un código grande con el link para que otro móvil lo escanee (generado en el propio móvil con la librería `qrcode`, MIT; funciona sin conexión).
+
+- **Playlists del usuario** (8, de Spotify) en `src/modules/musica/playlistsIniciales.json` (nombre y portada resueltos el 2026-12-18). Se añaden solas **la primera vez** que se abre el apartado (marca `musica.playlistsIniciales` en `settings`).
+
+### 11.2 Modelo de datos (Dexie, `db.version(7)`)
+```
+canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pendiente|escuchada (playlists: null)
+// además: url, titulo, artista, portada (URL), plataforma (spotify|youtube|apple|otra), escuchadaEn
+```
+
+### 11.3 Estilo
+- **Noche de lluvia** del arco de Reze: fondo morado oscuro con gotas de lluvia cayendo, acento **verde** de los ojos de Reze (`--accent-musica`), detalles de vinilo/casete y tipografía con aire de cartel.
+- Fotos del usuario en `src/modules/musica/assets/`: `reze-lluvia.jpg` (cabecera, sus ojos bajo la lluvia), `reze-sonrisa.jpg` (nada por escuchar), `denji-flores.jpg` (sin escuchadas) y `reze-ojos.jpg` (sin playlists).

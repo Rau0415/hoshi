@@ -1,0 +1,91 @@
+.botones {
+  display: flex;
+  gap: 8px;
+}
+
+.botones > * {
+  flex: 1;
+}
+
+/* ---------- Ventana del QR ---------- */
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--safe-top) + 16px) 20px calc(var(--safe-bottom) + 16px);
+  background: rgb(10 6 16 / 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: aparecer 200ms ease-out both;
+}
+
+.ventana {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 340px);
+  padding: 22px 18px 18px;
+  text-align: center;
+  background: #1f1430;
+  border: 1px solid rgb(155 227 109 / 0.4);
+  border-radius: 22px;
+  box-shadow: 0 0 40px rgb(155 227 109 / 0.18), 0 20px 40px rgb(0 0 0 / 0.5);
+  animation: subir 300ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.titulo {
+  padding: 0 36px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f2ecff;
+}
+
+.artista {
+  font-size: 14px;
+  color: #a597c2;
+}
+
+/* El QR, grande y con fondo claro para que la cámara lo lea bien */
+.qr {
+  width: 100%;
+  margin-top: 8px;
+  border-radius: 14px;
+  image-rendering: pixelated;
+}
+
+.ayuda {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--accent-musica);
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ece4ff;
+  background: rgb(255 255 255 / 0.08);
+  border-radius: 50%;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+}
