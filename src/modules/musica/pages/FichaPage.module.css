@@ -91,3 +91,25 @@
     transform: scale(0.92);
   }
 }
+
+/* Pegar el link de Spotify de una canción buscada */
+.linkSpotify {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linkSpotify input {
+  min-width: 0;
+}
+
+.nota {
+  font-size: 13px;
+  color: #cfc4ee;
+}
+
+.error {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff9aa8;
+}

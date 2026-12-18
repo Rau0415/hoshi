@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { cargarSuscripcionesIniciales } from './data.js';
+import EconomiaHeader from './components/EconomiaHeader.jsx';
 import GastosPage from './pages/GastosPage.jsx';
 import SuscripcionesPage from './pages/SuscripcionesPage.jsx';
 import economia from './economia.module.css';
@@ -23,6 +24,8 @@ export default function EconomiaPage() {
   return (
     // Contenedor con el fondo de Tempest en todo el apartado
     <div className={economia.economia}>
+      {/* La cabecera con las pestañas es común: al cambiar de pestaña no se vuelve a pintar */}
+      <EconomiaHeader />
       <Routes>
         <Route index element={<GastosPage />} />
         <Route path="suscripciones" element={<SuscripcionesPage />} />

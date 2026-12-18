@@ -3,6 +3,7 @@
 // - QR: muestra un código grande con el link para escanearlo con la cámara
 //   (se genera en el propio móvil con la librería "qrcode", que se carga solo al pulsar el botón)
 import { useEffect, useState } from 'react';
+import { linkPrincipal } from '../data.js';
 import musica from '../musica.module.css';
 import styles from './Compartir.module.css';
 
@@ -13,7 +14,7 @@ export default function Compartir({ cancion }) {
 
   const compartir = async () => {
     try {
-      await navigator.share({ title: cancion.titulo, url: cancion.url });
+      await navigator.share({ title: cancion.titulo, url: linkPrincipal(cancion) });
     } catch {
       // El usuario ha cancelado el menú: no pasa nada
     }
@@ -22,17 +23,17 @@ export default function Compartir({ cancion }) {
   // Sin menú Compartir (p. ej. en el PC): se copia el link
   const copiar = async () => {
     try {
-      await navigator.clipboard.writeText(cancion.url);
+      await navigator.clipboard.writeText(linkPrincipal(cancion));
       setCopiado(true);
       setTimeout(() => setCopiado(false), 1800);
     } catch {
-      window.prompt('Copia el link:', cancion.url);
+      window.prompt('Copia el link:', linkPrincipal(cancion));
     }
   };
 
   const abrirQr = async () => {
     const { default: QRCode } = await import('qrcode');
-    const img = await QRCode.toDataURL(cancion.url, {
+    const img = await QRCode.toDataURL(linkPrincipal(cancion), {
       width: 720,
       margin: 2,
       errorCorrectionLevel: 'M',
@@ -91,7 +92,7 @@ function VentanaQr({ qr, cancion, onCerrar }) {
         </button>
         <p className={styles.titulo}>{cancion.titulo}</p>
         {cancion.artista && <p className={styles.artista}>{cancion.artista}</p>}
-        <img className={styles.qr} src={qr} alt={`Código QR de ${cancion.url}`} />
+        <img className={styles.qr} src={qr} alt={`Código QR de ${linkPrincipal(cancion)}`} />
         <p className={styles.ayuda}>Que lo escaneen con la cámara del móvil</p>
       </div>
     </div>

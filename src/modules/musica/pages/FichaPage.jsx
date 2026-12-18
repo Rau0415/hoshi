@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  PLATAFORMAS, alternarEscuchada, borrar, cargarCancion, completarDatos, editar, reproductorDe,
+  PLATAFORMAS, alternarEscuchada, borrar, cargarCancion, completarDatos, editar, guardarLinkSpotify,
+  linkSpotify, plataformaVisible, reproductorDe,
 } from '../data.js';
 import Portada from '../components/Portada.jsx';
 import Compartir from '../components/Compartir.jsx';
@@ -19,6 +20,8 @@ export default function FichaPage() {
   const c = useLiveQuery(() => cargarCancion(Number(id)), [id]);
   const [editando, setEditando] = useState(null); // { titulo, artista } mientras se edita
   const [buscando, setBuscando] = useState(false);
+  const [linkSp, setLinkSp] = useState(''); // link de Spotify que se está pegando
+  const [avisoSp, setAvisoSp] = useState(null);
 
   if (c === undefined) return null;
   if (!c) {
@@ -30,7 +33,10 @@ export default function FichaPage() {
     );
   }
 
-  const plataforma = PLATAFORMAS[c.plataforma];
+  const plataforma = PLATAFORMAS[plataformaVisible(c)];
+  // Canción encontrada con el buscador (catálogo de Apple): se abre en Spotify con su búsqueda
+  // hasta que se pegue su link de Spotify
+  const buscada = c.tipo === 'cancion' && c.plataforma === 'apple' && 'spotifyUrl' in c;
   const esPlaylist = c.tipo === 'playlist';
   const reproductor = esPlaylist ? reproductorDe(c) : null;
   const escuchada = c.estado === 'escuchada';
@@ -102,14 +108,53 @@ export default function FichaPage() {
         </button>
       )}
 
-      <a className={`${musica.boton} ${styles.abrir}`} href={c.url} target="_blank" rel="noopener noreferrer">
-        <LogoServicio nombre={plataforma.nombre} tamano={20} suelto color="currentColor" />
-        Abrir en {plataforma.nombre}
+      <a className={`${musica.boton} ${styles.abrir}`} href={buscada ? linkSpotify(c) : c.url} target="_blank" rel="noopener noreferrer">
+        <LogoServicio nombre={buscada ? 'Spotify' : plataforma.nombre} tamano={20} suelto color="currentColor" />
+        Abrir en {buscada ? 'Spotify' : plataforma.nombre}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
           strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
         </svg>
       </a>
+
+      {/* Canción buscada: también en Apple Music, y su link de Spotify para abrirla directa */}
+      {buscada && (
+        <>
+          <a className={musica.secundario} href={c.url} target="_blank" rel="noopener noreferrer">
+            Abrir en Apple Music
+          </a>
+          {!c.spotifyUrl && (
+            <form
+              noValidate
+              className={styles.linkSpotify}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const ok = await guardarLinkSpotify(c.id, linkSp);
+                setAvisoSp(ok ? null : 'Eso no es un link de Spotify.');
+                if (ok) setLinkSp('');
+              }}
+            >
+              <p className={styles.nota}>
+                «Abrir en Spotify» busca la canción allí. Si pegas su link de Spotify, se abrirá y compartirá directamente.
+              </p>
+              <div className={styles.fila}>
+                <input
+                  className={musica.campo}
+                  type="url"
+                  inputMode="url"
+                  value={linkSp}
+                  onChange={(e) => setLinkSp(e.target.value)}
+                  placeholder="Link de Spotify"
+                  aria-label="Link de Spotify"
+                  autoComplete="off"
+                />
+                <button className={musica.secundario} disabled={!linkSp.trim()}>Guardar</button>
+              </div>
+              {avisoSp && <p className={styles.error}>{avisoSp}</p>}
+            </form>
+          )}
+        </>
+      )}
 
       {!esPlaylist && (
         <button

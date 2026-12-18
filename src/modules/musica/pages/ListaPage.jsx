@@ -1,8 +1,9 @@
-// Música: pegar un link y ver las canciones por escuchar, las escuchadas y las playlists
+// Música: buscar una canción o pegar un link y ver las canciones por escuchar, las escuchadas y las playlists
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { PLATAFORMAS, alternarEscuchada, cargarLista, contar, guardar, normalizarUrl } from '../data.js';
+import { PLATAFORMAS, alternarEscuchada, cargarLista, contar, guardar, normalizarUrl, plataformaVisible } from '../data.js';
+import BuscarCancion from '../components/BuscarCancion.jsx';
 import MusicaHeader from '../components/MusicaHeader.jsx';
 import Portada from '../components/Portada.jsx';
 import rezeSonrisa from '../assets/reze-sonrisa.jpg';
@@ -20,7 +21,7 @@ const PESTANAS = [
 ];
 
 const VACIOS = {
-  pendiente: { foto: rezeSonrisa, texto: 'No tienes canciones por escuchar. Copia un link de Spotify o YouTube y pulsa «Pegar link».' },
+  pendiente: { foto: rezeSonrisa, texto: 'No tienes canciones por escuchar. Búscala por su nombre o copia un link de Spotify o YouTube y pulsa «Pegar link».' },
   escuchada: { foto: denjiFlores, texto: 'Aún no has marcado ninguna canción como escuchada.' },
   playlists: { foto: rezeOjos, texto: 'Pega el link de una playlist o un álbum para tenerlo aquí.' },
 };
@@ -108,6 +109,18 @@ export default function ListaPage() {
             />
             <button className={musica.secundario} disabled={!texto.trim()}>Guardar</button>
           </div>
+          {/* …o buscarla por su nombre */}
+          <div className={styles.separador}><span>o búscala</span></div>
+          <BuscarCancion
+            alGuardar={(r) => {
+              if (r.repetida) {
+                setAviso({ tipo: 'error', texto: `Ya la tenías guardada: «${r.repetida.titulo}».` });
+                return;
+              }
+              cambiarVista('pendiente');
+              setAviso({ tipo: 'ok', texto: `¡«${r.titulo}» guardada!` });
+            }}
+          />
           {aviso && (
             <p className={`${styles.aviso} ${aviso.tipo === 'error' ? styles.avisoError : ''}`} role="status">
               {aviso.texto}
@@ -164,10 +177,10 @@ export default function ListaPage() {
                   <span className={styles.textos}>
                     <span className={styles.titulo}>{c.titulo}</span>
                     <span className={styles.artista}>
-                      <LogoServicio nombre={PLATAFORMAS[c.plataforma].nombre} tamano={12} suelto alternativa={
-                        <span className={styles.punto} style={{ '--color': PLATAFORMAS[c.plataforma].color }} />
+                      <LogoServicio nombre={PLATAFORMAS[plataformaVisible(c)].nombre} tamano={12} suelto alternativa={
+                        <span className={styles.punto} style={{ '--color': PLATAFORMAS[plataformaVisible(c)].color }} />
                       } />
-                      {c.artista || PLATAFORMAS[c.plataforma].nombre}
+                      {c.artista || PLATAFORMAS[plataformaVisible(c)].nombre}
                     </span>
                   </span>
                 </button>

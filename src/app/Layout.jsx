@@ -20,7 +20,8 @@ export default function Layout() {
     // data-module cambia la variable --accent al color del apartado
     <div className={styles.layout} data-module={modulo}>
       {/* La key hace que la animación de entrada se repita al cambiar de pantalla */}
-      <main key={location.pathname} className={styles.content}>
+      {/* (Gastos y Suscripciones de Economía cuentan como una sola pantalla: así la cabecera no se recarga) */}
+      <main key={location.pathname.replace(/^\/economia\/suscripciones$/, '/economia')} className={styles.content}>
         {/* Mientras se descarga un apartado (solo la primera vez) no se muestra nada */}
         <Suspense fallback={null}>
           <Outlet />

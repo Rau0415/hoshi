@@ -3,6 +3,10 @@
 // mientras el componente está montado.
 import { useEffect, useRef } from 'react';
 
+// Franja de los bordes de la pantalla: ahí empieza el gesto del iPhone para volver atrás,
+// así que un toque que empieza en ella no cambia de pestaña
+const BORDE = 32;
+
 /** ¿El toque empezó en algo que ya se mueve en horizontal (o donde se escribe)? */
 function zonaPropia(el) {
   for (let n = el; n && n !== document.body; n = n.parentElement) {
@@ -26,7 +30,8 @@ export default function useDeslizarPestanas(ids, actual, ir) {
   useEffect(() => {
     let inicio = null;
     const alTocar = (e) => {
-      if (e.touches.length !== 1 || zonaPropia(e.target)) {
+      const x = e.touches[0]?.clientX ?? 0;
+      if (e.touches.length !== 1 || x < BORDE || x > window.innerWidth - BORDE || zonaPropia(e.target)) {
         inicio = null;
         return;
       }

@@ -186,6 +186,70 @@ export const alternarEscuchada = (c) =>
 
 export const borrar = (id) => db.canciones.delete(id);
 
+// ---------- Buscar canciones por nombre (catálogo de Apple / iTunes) ----------
+// La búsqueda de Spotify necesita servidor o la cuenta del usuario; la de iTunes es
+// pública y permite CORS. Las canciones buscadas se abren en Spotify con su búsqueda
+// (o con su link exacto si el usuario lo pega después en la ficha).
+
+/** Busca canciones por nombre o artista. Devuelve [] si no hay conexión. */
+export async function buscarCanciones(texto) {
+  const q = encodeURIComponent(texto.trim());
+  const r = await pedirJson(`https://itunes.apple.com/search?term=${q}&entity=song&limit=15&country=es`);
+  return (r?.results ?? [])
+    .filter((x) => x.trackViewUrl)
+    .map((x) => {
+      const url = new URL(x.trackViewUrl);
+      url.searchParams.delete('uo'); // parámetro de seguimiento de iTunes
+      return {
+        url: url.href,
+        titulo: x.trackName,
+        artista: x.artistName ?? '',
+        album: x.collectionName ?? '',
+        portada: portadaGrande(x.artworkUrl100),
+      };
+    });
+}
+
+/** Guarda una canción encontrada en la búsqueda. Devuelve { id } o { repetida }. */
+export async function guardarBuscada(r) {
+  const repetida = await db.canciones.filter((c) => c.url === r.url).first();
+  if (repetida) return { repetida };
+  const id = await db.canciones.add({
+    url: r.url,
+    tipo: 'cancion',
+    estado: 'pendiente',
+    titulo: r.titulo,
+    artista: r.artista,
+    portada: r.portada,
+    plataforma: 'apple',
+    spotifyUrl: null, // el usuario puede pegarlo después en la ficha
+    escuchadaEn: null,
+    createdAt: Date.now(),
+  });
+  return { id };
+}
+
+/** Plataforma con la que se muestra (si se pegó su link de Spotify, Spotify). */
+export const plataformaVisible = (c) => (c.spotifyUrl ? 'spotify' : c.plataforma);
+
+/** Link para compartir y abrir: el de Spotify si se pegó, si no el original. */
+export const linkPrincipal = (c) => c.spotifyUrl ?? c.url;
+
+/** Link de Spotify: el de la canción, o su búsqueda en Spotify si no se tiene. */
+export function linkSpotify(c) {
+  if (c.plataforma === 'spotify') return c.url;
+  if (c.spotifyUrl) return c.spotifyUrl;
+  return `https://open.spotify.com/search/${encodeURIComponent(`${c.titulo} ${c.artista ?? ''}`.trim())}`;
+}
+
+/** Guarda el link de Spotify de una canción buscada. Devuelve false si no es un link de Spotify. */
+export async function guardarLinkSpotify(id, texto) {
+  const url = normalizarUrl(texto);
+  if (!url || plataformaDe(url) !== 'spotify') return false;
+  await db.canciones.update(id, { spotifyUrl: url });
+  return true;
+}
+
 /** Link del reproductor oficial para ver una playlist dentro de Hoshi (o null). */
 export function reproductorDe(c) {
   const u = new URL(c.url);

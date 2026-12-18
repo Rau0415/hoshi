@@ -9,7 +9,6 @@ import {
   anadirGasto, borrarGasto, cargarMes, CATEGORIAS, categoria, claveMes,
   formatoEuros, guardarPresupuesto, leerImporte,
 } from '../data.js';
-import EconomiaHeader from '../components/EconomiaHeader.jsx';
 import mascara from '../assets/rimuru-mascara.jpg';
 import guy from '../assets/guy-pagar.jpg';
 import economia from '../economia.module.css';
@@ -59,7 +58,7 @@ export default function GastosPage() {
     if (confirm(`¿Borrar ${formatoEuros(g.importe)} de ${categoria(g.categoria).nombre}?`)) borrarGasto(g.id);
   };
 
-  if (!datos) return <EconomiaHeader />;
+  if (!datos) return null;
 
   const { movimientos, total, reparto, historial, presupuesto } = datos;
   const nombreMes = format(parseISO(`${mes}-01`), 'MMMM yyyy', { locale: es });
@@ -77,7 +76,6 @@ export default function GastosPage() {
 
   return (
     <>
-      <EconomiaHeader />
       <div className={economia.pagina}>
         {/* ---------- Mes y total ---------- */}
         <section className={economia.panel}>

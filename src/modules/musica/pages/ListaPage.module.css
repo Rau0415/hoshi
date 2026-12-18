@@ -48,6 +48,25 @@
   color: #ff9aa8;
 }
 
+/* Línea con "o búscala" entre pegar un link y el buscador */
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #bfb3e3;
+}
+
+.separador::before,
+.separador::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgb(200 185 255 / 0.2);
+}
+
 /* ---------- Pestañas ---------- */
 
 .pestanas {

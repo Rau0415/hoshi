@@ -8,7 +8,6 @@ import {
   anadirSuscripcion, borrarSuscripcion, cargarSuscripciones, costeMensual,
   formatoEuros, leerImporte, proximoCobro,
 } from '../data.js';
-import EconomiaHeader from '../components/EconomiaHeader.jsx';
 import perfil from '../assets/rimuru-perfil.jpg';
 import economia from '../economia.module.css';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
@@ -45,13 +44,12 @@ export default function SuscripcionesPage() {
     }
   };
 
-  if (!lista) return <EconomiaHeader />;
+  if (!lista) return null;
 
   const alMes = lista.reduce((t, s) => t + costeMensual(s), 0);
 
   return (
     <>
-      <EconomiaHeader />
       <div className={economia.pagina}>
         {lista.length > 0 && (
           <section className={`${economia.panel} ${styles.totales}`}>
