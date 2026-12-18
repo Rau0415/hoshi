@@ -4,16 +4,17 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import ListaPage from './pages/ListaPage.jsx';
 import FichaPage from './pages/FichaPage.jsx';
 import BuscarPage from './pages/BuscarPage.jsx';
-import { cargarListaInicial, descargarPortadas, refrescar } from './data.js';
+import { cargarListaInicial, cargarListaPendientes, descargarPortadas, refrescar } from './data.js';
 import anime from './anime.module.css';
 
 export default function AnimePage() {
-  // Al abrir el apartado: lista inicial (solo la primera vez), actualizar
+  // Al abrir el apartado: listas del usuario (solo la primera vez), actualizar
   // emisiones desde AniList (como mucho cada 6 h) y bajar portadas que falten.
   // Todo en segundo plano: si no hay conexión, simplemente no hace nada.
   useEffect(() => {
     (async () => {
       await cargarListaInicial();
+      await cargarListaPendientes(); // los que el usuario quiere ver (una sola vez)
       try {
         await refrescar();
       } catch {

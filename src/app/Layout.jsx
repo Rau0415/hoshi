@@ -1,4 +1,5 @@
 // Estructura común: contenido de la pantalla + tab bar inferior
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import TabBar from './TabBar.jsx';
 import AvisoPenalizacion from '../modules/sistema/components/AvisoPenalizacion.jsx';
@@ -14,7 +15,10 @@ export default function Layout() {
     <div className={styles.layout} data-module={modulo}>
       {/* La key hace que la animación de entrada se repita al cambiar de pantalla */}
       <main key={location.pathname} className={styles.content}>
-        <Outlet />
+        {/* Mientras se descarga un apartado (solo la primera vez) no se muestra nada */}
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
       <TabBar />
       {/* Ventana de penalización del Sistema: sale al abrir la app, en cualquier apartado */}

@@ -40,6 +40,8 @@ Una app personal con varios apartados (Gym, y más adelante otros como Economía
 | Fuentes | **@fontsource** (auto-alojadas) | Que funcionen sin conexión |
 | Despliegue | **GitHub Pages** mediante **GitHub Actions** | Gratis; se publica solo al hacer push |
 
+- **Carga diferida**: cada apartado se carga con `lazy()` en `App.jsx` (con `Suspense` en `Layout.jsx`), para que la app arranque descargando solo lo necesario.
+
 ## 4. Requisitos generales
 
 - **Idioma de la UI**: español. **Unidades**: kg. **La semana empieza en lunes**. Locale `es-ES`.
@@ -118,7 +120,7 @@ Toque anime inspirado en el ambiente de un shōnen de magia y esfuerzo. El usuar
 - **Concepto "grimorio"**: el historial y el calendario con aspecto de libro antiguo: bordes ornamentales sutiles, textura ligera de papel en las tarjetas, y las páginas se van "llenando" con los entrenos.
 - **Tipografía**: una display con fuerza para los títulos (p. ej. *Bebas Neue* u *Oswald*) y una legible para el texto (p. ej. *Inter*).
 - **Microanimaciones**: un pequeño destello o pulso al marcar el tipo del día. Respeta `prefers-reduced-motion`.
-- **Animación de logro**: una **página de manga** cuyas viñetas se dibujan una tras otra (recortes de las fotos del usuario, incluida la lente con **"LUCK: 1%"**, y una viñeta final con el logro). **Se cierra solo con una X**, nunca sola. El usuario pasará más fotos para añadir viñetas (lista `VINETAS` en `Celebracion.jsx`). Se lanza al marcar un día que no estaba entrenado si se consigue alguno de estos logros:
+- **Animación de logro**: una **página de manga** cuyas viñetas se dibujan una tras otra (recortes de las fotos del usuario, incluida la lente con **"LUCK: 1%"**, y una viñeta final con el logro). **Se cierra solo con una X**, nunca sola. Las viñetas están en la lista `VINETAS` de `Celebracion.jsx` (no se ampliarán: decisión del usuario). Se lanza al marcar un día que no estaba entrenado si se consigue alguno de estos logros:
   - **Hito de entrenos totales**: 10, 25, 50, 75, 100 y luego cada 50.
   - **Semana de 4 días**: al llegar al cuarto día entrenado de una semana (lunes a domingo).
   - **Nueva mejor racha**: la racha más larga de semanas seguidas supera la anterior (desde 2 semanas).
@@ -175,7 +177,7 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 - Cabecera con imagen personalizable.
 
 ### Fase 4 — Ajustes y copia de seguridad
-- Pantalla de Ajustes con exportar e importar en JSON.
+- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links y canciones (`contarDatos` en `backup.js`).
 
 ### Fase 5 — Anime (ver sección 8)
 - **Esperar** a que el usuario pase las fotos de ambiente y su lista de animes antes de empezar.
@@ -202,6 +204,7 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
   - **Una ficha por serie**, enlazada a su temporada más reciente (aunque aún no se haya estrenado), para que el próximo episodio y Crunchyroll apunten a lo último.
   - Botón **"+1 episodio"** para avanzar el progreso; al llegar al último de una serie finalizada pasa a Terminado, y al alcanzar lo emitido de una en emisión pasa a Al día.
   - Las series Al día con un episodio nuevo emitido salen arriba en **"Episodios por ver"**.
+  - **Temporada nueva automática**: al actualizar desde AniList, si una serie Terminada o Al día tiene vista entera su temporada (ya emitida) y aparece la siguiente (relación `SEQUEL`, solo formatos de serie; si en medio hay una película o especial se salta), la ficha pasa a esa temporada con progreso 0: **Al día** si está anunciada o en emisión, **Pendiente** si ya terminó de emitirse aunque sea de hace años (p. ej. Naruto → Shippuden; decisión del usuario). Se conservan título, nota y enlace de Crunchyroll si la nueva no lo trae.
   - Nota opcional por anime.
 - **Añadir anime**: buscador que consulta **AniList** y rellena solo título, portada, número de episodios y estado de emisión.
 - **Próximo episodio**: para series en emisión, mostrar cuándo sale el siguiente ("Ep. 12 en 2 días"). Se actualiza al abrir el apartado si hay conexión. Sin notificaciones push.
@@ -231,7 +234,8 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 
 ### 8.5 Lista inicial
 - Cargada en `src/modules/anime/listaInicial.json` (resuelta en AniList el 2026-12-18). Se añade sola **la primera vez** que se abre el apartado si la lista está vacía (marca `anime.listaInicial` en `settings`).
-- Vistos → Terminado (o Al día si su última temporada está en emisión o por estrenar). "Seguir viendo" → Viendo, primera temporada, episodio 0. Dropped → Abandonado.
+- Vistos → Terminado (o Al día si su última temporada está en emisión o por estrenar).
+- **Pendientes del usuario** (25 series y películas + 10 películas de Studio Ghibli, añadidos el 2026-12-18) en `src/modules/anime/listaPendientes.json`, en su **primera temporada** y episodio 0. Se añaden una sola vez (marca `anime.listaPendientes`), saltándose los que ya estén en la lista. "Seguir viendo" → Viendo, primera temporada, episodio 0. Dropped → Abandonado.
 
 ## 9. Apartado Sistema (definido y construido el 2026-12-18, Fase 6; inspirado en Solo Leveling)
 
@@ -298,7 +302,7 @@ links: ++id, &numero, estado, createdAt   // estado: pendiente|vista
 - **Datos automáticos**: Spotify con su oEmbed (`https://open.spotify.com/oembed?url=…`: título y portada; **no da el artista**, se escribe a mano), Apple Music con la API de iTunes (`https://itunes.apple.com/lookup?id=…`: título, artista y portada), YouTube con noembed y el resto con microlink (~5 al día). Todos permiten CORS.
 - **Tipo** según el link: canción, o **playlist** (playlists y álbumes).
 - **Canciones**: **Por escuchar** y **Escuchadas** (se marcan con un toque). Título y artista editables.
-- **Playlists**: tarjeta con nombre y portada; en su ficha se ve el **reproductor oficial de Spotify** (o la lista de YouTube) con sus canciones. Hoshi no lee las canciones de la playlist (eso pediría conectar la cuenta de Spotify).
+- **Playlists**: tarjeta con nombre y portada; en su ficha se ve el **reproductor oficial de Spotify** (o la lista de YouTube) con sus canciones. Hoshi no lee las canciones de la playlist: **importar las playlists conectando la cuenta de Spotify queda descartado** (decisión del usuario).
 - **Abrir** en la app correspondiente (Spotify, YouTube…). No se reproduce dentro de Hoshi salvo el reproductor de las playlists.
 - **Compartir**: botón que abre el menú Compartir del iPhone (`navigator.share`, p. ej. AirDrop) y botón **QR** que muestra un código grande con el link para que otro móvil lo escanee (generado en el propio móvil con la librería `qrcode`, MIT; funciona sin conexión).
 

@@ -4,8 +4,9 @@ import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { db } from '../../db/db.js';
-import { exportarCopia, leerCopia, restaurarCopia } from '../../db/backup.js';
+import {
+  DATOS, contarDatos, exportarCopia, leerCopia, restaurarCopia, textoResumen,
+} from '../../db/backup.js';
 import senkuPizarra from './assets/senku-pizarra.jpg';
 import senkuPiedra from './assets/senku-piedra.jpg';
 import styles from './AjustesPage.module.css';
@@ -17,8 +18,7 @@ export default function AjustesPage() {
   const [mensaje, setMensaje] = useState(null);
 
   // Lo que hay guardado ahora mismo (para saber qué se va a copiar)
-  const entrenos = useLiveQuery(() => db.workouts.filter((w) => !!w.type).count());
-  const animes = useLiveQuery(() => db.animes.count());
+  const cuentas = useLiveQuery(contarDatos);
 
   const exportar = async () => {
     setOcupado(true);
@@ -42,13 +42,13 @@ export default function AjustesPage() {
       const { copia, resumen } = await leerCopia(archivo);
       const fecha = format(resumen.exportado, "d 'de' MMMM 'de' yyyy, HH:mm", { locale: es });
       const seguro = confirm(
-        `Copia del ${fecha} con ${resumen.entrenos} entrenos.\n\n` +
+        `Copia del ${fecha} con ${textoResumen(resumen.cuentas)}.\n\n` +
           'Se BORRARÁN todos los datos actuales y se sustituirán por los de la copia. ¿Continuar?'
       );
       if (!seguro) return;
       setOcupado(true);
       await restaurarCopia(copia);
-      setMensaje({ tipo: 'ok', texto: `Copia restaurada: ${resumen.entrenos} entrenos.` });
+      setMensaje({ tipo: 'ok', texto: `Copia restaurada: ${textoResumen(resumen.cuentas)}.` });
     } catch (err) {
       setMensaje({ tipo: 'error', texto: err.message || 'No se pudo importar la copia.' });
     } finally {
@@ -77,14 +77,14 @@ export default function AjustesPage() {
             Tus datos solo están guardados en este dispositivo. Haz una copia de vez en cuando
             y guárdala en un sitio seguro (Archivos, iCloud…).
           </p>
-          {entrenos !== undefined && animes !== undefined && (
+          {cuentas && (
             <ul className={styles.datos}>
-              <li>
-                <span className={styles.cifra}>{entrenos}</span> entrenos
-              </li>
-              <li>
-                <span className={styles.cifra}>{animes}</span> animes
-              </li>
+              {DATOS.map((d) => (
+                <li key={d.id}>
+                  <span className={styles.cifra}>{cuentas[d.id]}</span>{' '}
+                  {cuentas[d.id] === 1 ? d.uno : d.varios}
+                </li>
+              ))}
             </ul>
           )}
           <button className={`${styles.boton} ${styles.principal}`} onClick={exportar} disabled={ocupado}>

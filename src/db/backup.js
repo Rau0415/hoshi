@@ -91,6 +91,54 @@ export async function exportarCopia() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// ---------- Resumen ----------
+
+// Lo que se cuenta en el resumen de la copia, con su nombre en singular y plural
+export const DATOS = [
+  { id: 'entrenos', uno: 'entreno', varios: 'entrenos' },
+  { id: 'marcas', uno: 'marca', varios: 'marcas' },
+  { id: 'misiones', uno: 'misión', varios: 'misiones' },
+  { id: 'animes', uno: 'anime', varios: 'animes' },
+  { id: 'links', uno: 'link', varios: 'links' },
+  { id: 'canciones', uno: 'canción', varios: 'canciones' },
+];
+
+/** Cuenta lo que hay guardado ahora mismo en el dispositivo. */
+export async function contarDatos() {
+  const [entrenos, marcas, misiones, animes, links, canciones] = await Promise.all([
+    db.workouts.filter((w) => !!w.type).count(),
+    db.marcas.count(),
+    db.misiones.filter((m) => !m.borradaEn).count(),
+    db.animes.count(),
+    db.links.count(),
+    db.canciones.count(),
+  ]);
+  return { entrenos, marcas, misiones, animes, links, canciones };
+}
+
+/** Cuenta lo mismo, pero dentro de una copia (para avisar antes de importarla). */
+function contarCopia(tablas) {
+  const t = (nombre) => tablas[nombre] ?? [];
+  return {
+    entrenos: t('workouts').filter((w) => w.type).length,
+    marcas: t('marcas').length,
+    misiones: t('misiones').filter((m) => !m.borradaEn).length,
+    animes: t('animes').length,
+    links: t('links').length,
+    canciones: t('canciones').length,
+  };
+}
+
+/** Texto como "12 entrenos, 41 animes y 3 links" (sin lo que está a cero). */
+export function textoResumen(cuentas) {
+  const partes = DATOS.filter((d) => cuentas[d.id] > 0).map(
+    (d) => `${cuentas[d.id]} ${cuentas[d.id] === 1 ? d.uno : d.varios}`,
+  );
+  if (partes.length === 0) return 'ningún dato';
+  if (partes.length === 1) return partes[0];
+  return `${partes.slice(0, -1).join(', ')} y ${partes.at(-1)}`;
+}
+
 // ---------- Importar ----------
 
 /**
@@ -110,8 +158,7 @@ export async function leerCopia(archivo) {
   if (copia.formato > FORMATO) {
     throw new Error('La copia es de una versión más nueva de la app. Actualiza Hoshi antes de importarla.');
   }
-  const entrenos = (copia.tablas.workouts ?? []).filter((w) => w.type).length;
-  return { copia, resumen: { exportado: new Date(copia.exportado), entrenos } };
+  return { copia, resumen: { exportado: new Date(copia.exportado), cuentas: contarCopia(copia.tablas) } };
 }
 
 /** Sustituye TODOS los datos actuales por los de la copia (en una sola transacción). */

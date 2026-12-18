@@ -1,8 +1,9 @@
 // Lógica de datos del apartado Anime: lista, estados, progreso,
 // actualización desde AniList y portadas guardadas en el dispositivo.
 import { db } from '../../db/db.js';
-import { actualizarVarios, aFicha } from './anilist.js';
+import { actualizarVarios, aFicha, buscarSecuelas } from './anilist.js';
 import listaInicial from './listaInicial.json';
+import listaPendientes from './listaPendientes.json';
 
 // ---------- Estados ----------
 
@@ -132,8 +133,59 @@ export async function refrescar({ forzar = false } = {}) {
       }
     });
   }
+  try {
+    await pasarATemporadaNueva(await db.animes.toArray());
+  } catch {
+    // Si AniList falla aquí, se intentará en la próxima actualización
+  }
   await db.settings.put({ key: CLAVE_ACTUALIZACION, value: Date.now() });
   return true;
+}
+
+/**
+ * Temporadas nuevas: si una serie Terminada o Al día tiene vista entera su temporada
+ * (ya emitida) y en AniList aparece la siguiente, la ficha pasa a esa temporada con el
+ * progreso a 0: "Al día" si está anunciada o en emisión (al estrenarse, sus episodios
+ * salen en "Episodios por ver") o "Pendiente" si ya terminó de emitirse.
+ * El título (el de la serie) y la nota se conservan.
+ */
+async function pasarATemporadaNueva(animes) {
+  const vistas = animes.filter(
+    (a) =>
+      ['terminado', 'aldia'].includes(a.estado) &&
+      ['FINISHED', 'CANCELLED'].includes(a.emision) &&
+      a.episodios &&
+      a.progreso >= a.episodios
+  );
+  if (!vistas.length) return;
+
+  const secuelas = await buscarSecuelas(vistas.map((a) => a.anilistId));
+  // Solo las que no están ya en la lista como ficha aparte
+  const enLista = new Set(animes.map((a) => a.anilistId));
+  const nuevas = [...new Set(Object.values(secuelas))].filter((id) => !enLista.has(id));
+  if (!nuevas.length) return;
+
+  const medias = await actualizarVarios(nuevas);
+  await db.transaction('rw', db.animes, async () => {
+    for (const a of vistas) {
+      const media = medias.find((m) => m.id === secuelas[a.anilistId]);
+      if (!media) continue;
+      // Anunciada o en emisión → Al día (esperando episodios).
+      // Ya emitida entera, aunque sea de hace años (p. ej. Naruto → Shippuden) → Pendiente.
+      const estado = ['NOT_YET_RELEASED', 'RELEASING', 'HIATUS'].includes(media.status) ? 'aldia' : 'pendiente';
+      const { titulo, ...nuevos } = aFicha(media);
+      await db.animes.update(a.id, {
+        ...nuevos,
+        temporada: titulo, // el nombre de la temporada nueva
+        crunchyrollUrl: nuevos.crunchyrollUrl ?? a.crunchyrollUrl,
+        portada: null, // se descarga la portada de la temporada nueva
+        progreso: 0,
+        estado,
+        updatedAt: Date.now(),
+      });
+    }
+  });
+  descargarPortadas();
 }
 
 let descargando = false;
@@ -184,5 +236,28 @@ export async function cargarListaInicial() {
       );
     }
     await db.settings.put({ key: CLAVE_LISTA_INICIAL, value: true });
+  });
+}
+
+// ---------- Animes pendientes del usuario ----------
+
+const CLAVE_LISTA_PENDIENTES = 'anime.listaPendientes';
+
+/**
+ * Añade una sola vez los animes que el usuario quiere ver (listaPendientes.json) como
+ * Pendientes, en su primera temporada. Se saltan los que ya estén en la lista.
+ * Se hace aparte de la lista inicial porque en el iPhone esa ya se cargó.
+ */
+export async function cargarListaPendientes() {
+  await db.transaction('rw', db.animes, db.settings, async () => {
+    if (await db.settings.get(CLAVE_LISTA_PENDIENTES)) return;
+    const ahora = Date.now();
+    const nuevos = [];
+    for (const [i, a] of listaPendientes.entries()) {
+      if (await db.animes.get({ anilistId: a.anilistId })) continue;
+      nuevos.push({ nota: '', ...a, portada: null, createdAt: ahora, updatedAt: ahora - 1000 - i });
+    }
+    if (nuevos.length) await db.animes.bulkAdd(nuevos);
+    await db.settings.put({ key: CLAVE_LISTA_PENDIENTES, value: true });
   });
 }

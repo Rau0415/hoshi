@@ -107,8 +107,9 @@
 /* Datos guardados, como cifras escritas con tiza */
 .datos {
   list-style: none;
-  display: flex;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 12px;
   font-size: 14px;
   color: rgb(238 240 232 / 0.65);
 }

@@ -69,3 +69,45 @@ export async function actualizarVarios(ids) {
   }
   return resultado;
 }
+
+// Formatos que cuentan como "temporada" de una serie (no películas ni especiales).
+// null = AniList aún no sabe el formato (secuela recién anunciada).
+const FORMATOS_SERIE = ['TV', 'TV_SHORT', 'ONA', null];
+
+/**
+ * Para cada anime, la siguiente temporada (SEQUEL) si existe: devuelve { idAnime: idSecuela }.
+ * Si la secuela directa es una película o un especial, se mira la secuela de esta (un nivel más).
+ */
+export async function buscarSecuelas(ids) {
+  const NODO = 'id type format';
+  const resultado = {};
+  for (let i = 0; i < ids.length; i += 25) {
+    const data = await consultar(
+      `query($ids: [Int]) { Page(perPage: 25) { media(id_in: $ids) {
+        id
+        relations { edges { relationType node {
+          ${NODO}
+          relations { edges { relationType node { ${NODO} } } }
+        } } }
+      } } }`,
+      { ids: ids.slice(i, i + 25) }
+    );
+    for (const media of data.Page.media) {
+      const secuelas = (m) =>
+        (m.relations?.edges ?? []).filter((e) => e.relationType === 'SEQUEL' && e.node.type === 'ANIME');
+      for (const e of secuelas(media)) {
+        if (FORMATOS_SERIE.includes(e.node.format)) {
+          resultado[media.id] = e.node.id;
+          break;
+        }
+        // Película o especial en medio: se mira su secuela
+        const siguiente = secuelas(e.node).find((e2) => FORMATOS_SERIE.includes(e2.node.format));
+        if (siguiente) {
+          resultado[media.id] = siguiente.node.id;
+          break;
+        }
+      }
+    }
+  }
+  return resultado;
+}
