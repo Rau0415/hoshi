@@ -1,7 +1,7 @@
 // Lógica de datos del apartado Sistema (inspirado en Solo Leveling):
 // misiones diarias, retos, experiencia (XP), nivel, rango, estadísticas y penalización.
 // La XP no se guarda: se calcula a partir de lo hecho, así desmarcar algo resta lo que dio.
-import { addDays, format, parseISO, subDays } from 'date-fns';
+import { addDays, endOfWeek, format, isSunday, parseISO, startOfWeek, subDays } from 'date-fns';
 import { db } from '../../db/db.js';
 import { xpMarcas } from '../gym/marcas.js';
 
@@ -14,6 +14,7 @@ const claveAyer = () => claveDia(subDays(new Date(), 1));
 // ---------- Números del Sistema (CLAUDE.md, sección 9.2) ----------
 
 export const XP_MISION = 10; // cada misión diaria hecha
+export const XP_MISION_SEMANAL = 30; // cada misión semanal hecha (el día que se hace)
 export const XP_DIA_COMPLETO = 20; // bonus por completar todas las del día
 // Racha de días con todas las misiones hechas: la XP de las misiones se multiplica
 // +10 % por cada día seguido (día 1 ×1, día 2 ×1,1 … día 11 en adelante ×2)
@@ -85,9 +86,11 @@ export async function cargarMisiones() {
  * `cantidad` (opcional) la convierte en una misión con cantidad, como la de sueño:
  * { unidad, minimo, ampliacion (o null), paso }.
  */
-export function crearMision(nombre, objetivo = '', cantidad = null) {
+export function crearMision(nombre, objetivo = '', cantidad = null, semanal = false) {
   return db.misiones.add({
     nombre: nombre.trim(),
+    // Semanal: se hace una vez, el día que se quiera, entre el lunes y el domingo
+    ...(semanal && { periodo: 'semana' }),
     objetivo: cantidad ? `${String(cantidad.minimo).replace('.', ',')}${cantidad.unidad}` : objetivo.trim(),
     ...(cantidad && { tipo: 'cantidad', ...cantidad }),
     // Una misión creada hoy cuenta desde hoy (no penaliza días anteriores)
@@ -193,9 +196,64 @@ export async function alternarMision(misionId, fecha) {
   else await db.cumplidas.add({ misionId, fecha, createdAt: Date.now() });
 }
 
-// Misiones que contaban en un día concreto (creadas antes o ese día y sin borrar todavía)
+// Misiones diarias que contaban en un día concreto (creadas antes o ese día y sin borrar todavía)
 const misionesDelDia = (misiones, fecha) =>
-  misiones.filter((m) => m.desde <= fecha && (!m.borradaEn || m.borradaEn > fecha));
+  misiones.filter((m) => !esSemanal(m) && m.desde <= fecha && (!m.borradaEn || m.borradaEn > fecha));
+
+// ---------- Misiones semanales ----------
+// Se hacen una vez en la semana (de lunes a domingo), el día que se quiera. Cuentan para la
+// racha el domingo: si al acabar la semana alguna no está hecha, ese domingo no es completo.
+
+export const esSemanal = (m) => m?.periodo === 'semana';
+
+/** Lunes y domingo ('YYYY-MM-DD') de la semana de una fecha. */
+export function semanaDe(fecha) {
+  const d = parseISO(fecha);
+  return {
+    lunes: claveDia(startOfWeek(d, { weekStartsOn: 1 })),
+    domingo: claveDia(endOfWeek(d, { weekStartsOn: 1 })),
+  };
+}
+
+// Semanales que cuentan en una semana: creadas como tarde ese domingo y sin borrar en ella
+const semanalesDeSemana = (misiones, { domingo }) =>
+  misiones.filter((m) => esSemanal(m) && m.desde <= domingo && (!m.borradaEn || m.borradaEn > domingo));
+
+/** Misiones semanales hechas en la semana de una fecha: mapa id → día en que se hicieron. */
+export async function cargarSemanalesHechas(fecha) {
+  const { lunes, domingo } = semanaDe(fecha);
+  const filas = await db.cumplidas.where('fecha').between(lunes, domingo, true, true).toArray();
+  const semanales = new Set((await db.misiones.toArray()).filter(esSemanal).map((m) => m.id));
+  return new Map(filas.filter((f) => semanales.has(f.misionId)).map((f) => [f.misionId, f.fecha]));
+}
+
+/** Marca una misión semanal hoy, o la desmarca si ya se hizo esta semana (el día que fuera). */
+export async function alternarSemanal(misionId, fecha) {
+  const { lunes, domingo } = semanaDe(fecha);
+  const filas = await db.cumplidas.where('fecha').between(lunes, domingo, true, true).toArray();
+  const hecha = filas.find((f) => f.misionId === misionId);
+  if (hecha) await db.cumplidas.delete(hecha.id);
+  else await db.cumplidas.add({ misionId, fecha, createdAt: Date.now() });
+}
+
+/**
+ * ¿Está completo un día? Las diarias de ese día hechas y, si es domingo,
+ * también todas las semanales de esa semana. `hechasDia(fecha)` da los ids hechos en un día.
+ */
+function completoDia(misiones, fecha, hechasDia) {
+  const delDia = misionesDelDia(misiones, fecha);
+  const hechas = hechasDia(fecha);
+  const diariasOk = delDia.every((m) => hechas.has(m.id));
+  if (!isSunday(parseISO(fecha))) return delDia.length > 0 && diariasOk;
+  const semana = semanaDe(fecha);
+  const semanales = semanalesDeSemana(misiones, semana);
+  if (!delDia.length && !semanales.length) return false;
+  let hechasSemana = new Set();
+  for (let d = parseISO(semana.lunes); claveDia(d) <= semana.domingo; d = addDays(d, 1)) {
+    hechasSemana = new Set([...hechasSemana, ...hechasDia(claveDia(d))]);
+  }
+  return diariasOk && semanales.every((m) => hechasSemana.has(m.id));
+}
 
 // ---------- Retos ----------
 
@@ -295,12 +353,8 @@ export async function cargarEstado() {
     }
   }
 
-  // ¿Se completaron todas las misiones que contaban ese día?
-  const diaCompleto = (fecha) => {
-    const delDia = misionesDelDia(misiones, fecha);
-    const hechas = porDia.get(fecha) ?? new Set();
-    return delDia.length > 0 && delDia.every((m) => hechas.has(m.id));
-  };
+  // ¿Se completaron todas las misiones que contaban ese día? (el domingo, también las semanales)
+  const diaCompleto = (fecha) => completoDia(misiones, fecha, (f) => porDia.get(f) ?? new Set());
 
   // Recorre los días desde la primera misión hecha hasta hoy llevando la racha:
   // la XP de las misiones de cada día se multiplica según el día de racha en que cae
@@ -315,8 +369,13 @@ export async function cargarEstado() {
       const fecha = claveDia(d);
       const completo = diaCompleto(fecha);
       const mult = multiplicador(rachaPrevia + 1);
+      const hechas = [...(porDia.get(fecha) ?? [])];
+      const semanales = hechas.filter((id) => esSemanal(porId.get(id))).length;
       const base =
-        (porDia.get(fecha)?.size ?? 0) * XP_MISION + (completo ? XP_DIA_COMPLETO : 0) + (extraSueno.get(fecha) ?? 0);
+        (hechas.length - semanales) * XP_MISION +
+        semanales * XP_MISION_SEMANAL +
+        (completo ? XP_DIA_COMPLETO : 0) +
+        (extraSueno.get(fecha) ?? 0);
       const xp = Math.round(base * mult);
       xpMisiones += xp;
       if (fecha === hoy) {
@@ -393,15 +452,18 @@ export async function diasFallados() {
   if (primera > desde) desde = primera;
   if (revisado && revisado >= desde) desde = claveDia(addDays(parseISO(revisado), 1));
 
-  const cumplidas = await db.cumplidas.where('fecha').between(desde, ayer, true, true).toArray();
+  // Desde el lunes de esa semana, para saber qué semanales se hicieron antes del domingo
+  const cumplidas = await db.cumplidas.where('fecha').between(semanaDe(desde).lunes, ayer, true, true).toArray();
   const porId = new Map(misiones.map((m) => [m.id, m]));
+  const hechasDia = (fecha) =>
+    new Set(cumplidas.filter((c) => c.fecha === fecha && cuenta(c, porId)).map((c) => c.misionId));
   const fallados = [];
   for (let d = parseISO(desde); claveDia(d) <= ayer; d = addDays(d, 1)) {
     const fecha = claveDia(d);
-    const delDia = misionesDelDia(misiones, fecha);
-    if (!delDia.length) continue;
-    const hechas = new Set(cumplidas.filter((c) => c.fecha === fecha && cuenta(c, porId)).map((c) => c.misionId));
-    if (!delDia.every((m) => hechas.has(m.id))) fallados.push(fecha);
+    // Días sin nada que hacer (ni diarias, ni semanales que acaben ese domingo) no cuentan
+    const semanales = isSunday(d) ? semanalesDeSemana(misiones, semanaDe(fecha)) : [];
+    if (!misionesDelDia(misiones, fecha).length && !semanales.length) continue;
+    if (!completoDia(misiones, fecha, hechasDia)) fallados.push(fecha);
   }
   return fallados;
 }

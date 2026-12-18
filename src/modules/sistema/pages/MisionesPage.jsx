@@ -1,7 +1,7 @@
 // Editar las misiones diarias: crear, modificar y borrar
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { borrarMision, cargarMisiones, crearMision, editarMision } from '../data.js';
+import { borrarMision, cargarMisiones, crearMision, editarMision, esSemanal } from '../data.js';
 import BackButton from '../../../shared/BackButton.jsx';
 import Rotulo from '../components/Rotulo.jsx';
 import { AYUDA_MISIONES, AYUDA_NUEVA_MISION } from '../ayudas.jsx';
@@ -55,17 +55,21 @@ export default function MisionesPage() {
   const [objetivo, setObjetivo] = useState('');
   // Tipo de la misión nueva: 'marcar' (un toque) o 'cantidad' (− y +, como la de sueño)
   const [tipo, setTipo] = useState('marcar');
+  // Cada cuánto: 'dia' (misión diaria) o 'semana' (una vez de lunes a domingo, el día que se quiera)
+  const [frecuencia, setFrecuencia] = useState('dia');
+  const semanal = frecuencia === 'semana';
   const [cantidad, setCantidad] = useState(CANTIDAD_VACIA);
   // Misión que se está modificando: { id, nombre, objetivo, cantidad?, sueno? } o null
   const [editando, setEditando] = useState(null);
 
-  const cantidadNueva = tipo === 'cantidad' ? leerCantidad(cantidad) : null;
-  const puedeCrear = nombre.trim() && (tipo === 'marcar' || cantidadNueva);
+  // Las semanales se marcan con un toque (sin cantidad)
+  const cantidadNueva = tipo === 'cantidad' && !semanal ? leerCantidad(cantidad) : null;
+  const puedeCrear = nombre.trim() && (tipo === 'marcar' || semanal || cantidadNueva);
 
   const crear = async (e) => {
     e.preventDefault();
     if (!puedeCrear) return;
-    await crearMision(nombre, objetivo, cantidadNueva);
+    await crearMision(nombre, objetivo, cantidadNueva, semanal);
     setNombre('');
     setObjetivo('');
     setCantidad(CANTIDAD_VACIA);
@@ -109,8 +113,21 @@ export default function MisionesPage() {
           autoComplete="off"
         />
 
-        <span className={styles.campoEtiqueta}>Tipo</span>
-        <div className={styles.tipos} role="radiogroup" aria-label="Tipo de misión">
+        <span className={styles.campoEtiqueta}>Cada</span>
+        <div className={styles.tipos} role="radiogroup" aria-label="Cada cuánto">
+          {[['dia', 'Diaria', 'Todos los días'], ['semana', 'Semanal', 'Una vez de lunes a domingo']].map(
+            ([id, texto, detalle]) => (
+              <button key={id} type="button" role="radio" aria-checked={frecuencia === id}
+                className={`${styles.tipo} ${frecuencia === id ? styles.tipoElegido : ''}`} onClick={() => setFrecuencia(id)}>
+                {texto}
+                <small>{detalle}</small>
+              </button>
+            ),
+          )}
+        </div>
+
+        {!semanal && <span className={styles.campoEtiqueta}>Tipo</span>}
+        {!semanal && <div className={styles.tipos} role="radiogroup" aria-label="Tipo de misión">
           {[['marcar', 'Marcar', 'Un toque al hacerla'], ['cantidad', 'Con cantidad', 'Con − y +, como Dormir']].map(
             ([id, texto, detalle]) => (
               <button key={id} type="button" role="radio" aria-checked={tipo === id}
@@ -120,9 +137,9 @@ export default function MisionesPage() {
               </button>
             ),
           )}
-        </div>
+        </div>}
 
-        {tipo === 'marcar' ? (
+        {tipo === 'marcar' || semanal ? (
           <>
             <label className={styles.campoEtiqueta} htmlFor="mision-objetivo">Objetivo (opcional)</label>
             <input
@@ -196,7 +213,10 @@ export default function MisionesPage() {
                 onClick={() => empezarEdicion(m)}
                 aria-label={`Modificar ${m.nombre}`}
               >
-                <span className={styles.nombre}>{m.nombre}</span>
+                <span className={styles.nombre}>
+                  {m.nombre}
+                  {esSemanal(m) && <span className={styles.semanal}> · semanal</span>}
+                </span>
                 {m.objetivo && (
                   <span className={styles.detalle}>
                     [{m.objetivo}

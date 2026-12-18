@@ -1,7 +1,8 @@
 // Textos de ayuda de cada ventana del Sistema (se despliegan al tocar la "!").
 // Los números salen de las constantes de data.js y marcas.js, así siempre coinciden.
 import {
-  PUNTOS_POR_NIVEL, RANGOS_RETO, SUENO_BIEN, SUENO_MIN, XP_DIA_COMPLETO, XP_GYM, XP_MISION, XP_SUENO_EXTRA,
+  PUNTOS_POR_NIVEL, RANGOS_RETO, SUENO_BIEN, SUENO_MIN, XP_DIA_COMPLETO, XP_GYM, XP_MISION, XP_MISION_SEMANAL,
+  XP_SUENO_EXTRA,
 } from './data.js';
 import { XP_RANGO, XP_RECORD } from '../gym/marcas.js';
 
@@ -47,6 +48,17 @@ export const AYUDA_RETOS = (
     <p>Objetivos de <strong>una sola vez</strong> que te pones tú, como «Llegar a 10 dominadas».</p>
     <p>La <strong>dificultad</strong> decide la XP: {retos}.</p>
     <p>Márcalos cuando los consigas. Si los desmarcas o los borras, se resta su XP.</p>
+  </>
+);
+
+export const AYUDA_SEMANALES = (
+  <>
+    <p>Misiones que haces <strong>una vez por semana</strong>, el día que quieras, de lunes a domingo (p. ej. algo que solo puedes hacer el fin de semana).</p>
+    <ul>
+      <li>Cada una da <strong>{XP_MISION_SEMANAL} XP</strong> el día que la marcas (con el multiplicador de la racha de ese día).</li>
+      <li>Cuentan para la <strong>racha</strong> el domingo: si al acabar la semana queda alguna sin hacer, ese domingo no cuenta como completo, la racha vuelve a 0 y te salta la penalización.</li>
+      <li>El lunes empiezan de nuevo.</li>
+    </ul>
   </>
 );
 

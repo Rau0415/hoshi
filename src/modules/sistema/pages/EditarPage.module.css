@@ -212,3 +212,11 @@
 .cantidad .campoEtiqueta {
   margin-bottom: 4px;
 }
+
+/* Etiqueta de las misiones semanales en la lista */
+.semanal {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fd3ff;
+}

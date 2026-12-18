@@ -310,3 +310,9 @@
     filter: brightness(3);
   }
 }
+
+/* Día en que se hizo una misión semanal */
+.cuando {
+  font-size: 13px;
+  color: #8fd3ff;
+}

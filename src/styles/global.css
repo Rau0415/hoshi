@@ -82,10 +82,15 @@ input[type='time'] {
   appearance: none;
   min-width: 0;
   max-width: 100%;
-  display: block;
+  /* Sin el aspecto nativo, iOS pone la fecha arriba de la caja: con flex queda centrada en vertical */
+  display: flex;
+  align-items: center;
 }
 
 input[type='date']::-webkit-date-and-time-value,
 input[type='time']::-webkit-date-and-time-value {
   text-align: left;
+  margin: 0;
+  padding: 0;
+  line-height: normal;
 }

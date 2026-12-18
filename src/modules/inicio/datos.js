@@ -3,7 +3,7 @@
 import { format } from 'date-fns';
 import { db } from '../../db/db.js';
 import { episodiosEmitidos } from '../anime/data.js';
-import { cargarCumplidas, cargarMisiones, claveHoy } from '../sistema/data.js';
+import { cargarCumplidas, cargarMisiones, claveHoy, esSemanal } from '../sistema/data.js';
 import { cargarMes, claveMes, formatoEuros } from '../economia/data.js';
 import { cargarProximas, cuentaAtras } from '../calendario/data.js';
 
@@ -14,7 +14,8 @@ export async function cargarResumen() {
   const [workouts, animes, misiones, hechas, links, canciones, economia, proximas] = await Promise.all([
     db.workouts.where('date').startsWith(mes).toArray(),
     db.animes.toArray(),
-    cargarMisiones(),
+    // Solo las diarias (las semanales no cuentan en el "3/5" del día)
+    cargarMisiones().then((ms) => ms.filter((m) => !esSemanal(m))),
     cargarCumplidas(claveHoy()),
     db.links.where('estado').equals('pendiente').count(),
     db.canciones.where('estado').equals('pendiente').count(),

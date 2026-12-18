@@ -1,4 +1,4 @@
-// Pantalla principal del Sistema: estado del cazador, misión diaria,
+// Pantalla principal del Sistema: estado del cazador, misión diaria, misiones semanales,
 // estadísticas y retos. Aquí también salen las ventanas de LEVEL UP / LEVEL DOWN,
 // de rango y de misión diaria completada.
 import { useEffect, useRef, useState } from 'react';
@@ -7,6 +7,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   alternarMision,
   alternarReto,
+  alternarSemanal,
+  cargarSemanalesHechas,
+  esSemanal,
+  semanaDe,
+  XP_MISION_SEMANAL,
   ajustarStats,
   cargarCumplidas,
   cargarEstado,
@@ -27,7 +32,9 @@ import {
 } from '../data.js';
 import Racha from '../components/Racha.jsx';
 import MisionCompletada from '../components/MisionCompletada.jsx';
-import { AYUDA_ESTADO, AYUDA_MISIONES, AYUDA_RETOS, AYUDA_STATS } from '../ayudas.jsx';
+import { AYUDA_ESTADO, AYUDA_MISIONES, AYUDA_RETOS, AYUDA_SEMANALES, AYUDA_STATS } from '../ayudas.jsx';
+import { differenceInCalendarDays, format, parseISO } from 'date-fns';
+import { es } from 'date-fns/locale';
 import SistemaHeader from '../components/SistemaHeader.jsx';
 import Rotulo from '../components/Rotulo.jsx';
 import VentanaSistema from '../components/VentanaSistema.jsx';
@@ -40,7 +47,11 @@ import styles from './EstadoPage.module.css';
 export default function EstadoPage() {
   const hoy = claveHoy();
   const estado = useLiveQuery(cargarEstado);
-  const misiones = useLiveQuery(cargarMisiones);
+  const todas = useLiveQuery(cargarMisiones);
+  // Las diarias (se reinician cada día) y las semanales (una vez de lunes a domingo)
+  const misiones = todas?.filter((m) => !esSemanal(m));
+  const semanales = todas?.filter(esSemanal);
+  const semanaHechas = useLiveQuery(() => cargarSemanalesHechas(hoy), [hoy]);
   const hechas = useLiveQuery(() => cargarCumplidas(hoy), [hoy]);
   const retos = useLiveQuery(cargarRetos);
   // Cantidades apuntadas hoy en las misiones con cantidad (sueño y las del usuario)
@@ -121,7 +132,7 @@ export default function EstadoPage() {
     }
   };
 
-  if (!estado || !misiones || !hechas || !retos) return null;
+  if (!estado || !misiones || !hechas || !retos || !semanaHechas) return null;
 
   const pendientes = retos.filter((r) => !r.completadoEn);
   const completados = retos.length - pendientes.length;
@@ -242,6 +253,49 @@ export default function EstadoPage() {
             </>
           )}
         </section>
+
+        {/* ---------- Misiones semanales ---------- */}
+        {semanales.length > 0 && (
+          <section className={sistema.ventana}>
+            <Rotulo ayuda={AYUDA_SEMANALES}>Misión semanal</Rotulo>
+            <p className={styles.llegada}>
+              {(() => {
+                const quedan = differenceInCalendarDays(parseISO(semanaDe(hoy).domingo), parseISO(hoy));
+                return quedan === 0 ? '[Último día: hoy acaba la semana.]' : `[Quedan ${quedan + 1} días, hasta el domingo.]`;
+              })()}
+            </p>
+            <ul className={styles.misiones}>
+              {semanales.map((m) => {
+                const dia = semanaHechas.get(m.id);
+                return (
+                  <li key={m.id}>
+                    <button
+                      className={`${styles.mision} ${dia ? styles.hecha : ''}`}
+                      onClick={() => alternarSemanal(m.id, hoy)}
+                      aria-pressed={!!dia}
+                    >
+                      <span className={styles.misionNombre}>
+                        {m.nombre}
+                        {dia && (
+                          <span className={styles.cuando}>
+                            {' '}· {dia === hoy ? 'hoy' : `el ${format(parseISO(dia), 'EEEE', { locale: es })}`}
+                          </span>
+                        )}
+                      </span>
+                      {m.objetivo && <span className={styles.misionObjetivo}>[{m.objetivo}]</span>}
+                      <span className={`${sistema.casilla} ${dia ? sistema.casillaMarcada : ''}`} aria-hidden="true">
+                        {dia && '✓'}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className={styles.advertencia}>
+              Cada una da <strong>{XP_MISION_SEMANAL} XP</strong>. Si el domingo queda alguna sin hacer, se rompe la racha.
+            </p>
+          </section>
+        )}
 
         {/* ---------- Estadísticas ---------- */}
         <section className={sistema.ventana}>
