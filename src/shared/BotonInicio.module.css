@@ -1,0 +1,28 @@
+.boton {
+  position: fixed;
+  top: calc(var(--safe-top) + 8px);
+  left: calc(var(--safe-left) + 10px);
+  /* Por debajo de las ventanas emergentes (z-index 30 o más) */
+  z-index: 20;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgb(0 0 0 / 0.45);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform var(--transition-fast);
+}
+
+.boton:active {
+  transform: scale(0.9);
+}
+
+/* Las ventanas emergentes de cada apartado quedan dentro de su contenedor y no pueden
+   taparlo: mientras hay una abierta, la estrella se esconde (se cierran con su X) */
+:global(body:has([role='dialog'], [role='alertdialog'])) .boton {
+  display: none;
+}

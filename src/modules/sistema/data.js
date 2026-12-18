@@ -19,6 +19,10 @@ export const XP_DIA_COMPLETO = 20; // bonus por completar todas las del día
 // +10 % por cada día seguido (día 1 ×1, día 2 ×1,1 … día 11 en adelante ×2)
 export const multiplicador = (diaDeRacha) => Math.min(2, 1 + 0.1 * Math.max(0, diaDeRacha - 1));
 export const XP_GYM = 30; // cada día con tipo marcado en Gym
+// Misión de sueño: se apuntan las horas dormidas
+export const SUENO_MIN = 6.5; // desde aquí cuenta como hecha (no rompe la racha)
+export const SUENO_BIEN = 8; // desde aquí da XP extra
+export const XP_SUENO_EXTRA = 10;
 // Las marcas personales del Gym también dan XP (récords y rangos): ver gym/marcas.js
 export const PUNTOS_POR_NIVEL = 3;
 const STAT_BASE = 10;
@@ -98,10 +102,49 @@ export const editarMision = (id, nombre, objetivo = '') =>
  */
 export const borrarMision = (id) => db.misiones.update(id, { borradaEn: claveHoy() });
 
+// Una fila de "cumplidas" cuenta como hecha salvo que sea de sueño con menos horas de las mínimas
+const cuenta = (fila) => fila.horas == null || fila.horas >= SUENO_MIN;
+
 /** Ids de las misiones hechas en un día. */
 export async function cargarCumplidas(fecha) {
   const filas = await db.cumplidas.where('fecha').equals(fecha).toArray();
-  return new Set(filas.map((f) => f.misionId));
+  return new Set(filas.filter(cuenta).map((f) => f.misionId));
+}
+
+/** Horas dormidas apuntadas en un día para la misión de sueño (o null). */
+export async function cargarHorasSueno(misionId, fecha) {
+  return (await db.cumplidas.get({ misionId, fecha }))?.horas ?? null;
+}
+
+/** Apunta (o borra, con null) las horas dormidas de un día. */
+export async function guardarHorasSueno(misionId, fecha, horas) {
+  const existente = await db.cumplidas.get({ misionId, fecha });
+  if (horas == null) {
+    if (existente) await db.cumplidas.delete(existente.id);
+  } else if (existente) {
+    await db.cumplidas.update(existente.id, { horas });
+  } else {
+    await db.cumplidas.add({ misionId, fecha, horas, createdAt: Date.now() });
+  }
+}
+
+// ---------- Misiones de agua y sueño ----------
+
+const CLAVE_MISIONES_BASE = 'sistema.misionesBase';
+
+/** Crea una sola vez las misiones de agua y sueño (decisión del usuario, Fase 9). */
+export async function crearMisionesBase() {
+  await db.transaction('rw', db.misiones, db.settings, async () => {
+    if (await db.settings.get(CLAVE_MISIONES_BASE)) return;
+    const ahora = Date.now();
+    const base = { desde: claveHoy(), borradaEn: null };
+    await db.misiones.bulkAdd([
+      { ...base, nombre: 'Beber agua', objetivo: '2L', createdAt: ahora },
+      // La de sueño no se marca con un toque: se apuntan las horas (tipo 'sueno')
+      { ...base, nombre: 'Dormir', objetivo: '6,5h', tipo: 'sueno', createdAt: ahora + 1 },
+    ]);
+    await db.settings.put({ key: CLAVE_MISIONES_BASE, value: true });
+  });
 }
 
 /** Marca o desmarca una misión en un día. */
@@ -200,10 +243,12 @@ export async function cargarEstado() {
   // Misiones hechas agrupadas por día (solo de misiones que existen)
   const ids = new Set(misiones.map((m) => m.id));
   const porDia = new Map();
+  const extraSueno = new Map(); // XP extra por haber dormido bien, por día
   for (const c of cumplidas) {
-    if (!ids.has(c.misionId)) continue;
+    if (!ids.has(c.misionId) || !cuenta(c)) continue;
     if (!porDia.has(c.fecha)) porDia.set(c.fecha, new Set());
     porDia.get(c.fecha).add(c.misionId);
+    if (c.horas >= SUENO_BIEN) extraSueno.set(c.fecha, (extraSueno.get(c.fecha) ?? 0) + XP_SUENO_EXTRA);
   }
 
   // ¿Se completaron todas las misiones que contaban ese día?
@@ -226,7 +271,8 @@ export async function cargarEstado() {
       const fecha = claveDia(d);
       const completo = diaCompleto(fecha);
       const mult = multiplicador(rachaPrevia + 1);
-      const base = (porDia.get(fecha)?.size ?? 0) * XP_MISION + (completo ? XP_DIA_COMPLETO : 0);
+      const base =
+        (porDia.get(fecha)?.size ?? 0) * XP_MISION + (completo ? XP_DIA_COMPLETO : 0) + (extraSueno.get(fecha) ?? 0);
       const xp = Math.round(base * mult);
       xpMisiones += xp;
       if (fecha === hoy) {
@@ -309,7 +355,7 @@ export async function diasFallados() {
     const fecha = claveDia(d);
     const delDia = misionesDelDia(misiones, fecha);
     if (!delDia.length) continue;
-    const hechas = new Set(cumplidas.filter((c) => c.fecha === fecha).map((c) => c.misionId));
+    const hechas = new Set(cumplidas.filter((c) => c.fecha === fecha && cuenta(c)).map((c) => c.misionId));
     if (!delDia.every((m) => hechas.has(m.id))) fallados.push(fecha);
   }
   return fallados;

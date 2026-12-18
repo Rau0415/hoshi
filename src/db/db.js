@@ -62,3 +62,13 @@ db.version(6).stores({
 db.version(7).stores({
   canciones: '++id, tipo, estado, createdAt',
 });
+
+// Versión 8: apartado Economía (gastos y suscripciones).
+//   gastos: importe (€), categoria, fecha 'YYYY-MM-DD', nota, createdAt
+//   suscripciones: nombre, importe (€), periodo (mes|anio), dia (de cobro), mes (solo anuales, 1-12),
+//                  desde 'YYYY-MM-DD' (primer cobro que cuenta), createdAt
+//   settings: 'economia.presupuesto' (€ al mes)
+db.version(8).stores({
+  gastos: '++id, fecha, categoria, createdAt',
+  suscripciones: '++id, createdAt',
+});

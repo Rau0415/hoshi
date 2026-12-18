@@ -1,0 +1,43 @@
+// Datos vivos de cada tarjeta de Inicio: una frase corta por apartado.
+// Se leen directamente de la base de datos para no cargar el código de cada apartado.
+import { format } from 'date-fns';
+import { db } from '../../db/db.js';
+import { episodiosEmitidos } from '../anime/data.js';
+import { cargarCumplidas, cargarMisiones, claveHoy } from '../sistema/data.js';
+import { cargarMes, claveMes, formatoEuros } from '../economia/data.js';
+
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
+export async function cargarResumen() {
+  const mes = format(new Date(), 'yyyy-MM');
+  const [workouts, animes, misiones, hechas, links, canciones, economia] = await Promise.all([
+    db.workouts.where('date').startsWith(mes).toArray(),
+    db.animes.toArray(),
+    cargarMisiones(),
+    cargarCumplidas(claveHoy()),
+    db.links.where('estado').equals('pendiente').count(),
+    db.canciones.where('estado').equals('pendiente').count(),
+    cargarMes(claveMes(new Date())),
+  ]);
+
+  const entrenos = workouts.filter((w) => w.type).length;
+  const porVer = animes.filter((a) => a.estado === 'aldia' && episodiosEmitidos(a) > a.progreso).length;
+  const viendo = animes.filter((a) => a.estado === 'viendo').length;
+  const hechasHoy = misiones.filter((m) => hechas.has(m.id)).length;
+
+  return {
+    gym: entrenos ? `${plural(entrenos, 'día', 'días')} este mes` : 'Sin entrenos este mes',
+    anime: porVer
+      ? `${plural(porVer, 'episodio', 'episodios')} por ver`
+      : viendo
+        ? `${plural(viendo, 'serie', 'series')} viendo`
+        : `${plural(animes.length, 'serie', 'series')}`,
+    sistema: misiones.length ? `Misiones ${hechasHoy}/${misiones.length}` : 'Sin misiones',
+    links: links ? `${plural(links, 'carta pendiente', 'cartas pendientes')}` : 'Nada pendiente',
+    musica: canciones ? `${plural(canciones, 'canción', 'canciones')} por escuchar` : 'Nada por escuchar',
+    economia: economia.presupuesto
+      ? `${formatoEuros(economia.total)} de ${formatoEuros(economia.presupuesto)}`
+      : `${formatoEuros(economia.total)} este mes`,
+    ajustes: 'Copia de seguridad',
+  };
+}

@@ -1,7 +1,8 @@
-// Estructura común: contenido de la pantalla + tab bar inferior
+// Estructura común: contenido de la pantalla + botón ☆ para volver a Inicio
+// (desde la Fase 9 no hay barra inferior: se navega desde Inicio)
 import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import TabBar from './TabBar.jsx';
+import BotonInicio from '../shared/BotonInicio.jsx';
 import AvisoPenalizacion from '../modules/sistema/components/AvisoPenalizacion.jsx';
 import styles from './Layout.module.css';
 
@@ -20,7 +21,8 @@ export default function Layout() {
           <Outlet />
         </Suspense>
       </main>
-      <TabBar />
+      {/* En los apartados (no en Inicio), la estrella para volver */}
+      {modulo && <BotonInicio />}
       {/* Ventana de penalización del Sistema: sale al abrir la app, en cualquier apartado */}
       <AvisoPenalizacion />
     </div>

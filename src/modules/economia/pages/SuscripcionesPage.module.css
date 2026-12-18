@@ -1,0 +1,120 @@
+.totales {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}
+
+.etiqueta {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fc3d6;
+}
+
+.cifra {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.lista {
+  list-style: none;
+}
+
+.suscripcion {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: #eaf8ff;
+}
+
+.lista li + li {
+  border-top: 1px solid rgb(94 200 240 / 0.12);
+}
+
+/* Inicial en una "gota" azul */
+.inicial {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: #062030;
+  background: radial-gradient(circle at 35% 30%, #c9f1ff, var(--accent-economia) 60%, #2a7fa3);
+  border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+}
+
+.texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nombre {
+  font-size: 17px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.texto small,
+.precio small {
+  font-size: 12px;
+  color: #9fc3d6;
+}
+
+.precio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.pista {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #6aa9c4;
+}
+
+.campos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.periodo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.opcion {
+  min-height: 44px;
+  font-weight: 600;
+  color: #cdeffc;
+  border: 1px solid rgb(94 200 240 / 0.3);
+  border-radius: 12px;
+}
+
+.elegida {
+  color: #062030;
+  background: var(--accent-economia);
+  border-color: var(--accent-economia);
+}
+
+.etiquetaCampo {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #9fc3d6;
+}
+
+.anadir {
+  width: 100%;
+  margin-top: 12px;
+}

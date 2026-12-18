@@ -2,7 +2,7 @@
 .capa {
   position: fixed;
   inset: 0;
-  z-index: 30; /* por encima de la tab bar */
+  z-index: 30; /* por encima del botón de Inicio */
   display: flex;
   /* Si hay muchas viñetas y no caben, la capa permite hacer scroll */
   overflow-y: auto;

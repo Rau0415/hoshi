@@ -49,7 +49,7 @@ Una app personal con varios apartados (Gym, y más adelante otros como Economía
   - `viewport-fit=cover` y márgenes con `env(safe-area-inset-*)` (notch y barra inferior).
   - Metas de iOS: `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, `apple-touch-icon`.
   - Botones grandes y fáciles de pulsar (mínimo 44×44 px).
-- **Navegación**: barra inferior tipo app (tab bar) con un icono por apartado. Al principio solo está **Gym**; el resto se añadirá en fases futuras.
+- **Navegación** (cambiada en la Fase 9, decisión del usuario): **sin barra inferior**. La app abre en **Inicio**, un mosaico con una tarjeta por apartado; cada apartado tiene arriba a la izquierda un **botón de estrella (☆)** para volver a Inicio (sección 12).
 - **Persistencia**: pedir `navigator.storage.persist()` al iniciar para que iOS no borre los datos.
 - **Arquitectura modular**: cada apartado en su carpeta, independiente de los demás.
 
@@ -57,7 +57,7 @@ Una app personal con varios apartados (Gym, y más adelante otros como Economía
 
 ```
 src/
-  app/            # layout, router, tab bar, tema global
+  app/            # layout, router, tema global
   db/             # instancia de Dexie y esquema (versionado)
   modules/
     gym/          # todo el apartado Gym (páginas, componentes, estilos, lógica)
@@ -177,7 +177,7 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 - Cabecera con imagen personalizable.
 
 ### Fase 4 — Ajustes y copia de seguridad
-- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links y canciones (`contarDatos` en `backup.js`).
+- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links, canciones, gastos y suscripciones (`contarDatos` en `backup.js`).
 
 ### Fase 5 — Anime (ver sección 8)
 - **Esperar** a que el usuario pase las fotos de ambiente y su lista de animes antes de empezar.
@@ -192,6 +192,16 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 
 ### Fase 8 — Música (ver sección 11)
 - Apartado para guardar canciones y playlists, con el ambiente de Reze (Chainsaw Man).
+
+### Fase 9 — Inicio y misión de sueño (ver secciones 12 y 9)
+- Pantalla de Inicio con todos los apartados, quitar la tab bar y botón ☆ en cada apartado.
+- Misiones diarias de agua y sueño.
+
+### Fase 10 — Economía (ver sección 13)
+- Gastos con presupuesto mensual y gráfica por categoría, y suscripciones. Ambiente de Tensei Slime. **Esperar las fotos del usuario.**
+
+### Fase 11 — Calendario (ver sección 14)
+- Cumpleaños, citas, renovaciones de suscripciones, entrenos y estrenos de anime. Ambiente de Frieren. **Esperar las fotos del usuario.**
 
 ### Fases futuras
 - Nuevos apartados (Economía, Pendientes, Hábitos, Noticias…). **Se definirán con el usuario antes de construirlos**; no los empieces sin una especificación.
@@ -249,8 +259,10 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 - Al completar **todas** las misiones del día sale la ventana **"Misión completada"** con las recompensas: XP ganada, racha y multiplicador. Una misión nueva cuenta desde el día en que se crea; borrarla la archiva desde ese día (la XP ganada se conserva).
 - Las ventanas emergentes del Sistema (penalización, LEVEL UP, rango ascendido) **se cierran solo con la X**. La primera vez que se abre el apartado se toma el nivel actual sin avisar.
 - **Subir de nivel**: ventana de "LEVEL UP" y puntos para repartir entre las estadísticas. Al cambiar de rango, ventana de "rango ascendido".
+- **Agua y sueño** (Fase 9): se crean solas una vez (marca `sistema.misionesBase`). **"Beber 2 L"** es una misión normal. **"Dormir"** (`tipo: 'sueno'`) no se marca con un toque: se apuntan las **horas dormidas**; con **6,5 h** o más cuenta como hecha (no rompe la racha) y con **8 h** o más da XP extra.
 
 ### 9.2 Números (valores iniciales, ajustables)
+- Sueño: cuenta como hecha desde **6,5 h**; **+10 XP** extra si se llega a **8 h** (también se multiplica por la racha).
 - XP: misión diaria **10**; bonus por completar todas las del día **20**; día de Gym **30**; reto según rango E 50 · D 100 · C 200 · B 400 · A 700 · S 1000.
 - Marcas del Gym (cuentan en "Gym"): **25** por cada marca batida y **100** por cada rango actual de un músculo (D = 100 … S = 500).
 - **Racha de misiones** (días seguidos con todas las misiones hechas): la XP de las misiones de cada día se multiplica **+10 % por día de racha, hasta ×2** (día 1 ×1, día 2 ×1,1 … día 11 ×2). Se muestra con una **llama azul** y el número de días.
@@ -263,7 +275,7 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 ### 9.3 Modelo de datos (Dexie, `db.version(4)`)
 ```
 misiones:   ++id, createdAt                  // plantillas: nombre, objetivo, desde ('YYYY-MM-DD'), borradaEn
-cumplidas:  ++id, &[misionId+fecha], fecha    // misión diaria hecha un día ('YYYY-MM-DD')
+cumplidas:  ++id, &[misionId+fecha], fecha    // misión diaria hecha un día ('YYYY-MM-DD'); la de sueño guarda además `horas`
 retos:      ++id, completado, createdAt       // nombre, rango (e|d|c|b|a|s), completado, completadoEn
 // settings: 'sistema.stats' (puntos asignados), 'sistema.statsOrden' (orden en que se repartieron),
 //           'sistema.nivelVisto', 'sistema.ultimaPenalizacion'
@@ -317,3 +329,26 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 ### 11.3 Estilo
 - **Noche de lluvia** del arco de Reze: fondo morado oscuro con gotas de lluvia cayendo, acento **verde** de los ojos de Reze (`--accent-musica`), detalles de vinilo/casete y tipografía con aire de cartel.
 - Fotos del usuario en `src/modules/musica/assets/`: `reze-lluvia.jpg` (cabecera, sus ojos bajo la lluvia), `reze-sonrisa.jpg` (nada por escuchar), `denji-flores.jpg` (sin escuchadas) y `reze-ojos.jpg` (sin playlists).
+
+## 12. Inicio (definido el 2026-12-18, Fase 9)
+- Pantalla de entrada de la app (ruta `/`): **mosaico de tarjetas**, una por apartado, con la foto de su cabecera, su nombre y un **dato vivo** (p. ej. "3/5 misiones", "2 episodios por ver", "3 cartas pendientes").
+- Sustituye a la tab bar: **no hay barra inferior**. Cada apartado lleva arriba a la izquierda un botón **☆** (`shared/BotonInicio.jsx`, puesto en `Layout.jsx`) que vuelve a Inicio. La pantalla está en `src/modules/inicio/`.
+- Estilo propio de Hoshi (星): cielo nocturno con estrellas, tarjetas con el color de acento de cada apartado.
+
+## 13. Apartado Economía (definido el 2026-12-18, Fase 10; Tensei Shitara Slime Datta Ken)
+- **Gastos**: importe en €, categoría (Comida, Súper, Transporte, Ocio, Ropa, Casa, Salud, Otros), fecha y nota opcional. Se apuntan en dos toques.
+- **Presupuesto mensual** total, con barra de lo que se lleva gastado en el mes.
+- **Gráfica por categoría** del mes y comparación con meses anteriores.
+- **Suscripciones**: nombre, importe, periodicidad (mensual o anual) y día de cobro. Total al mes y al año y próxima renovación de cada una. **Cuentan en el gasto del mes** al llegar su día de cobro.
+- **Modelo de datos** (`db.version(8)`): `gastos: ++id, fecha, categoria, createdAt` (importe, nota) y `suscripciones: ++id, createdAt` (nombre, importe, periodo mes|anio, dia, mes, desde). Presupuesto en `settings` ('economia.presupuesto'). Los cobros de suscripciones no se guardan: se calculan (`cobrosDelMes` en `data.js`) y salen en los gastos con la categoría "Suscripciones".
+- **Estilo Tempest**: fondo azul noche, acento **azul Rimuru** (`--accent-economia`), cantidades en **oro** (`--economia-oro`) y paneles redondeados y translúcidos como un slime. Pestañas Gastos / Suscripciones.
+- Fotos del usuario en `src/modules/economia/assets/`: `tempest-valle.jpg` (cabecera: Rimuru sobre el tocón ante Tempest), `rimuru-perfil.jpg` (tarjeta de Inicio y sin suscripciones), `rimuru-mascara.jpg` (mes sin gastos) y `guy-pagar.jpg` (Guy Crimson, aviso de presupuesto superado).
+
+## 14. Apartado Calendario (definido el 2026-12-18, Fase 11; Frieren)
+- Vista de mes y lista de **próximas fechas** con cuenta atrás ("en 5 días").
+- **Cumpleaños**: se repiten cada año; si se sabe el año de nacimiento, dice la edad que cumple.
+- **Citas y eventos**: un día con hora opcional y nota.
+- **Renovaciones de suscripciones** (de Economía) y **estrenos de anime** (próximo episodio de las series Viendo o Al día) salen solos.
+- **Entrenos del Gym**, de forma **sutil**: solo una marca pequeña en los días entrenados (el detalle está en Gym).
+- Sin notificaciones push: se ve al abrir la app.
+- Ambiente de Frieren (el paso del tiempo). Fotos del usuario en `src/modules/calendario/assets/` (pendientes).

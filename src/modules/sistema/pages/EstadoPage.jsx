@@ -10,6 +10,11 @@ import {
   ajustarStats,
   cargarCumplidas,
   cargarEstado,
+  cargarHorasSueno,
+  guardarHorasSueno,
+  SUENO_BIEN,
+  SUENO_MIN,
+  XP_SUENO_EXTRA,
   cargarMisiones,
   cargarNivelVisto,
   cargarRetos,
@@ -39,6 +44,9 @@ export default function EstadoPage() {
   const misiones = useLiveQuery(cargarMisiones);
   const hechas = useLiveQuery(() => cargarCumplidas(hoy), [hoy]);
   const retos = useLiveQuery(cargarRetos);
+  // Misión de sueño (si existe) y las horas apuntadas hoy
+  const sueno = misiones?.find((m) => m.tipo === 'sueno');
+  const horas = useLiveQuery(() => (sueno ? cargarHorasSueno(sueno.id, hoy) : null), [sueno?.id, hoy]);
 
   // Subida de nivel pendiente de mostrar: { desde, hasta, paso }
   const [subida, setSubida] = useState(null);
@@ -74,10 +82,23 @@ export default function EstadoPage() {
   const marcarMision = async (id) => {
     const marcando = !hechas.has(id);
     await alternarMision(id, hoy);
-    if (marcando && misiones.every((m) => m.id === id || hechas.has(m.id))) {
+    if (marcando) await comprobarCompleta(id);
+  };
+
+  // Si con este cambio quedan todas hechas, sale la ventana de misión completada
+  const comprobarCompleta = async (id) => {
+    if (misiones.every((m) => m.id === id || hechas.has(m.id))) {
       const e = await cargarEstado();
       setCompletada({ xp: e.xpHoy, mult: e.multiplicadorHoy, racha: e.racha, misiones: misiones.length });
     }
+  };
+
+  // Sueño: − / + de media en media hora (la primera vez empieza en 7 h)
+  const cambiarHoras = async (delta) => {
+    const antes = horas ?? null;
+    const nuevas = antes == null ? (delta > 0 ? 7 : 6) : Math.min(14, Math.max(0, antes + delta));
+    await guardarHorasSueno(sueno.id, hoy, nuevas);
+    if (!hechas.has(sueno.id) && nuevas >= SUENO_MIN) await comprobarCompleta(sueno.id);
   };
 
   const cerrarBajada = () => {
@@ -162,6 +183,27 @@ export default function EstadoPage() {
               <ul className={styles.misiones}>
                 {misiones.map((m) => {
                   const hecha = hechas.has(m.id);
+                  if (m.tipo === 'sueno') {
+                    const texto = horas == null ? '–' : String(horas).replace('.', ',');
+                    return (
+                      <li key={m.id}>
+                        <div className={`${styles.mision} ${hecha ? styles.hecha : ''}`}>
+                          <span className={styles.misionNombre}>
+                            {m.nombre}
+                            {horas >= SUENO_BIEN && <span className={styles.extra}> +{XP_SUENO_EXTRA} XP</span>}
+                          </span>
+                          <span className={styles.sueno}>
+                            <button className={styles.paso} onClick={() => cambiarHoras(-0.5)} aria-label="Media hora menos">−</button>
+                            <span className={styles.misionObjetivo} aria-live="polite">[{texto}h/{m.objetivo || `${SUENO_MIN}h`}]</span>
+                            <button className={styles.paso} onClick={() => cambiarHoras(0.5)} aria-label="Media hora más">+</button>
+                          </span>
+                          <span className={`${sistema.casilla} ${hecha ? sistema.casillaMarcada : ''}`} aria-hidden="true">
+                            {hecha && '✓'}
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  }
                   return (
                     <li key={m.id}>
                       <button

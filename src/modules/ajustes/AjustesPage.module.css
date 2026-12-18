@@ -11,7 +11,7 @@
     var(--pizarra);
 }
 
-/* Debajo de la tab bar (translúcida) también se ve la pizarra */
+/* Bajo la barra de inicio del iPhone también se ve la pizarra */
 :global(div[data-module='ajustes']) {
   background: var(--pizarra);
 }

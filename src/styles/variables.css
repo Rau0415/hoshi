@@ -30,6 +30,8 @@
   --accent-links: #5cc46f;      /* verde de Gon (Hunter x Hunter, Greed Island) */
   --accent-musica: #9be36d;     /* verde de los ojos de Reze (Chainsaw Man) */
   --musica-fondo: #120b1c;      /* morado de noche de lluvia */
+  --accent-economia: #5ec8f0;   /* azul de Rimuru (Tensei Slime) */
+  --economia-oro: #f2c14e;      /* oro de las monedas */
   --accent: var(--color-text);  /* acento por defecto si no hay apartado */
   --on-accent: var(--color-bg); /* color del texto encima del acento (oscuro sobre crema) */
 
@@ -40,7 +42,7 @@
   /* Medidas */
   --radius: 14px;
   --tap-min: 44px;              /* tamaño mínimo de botón según Apple */
-  --tabbar-height: 64px;
+  --tabbar-height: 0px;         /* sin barra inferior desde la Fase 9 (se navega desde Inicio) */
 
   /* Márgenes seguros del iPhone (notch y barra inferior) */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -82,4 +84,9 @@
 [data-module='musica'] {
   --accent: var(--accent-musica);
   --on-accent: #0f1a08;
+}
+
+[data-module='economia'] {
+  --accent: var(--accent-economia);
+  --on-accent: #062030; /* azul muy oscuro sobre azul Rimuru */
 }

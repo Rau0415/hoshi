@@ -147,6 +147,35 @@
   text-shadow: 0 0 8px rgb(79 179 255 / 0.9);
 }
 
+/* Misión de sueño: horas con botones − y + */
+.sueno {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.paso {
+  width: 36px;
+  height: 40px;
+  font-size: 22px;
+  line-height: 1;
+  color: #a8e6ff;
+  border: 1px solid rgb(79 179 255 / 0.45);
+  border-radius: 6px;
+  background: rgb(79 179 255 / 0.08);
+}
+
+.paso:active {
+  background: rgb(79 179 255 / 0.3);
+}
+
+/* XP extra por dormir bien */
+.extra {
+  font-size: 13px;
+  color: #ffe27a;
+  text-shadow: 0 0 6px rgb(255 216 74 / 0.7);
+}
+
 .advertencia {
   text-align: center;
   font-size: 13px;

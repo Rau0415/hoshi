@@ -2,7 +2,7 @@
 .capa {
   position: fixed;
   inset: 0;
-  z-index: 30; /* por encima de la tab bar */
+  z-index: 30; /* por encima del botón de Inicio */
   display: flex;
   overflow-y: auto;
   padding: calc(var(--safe-top) + 28px) 22px calc(var(--safe-bottom) + 28px);

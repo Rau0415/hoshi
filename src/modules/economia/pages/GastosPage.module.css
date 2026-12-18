@@ -1,0 +1,316 @@
+.mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flecha {
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  color: #8fd8f5;
+}
+
+.flecha:disabled {
+  opacity: 0.25;
+}
+
+.nombreMes {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  text-transform: capitalize;
+  color: #eaf8ff;
+}
+
+.llevas {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fc3d6;
+}
+
+.total {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 18px rgb(242 193 78 / 0.35);
+}
+
+.barra {
+  height: 12px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5ec8f0, #8fe3ff);
+  box-shadow: 0 0 10px rgb(94 200 240 / 0.6);
+  transition: width 500ms ease;
+}
+
+.barraPasada .relleno {
+  background: linear-gradient(90deg, #e0453a, #ff7a5c);
+  box-shadow: 0 0 10px rgb(255 80 60 / 0.6);
+}
+
+.presupuesto {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 15px;
+  color: #cdeffc;
+}
+
+.editar {
+  color: #6aa9c4;
+  font-size: 13px;
+}
+
+.presupuestoForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Presupuesto superado: viñeta con Guy Crimson */
+.factura {
+  position: relative;
+  min-height: 130px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgb(255 80 60 / 0.5);
+  box-shadow: 0 0 20px rgb(255 80 60 / 0.25);
+}
+
+.factura img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 40%;
+}
+
+.factura p {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 6px 10px;
+  text-align: right;
+  font-size: 14px;
+  color: #fff;
+  background: rgb(80 0 0 / 0.75);
+  border-radius: 10px;
+}
+
+.importe {
+  min-height: 60px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  text-align: center;
+  color: var(--economia-oro);
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.categoria {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12px;
+  color: #cdeffc;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.2);
+}
+
+.categoria span {
+  font-size: 20px;
+}
+
+.elegida {
+  border-color: var(--color);
+  background: color-mix(in srgb, var(--color) 22%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color) 40%, transparent);
+  color: #fff;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+}
+
+.fecha {
+  flex: 0 0 auto;
+  width: 9.5em;
+  font-size: 15px;
+}
+
+.apuntar {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Reparto por categoría */
+.reparto {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reparto li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 4px;
+  font-size: 15px;
+  color: #eaf8ff;
+}
+
+.repartoBarra {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  overflow: hidden;
+}
+
+.repartoBarra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* Columnas de los últimos meses */
+.historial {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  height: 140px;
+}
+
+.historial li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+}
+
+.columna {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 8px 8px 3px 3px;
+  background: rgb(94 200 240 / 0.35);
+}
+
+.esteMes .columna {
+  background: var(--accent-economia);
+  box-shadow: 0 0 10px rgb(94 200 240 / 0.5);
+}
+
+.historialValor {
+  font-size: 11px;
+  color: #9fc3d6;
+}
+
+.historialMes {
+  font-size: 12px;
+  text-transform: capitalize;
+  color: #cdeffc;
+}
+
+.esteMes .historialMes,
+.esteMes .historialValor {
+  color: var(--economia-oro);
+  font-weight: 700;
+}
+
+/* Movimientos */
+.dia + .dia {
+  margin-top: 10px;
+}
+
+.diaFecha {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #8fd8f5;
+}
+
+.dia ul {
+  list-style: none;
+}
+
+.movimiento {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: #eaf8ff;
+}
+
+.movimiento:disabled {
+  opacity: 1;
+}
+
+.icono {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color) 60%, transparent);
+}
+
+.texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.texto span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.texto small {
+  font-size: 12px;
+  color: #9fc3d6;
+}
+
+.pista {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #6aa9c4;
+}

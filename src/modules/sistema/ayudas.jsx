@@ -1,7 +1,7 @@
 // Textos de ayuda de cada ventana del Sistema (se despliegan al tocar la "!").
 // Los números salen de las constantes de data.js y marcas.js, así siempre coinciden.
 import {
-  PUNTOS_POR_NIVEL, RANGOS_RETO, XP_DIA_COMPLETO, XP_GYM, XP_MISION,
+  PUNTOS_POR_NIVEL, RANGOS_RETO, SUENO_BIEN, SUENO_MIN, XP_DIA_COMPLETO, XP_GYM, XP_MISION, XP_SUENO_EXTRA,
 } from './data.js';
 import { XP_RANGO, XP_RECORD } from '../gym/marcas.js';
 
@@ -26,6 +26,7 @@ export const AYUDA_MISIONES = (
     <ul>
       <li>Cada misión hecha: <strong>{XP_MISION} XP</strong>. Hacerlas todas: <strong>{XP_DIA_COMPLETO} XP</strong> más.</li>
       <li><strong>Racha</strong> (llama azul): días seguidos completándolas todas. Cada día de racha suma <strong>+10 % de XP</strong>, hasta <strong>×2</strong>.</li>
+      <li><strong>Dormir:</strong> apunta las horas con − y +. Desde <strong>{String(SUENO_MIN).replace('.', ',')} h</strong> cuenta como hecha y desde <strong>{SUENO_BIEN} h</strong> da <strong>{XP_SUENO_EXTRA} XP</strong> más.</li>
       <li><strong>Penalización:</strong> si un día no las completas todas, al abrir la app te salta el aviso y la racha vuelve a 0. La XP ganada no se pierde.</li>
     </ul>
     <p>Puedes crearlas, modificarlas o borrarlas en «Editar misiones». Una misión nueva cuenta desde el día en que la creas.</p>

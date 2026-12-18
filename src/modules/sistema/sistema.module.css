@@ -27,7 +27,7 @@
   );
 }
 
-/* Debajo de la tab bar (translúcida) también se ve el fondo del Sistema */
+/* Bajo la barra de inicio del iPhone también se ve el fondo del Sistema */
 :global(div[data-module='sistema']) {
   background: var(--sistema-fondo);
 }

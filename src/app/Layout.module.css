@@ -6,13 +6,13 @@
 
 .content {
   flex: 1;
-  /* Deja sitio al notch arriba y a la tab bar abajo */
+  /* Deja sitio al notch arriba y a la barra de inicio del iPhone abajo */
   padding-top: var(--safe-top);
   padding-left: var(--safe-left);
   padding-right: var(--safe-right);
-  padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom));
+  padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 16px);
   /* Sin "fill-mode": al acabar, la animación deja de aplicarse y no crea un contexto
-     de apilamiento que dejaría las hojas emergentes por debajo de la tab bar */
+     de apilamiento que dejaría las ventanas emergentes por debajo del botón de Inicio */
   animation: entrar var(--transition);
 }
 

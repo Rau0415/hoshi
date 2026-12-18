@@ -9,7 +9,7 @@
     linear-gradient(180deg, #0c1a14 0%, #0f2418 50%, #13301d 100%);
 }
 
-/* Debajo de la tab bar (translúcida) también se ve el verde del bosque */
+/* Bajo la barra de inicio del iPhone también se ve el verde del bosque */
 :global(div[data-module='links']) {
   background: #13301d;
 }

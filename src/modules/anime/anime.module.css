@@ -43,7 +43,7 @@
   animation: parpadeo 4s ease-in-out infinite alternate;
 }
 
-/* Debajo de la tab bar (translúcida) también se ve el azul noche */
+/* Bajo la barra de inicio del iPhone también se ve el azul noche */
 :global(div[data-module='anime']) {
   background: #121a3d;
 }

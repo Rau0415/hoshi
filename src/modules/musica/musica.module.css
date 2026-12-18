@@ -26,7 +26,7 @@
   mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
 }
 
-/* Debajo de la tab bar (translúcida) también es de noche */
+/* Bajo la barra de inicio del iPhone también es de noche */
 :global(div[data-module='musica']) {
   background: var(--musica-fondo);
 }

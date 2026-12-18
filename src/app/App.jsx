@@ -8,11 +8,13 @@ import Layout from './Layout.jsx';
 // Cada apartado se carga solo cuando se abre (carga diferida): así la app arranca
 // descargando únicamente lo que necesita. Sin conexión funciona igual, porque el
 // service worker guarda todos los trozos al instalar la app.
+const InicioPage = lazy(() => import('../modules/inicio/InicioPage.jsx'));
 const GymPage = lazy(() => import('../modules/gym/GymPage.jsx'));
 const AnimePage = lazy(() => import('../modules/anime/AnimePage.jsx'));
 const SistemaPage = lazy(() => import('../modules/sistema/SistemaPage.jsx'));
 const LinksPage = lazy(() => import('../modules/links/LinksPage.jsx'));
 const MusicaPage = lazy(() => import('../modules/musica/MusicaPage.jsx'));
+const EconomiaPage = lazy(() => import('../modules/economia/EconomiaPage.jsx'));
 const AjustesPage = lazy(() => import('../modules/ajustes/AjustesPage.jsx'));
 
 export default function App() {
@@ -20,14 +22,16 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route element={<Layout />}>
+          <Route index element={<InicioPage />} />
           <Route path="/gym/*" element={<GymPage />} />
           <Route path="/anime/*" element={<AnimePage />} />
           <Route path="/sistema/*" element={<SistemaPage />} />
           <Route path="/links/*" element={<LinksPage />} />
           <Route path="/musica/*" element={<MusicaPage />} />
+          <Route path="/economia/*" element={<EconomiaPage />} />
           <Route path="/ajustes" element={<AjustesPage />} />
-          {/* Cualquier otra ruta lleva a Gym (el primer apartado) */}
-          <Route path="*" element={<Navigate to="/gym" replace />} />
+          {/* Cualquier otra ruta lleva a Inicio */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </HashRouter>
