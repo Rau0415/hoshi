@@ -15,7 +15,7 @@ export default defineConfig({
     VitePWA({
       // El service worker se actualiza solo cuando se publica una versión nueva
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
+      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
         name: 'Hoshi',
         short_name: 'Hoshi',
@@ -37,6 +37,8 @@ export default defineConfig({
       workbox: {
         // Archivos que se guardan en caché para funcionar sin conexión (incluye fuentes)
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
+        // icon.png es solo la imagen de origen de los iconos (pesa mucho): no hace falta en caché
+        globIgnores: ['icon.png'],
       },
     }),
   ],

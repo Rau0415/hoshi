@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Icono provisional de Hoshi: estrella roja sobre fondo negro con anillo crema -->
-  <rect width="512" height="512" fill="#0d0d0f"/>
-  <circle cx="256" cy="262" r="200" fill="none" stroke="#efe6d2" stroke-width="6" opacity="0.6"/>
-  <polygon fill="#9b1c1c" stroke="#efe6d2" stroke-width="6" stroke-linejoin="round"
-    points="256,104 294.8,210.6 408.2,214.6 318.8,284.4 350,393.4 256,330 162,393.4 193.2,284.4 103.8,214.6 217.2,210.6"/>
-</svg>

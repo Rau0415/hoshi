@@ -1,13 +1,15 @@
-// Configuración para generar los iconos PNG a partir de public/icon.svg
+// Configuración para generar los iconos PNG a partir de public/icon.png
+// (recorte de la imagen "LUCK: 1%" del usuario: los ojos y la lente).
 // Uso: npm run icons
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
 export default defineConfig({
   preset: {
     ...minimal2023Preset,
-    // Fondo negro en los iconos "maskable" (Android) y en el de Apple
-    maskable: { ...minimal2023Preset.maskable, resizeOptions: { background: '#0d0d0f' } },
-    apple: { ...minimal2023Preset.apple, resizeOptions: { background: '#0d0d0f' } },
+    // Sin márgenes: la imagen ocupa todo el icono (el iPhone redondea las esquinas solo)
+    transparent: { ...minimal2023Preset.transparent, padding: 0 },
+    maskable: { ...minimal2023Preset.maskable, padding: 0 },
+    apple: { ...minimal2023Preset.apple, padding: 0 },
   },
-  images: ['public/icon.svg'],
+  images: ['public/icon.png'],
 });
