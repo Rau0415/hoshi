@@ -90,3 +90,8 @@
   text-align: center;
   padding: 24px 8px;
 }
+
+/* Botón de volver: deja hueco a la izquierda para la estrella de Inicio (fija arriba a la izquierda) */
+.volver {
+  margin-left: 46px;
+}

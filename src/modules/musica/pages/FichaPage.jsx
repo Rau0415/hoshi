@@ -10,6 +10,7 @@ import {
 import Portada from '../components/Portada.jsx';
 import Compartir from '../components/Compartir.jsx';
 import musica from '../musica.module.css';
+import LogoServicio from '../../../shared/LogoServicio.jsx';
 import styles from './FichaPage.module.css';
 
 export default function FichaPage() {
@@ -102,6 +103,7 @@ export default function FichaPage() {
       )}
 
       <a className={`${musica.boton} ${styles.abrir}`} href={c.url} target="_blank" rel="noopener noreferrer">
+        <LogoServicio nombre={plataforma.nombre} tamano={20} suelto color="currentColor" />
         Abrir en {plataforma.nombre}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
           strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

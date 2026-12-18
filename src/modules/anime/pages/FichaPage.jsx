@@ -16,6 +16,7 @@ import {
 } from '../data.js';
 import { porcentaje, textoEmision, textoProgreso, textoProximo } from '../formato.js';
 import anime from '../anime.module.css';
+import LogoServicio from '../../../shared/LogoServicio.jsx';
 import styles from './FichaPage.module.css';
 
 export default function FichaPage() {
@@ -127,7 +128,8 @@ export default function FichaPage() {
 
         {a.crunchyrollUrl && (
           <a className={`${anime.boton} ${styles.crunchy}`} href={a.crunchyrollUrl} target="_blank" rel="noreferrer">
-            ▶ Ver en Crunchyroll
+            <LogoServicio nombre="Crunchyroll" tamano={22} suelto color="currentColor" />
+            Ver en Crunchyroll
           </a>
         )}
 

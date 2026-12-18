@@ -12,6 +12,7 @@ import {
   borrarFecha, cargarCumples, cargarEntrenos, cargarFechas, cargarProximas, claveHoy, cuentaAtras, TIPOS,
 } from '../data.js';
 import NuevaFecha from '../components/NuevaFecha.jsx';
+import LogoServicio from '../../../shared/LogoServicio.jsx';
 import escribiendo from '../assets/frieren-escribiendo.jpg';
 import atardecer from '../assets/atardecer.jpg';
 import grupo from '../assets/grupo-escaleras.jpg';
@@ -24,9 +25,11 @@ const clave = (d) => format(d, 'yyyy-MM-dd');
 /** Una fila de fecha (en el día elegido o en las próximas) */
 function Fila({ f, conCuenta, onBorrar }) {
   const t = TIPOS[f.tipo];
+  const icono = <span className={styles.icono} style={{ '--color': t.color }} aria-hidden="true">{t.icono}</span>;
   const contenido = (
     <>
-      <span className={styles.icono} style={{ '--color': t.color }} aria-hidden="true">{t.icono}</span>
+      {f.tipo === 'renovacion' ? <LogoServicio nombre={f.titulo} tamano={38} alternativa={icono} />
+        : f.tipo === 'estreno' ? <LogoServicio nombre="Crunchyroll" tamano={38} /> : icono}
       <span className={styles.texto}>
         <span className={styles.titulo}>{f.titulo}</span>
         <small>

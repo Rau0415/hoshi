@@ -9,6 +9,7 @@ import rezeSonrisa from '../assets/reze-sonrisa.jpg';
 import denjiFlores from '../assets/denji-flores.jpg';
 import rezeOjos from '../assets/reze-ojos.jpg';
 import musica from '../musica.module.css';
+import LogoServicio from '../../../shared/LogoServicio.jsx';
 import styles from './ListaPage.module.css';
 
 const PESTANAS = [
@@ -143,6 +144,7 @@ export default function ListaPage() {
                   <Portada cancion={c} tamano={170} vinilo={false} />
                   <span className={styles.playlistTitulo}>{c.titulo}</span>
                   <span className={styles.plataforma} style={{ '--color': PLATAFORMAS[c.plataforma].color }}>
+                    <LogoServicio nombre={PLATAFORMAS[c.plataforma].nombre} tamano={12} suelto />
                     {PLATAFORMAS[c.plataforma].nombre}
                   </span>
                 </Link>
@@ -159,7 +161,9 @@ export default function ListaPage() {
                   <span className={styles.textos}>
                     <span className={styles.titulo}>{c.titulo}</span>
                     <span className={styles.artista}>
-                      <span className={styles.punto} style={{ '--color': PLATAFORMAS[c.plataforma].color }} />
+                      <LogoServicio nombre={PLATAFORMAS[c.plataforma].nombre} tamano={12} suelto alternativa={
+                        <span className={styles.punto} style={{ '--color': PLATAFORMAS[c.plataforma].color }} />
+                      } />
                       {c.artista || PLATAFORMAS[c.plataforma].nombre}
                     </span>
                   </span>

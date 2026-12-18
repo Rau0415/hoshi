@@ -11,6 +11,7 @@ import {
 import EconomiaHeader from '../components/EconomiaHeader.jsx';
 import perfil from '../assets/rimuru-perfil.jpg';
 import economia from '../economia.module.css';
+import LogoServicio from '../../../shared/LogoServicio.jsx';
 import styles from './SuscripcionesPage.module.css';
 
 /** "hoy", "mañana", "en 5 días" */
@@ -80,7 +81,9 @@ export default function SuscripcionesPage() {
                   <li key={s.id}>
                     <button className={styles.suscripcion} onClick={() => borrar(s)}
                       aria-label={`${s.nombre}, ${formatoEuros(s.importe)}, tocar para borrar`}>
-                      <span className={styles.inicial} aria-hidden="true">{s.nombre.charAt(0).toUpperCase()}</span>
+                      <LogoServicio nombre={s.nombre} tamano={40} alternativa={
+                        <span className={styles.inicial} aria-hidden="true">{s.nombre.charAt(0).toUpperCase()}</span>
+                      } />
                       <span className={styles.texto}>
                         <span className={styles.nombre}>{s.nombre}</span>
                         <small>

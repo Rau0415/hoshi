@@ -330,9 +330,13 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - **Noche de lluvia** del arco de Reze: fondo morado oscuro con gotas de lluvia cayendo, acento **verde** de los ojos de Reze (`--accent-musica`), detalles de vinilo/casete y tipografía con aire de cartel.
 - Fotos del usuario en `src/modules/musica/assets/`: `reze-lluvia.jpg` (cabecera, sus ojos bajo la lluvia), `reze-sonrisa.jpg` (nada por escuchar), `denji-flores.jpg` (sin escuchadas) y `reze-ojos.jpg` (sin playlists).
 
+### Logos de servicios
+- `shared/LogoServicio.jsx` dibuja el logo de un servicio (Netflix, Spotify, Crunchyroll, YouTube…) a partir de su nombre, con la librería **simple-icons** (CC0). Se usa en las suscripciones de Economía, las renovaciones y estrenos del Calendario, las canciones y playlists de Música y el botón "Ver en Crunchyroll" de Anime.
+- Las marcas que no están en simple-icons (Amazon/Prime Video, Disney+, Xbox, ChatGPT, Filmin) salen con su inicial en el color de la marca.
+
 ## 12. Inicio (definido el 2026-12-18, Fase 9)
 - Pantalla de entrada de la app (ruta `/`): **mosaico de tarjetas**, una por apartado, con la foto de su cabecera, su nombre y un **dato vivo** (p. ej. "3/5 misiones", "2 episodios por ver", "3 cartas pendientes").
-- Sustituye a la tab bar: **no hay barra inferior**. Cada apartado lleva arriba a la izquierda un botón **☆** (`shared/BotonInicio.jsx`, puesto en `Layout.jsx`) que vuelve a Inicio. La pantalla está en `src/modules/inicio/`.
+- Sustituye a la tab bar: **no hay barra inferior**. Cada apartado lleva arriba a la izquierda un botón **☆** (`shared/BotonInicio.jsx`, puesto en `Layout.jsx`) que vuelve a Inicio. La pantalla está en `src/modules/inicio/`. Los botones de volver que quedan arriba del todo llevan un margen izquierdo de 46 px para no quedar debajo de la estrella.
 - Estilo propio de Hoshi (星): cielo nocturno con estrellas, tarjetas con el color de acento de cada apartado.
 
 ## 13. Apartado Economía (definido el 2026-12-18, Fase 10; Tensei Shitara Slime Datta Ken)

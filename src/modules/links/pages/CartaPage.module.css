@@ -7,6 +7,8 @@
 
 .volver {
   align-self: flex-start;
+  /* Hueco a la izquierda para la estrella de Inicio (fija arriba a la izquierda) */
+  margin-left: 46px;
   min-height: 44px;
   padding: 0 4px;
   font-size: 17px;

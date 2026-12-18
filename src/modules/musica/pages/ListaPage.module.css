@@ -208,6 +208,9 @@
 
 .plataforma {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 2px 8px;
   font-size: 12px;
   font-weight: 600;
