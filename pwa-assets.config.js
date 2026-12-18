@@ -1,5 +1,5 @@
 // Configuración para generar los iconos PNG a partir de public/icon.png
-// (recorte de la imagen del usuario: un ojo violeta en primer plano, sin la firma).
+// (recorte de senku-pizarra.jpg, el banner de Ajustes: Senku ante la pizarra con E = mc²).
 // Uso: npm run icons
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
