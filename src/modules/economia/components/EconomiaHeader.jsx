@@ -15,10 +15,12 @@ export default function EconomiaHeader() {
         </div>
       </header>
       <nav className={styles.pestanas} aria-label="Secciones de Economía">
-        <NavLink end to="/economia" className={({ isActive }) => `${styles.pestana} ${isActive ? styles.activa : ''}`}>
+        {/* replace: cambiar de pestaña no añade una página al historial, así el gesto de
+            volver del iPhone lleva a Inicio y no a la otra pestaña */}
+        <NavLink end replace to="/economia" className={({ isActive }) => `${styles.pestana} ${isActive ? styles.activa : ''}`}>
           Gastos
         </NavLink>
-        <NavLink to="/economia/suscripciones" className={({ isActive }) => `${styles.pestana} ${isActive ? styles.activa : ''}`}>
+        <NavLink replace to="/economia/suscripciones" className={({ isActive }) => `${styles.pestana} ${isActive ? styles.activa : ''}`}>
           Suscripciones
         </NavLink>
       </nav>
