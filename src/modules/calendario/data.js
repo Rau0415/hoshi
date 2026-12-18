@@ -123,9 +123,11 @@ export async function cargarProximas(max = 12) {
     vistas.add(f.titulo);
     return true;
   });
+  const limiteCumples = clave(addDays(new Date(), DIAS_CUMPLES));
   return {
     pagos: pagos.slice(0, max),
-    fechas: lista.filter((f) => f.tipo !== 'renovacion').slice(0, max),
+    // Los cumpleaños, solo si faltan 30 días o menos
+    fechas: lista.filter((f) => f.tipo !== 'renovacion' && (f.tipo !== 'cumple' || f.fecha <= limiteCumples)).slice(0, max),
   };
 }
 
@@ -138,7 +140,10 @@ export function cuentaAtras(fecha) {
   return `En ${dias} días`;
 }
 
-/** Todos los cumpleaños, ordenados por el próximo que llega. */
+// Los cumpleaños solo se listan si faltan como mucho estos días (decisión del usuario)
+export const DIAS_CUMPLES = 30;
+
+/** Cumpleaños de los próximos 30 días, ordenados por el próximo que llega. */
 export async function cargarCumples() {
   const hoy = claveHoy();
   const anio = new Date().getFullYear();
@@ -150,5 +155,6 @@ export async function cargarCumples() {
       const edad = c.anio ? Number(proximo.slice(0, 4)) - c.anio : null;
       return { ...c, proximo, edad };
     })
+    .filter((c) => c.proximo <= clave(addDays(new Date(), DIAS_CUMPLES)))
     .sort((a, b) => a.proximo.localeCompare(b.proximo));
 }

@@ -151,26 +151,40 @@
 .sueno {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 
 .paso {
-  width: 36px;
-  height: 40px;
-  font-size: 22px;
+  /* Se ven pequeños, pero la zona que responde al dedo sigue siendo de 44 px */
+  position: relative;
+  width: 22px;
+  height: 22px;
+  /* Los botones llevan 44 px mínimos en global: aquí se ven más pequeños (la zona táctil la da ::after) */
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  font-size: 14px;
   line-height: 1;
   color: #a8e6ff;
   border: 1px solid rgb(79 179 255 / 0.45);
-  border-radius: 6px;
+  border-radius: 5px;
   background: rgb(79 179 255 / 0.08);
+}
+
+.paso::after {
+  content: '';
+  position: absolute;
+  inset: -11px -5px;
 }
 
 .paso:active {
   background: rgb(79 179 255 / 0.3);
 }
 
-/* XP extra por dormir bien */
+/* XP extra por dormir bien (o por llegar a la ampliación), debajo del nombre */
 .extra {
+  display: block;
+  white-space: nowrap;
   font-size: 13px;
   color: #ffe27a;
   text-shadow: 0 0 6px rgb(255 216 74 / 0.7);

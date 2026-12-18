@@ -11,6 +11,7 @@ import rezeOjos from '../assets/reze-ojos.jpg';
 import musica from '../musica.module.css';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
 import styles from './ListaPage.module.css';
+import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
 
 const PESTANAS = [
   { id: 'pendiente', nombre: 'Por escuchar' },
@@ -34,6 +35,8 @@ export default function ListaPage() {
   const [aviso, setAviso] = useState(null); // { tipo: 'ok' | 'error', texto }
 
   const cambiarVista = (id) => setParams(id === 'pendiente' ? {} : { ver: id }, { replace: true });
+  // Deslizar a los lados cambia de pestaña
+  useDeslizarPestanas(PESTANAS.map((p) => p.id), vista, cambiarVista);
 
   const guardarLink = async (valor) => {
     const url = normalizarUrl(valor);

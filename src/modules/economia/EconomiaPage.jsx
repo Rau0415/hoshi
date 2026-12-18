@@ -1,16 +1,24 @@
 // Entrada del apartado Economía (Tensei Slime): rutas internas (bajo /economia)
 import { useEffect } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { cargarSuscripcionesIniciales } from './data.js';
 import GastosPage from './pages/GastosPage.jsx';
 import SuscripcionesPage from './pages/SuscripcionesPage.jsx';
 import economia from './economia.module.css';
+import useDeslizarPestanas from '../../shared/useDeslizarPestanas.js';
 
 export default function EconomiaPage() {
   // La primera vez, carga las suscripciones del usuario
   useEffect(() => {
     cargarSuscripcionesIniciales();
   }, []);
+
+  // Deslizar a los lados pasa de Gastos a Suscripciones y al revés
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const actual = pathname.startsWith('/economia/suscripciones') ? 'suscripciones' : 'gastos';
+  useDeslizarPestanas(['gastos', 'suscripciones'], actual, (id) =>
+    navigate(id === 'gastos' ? '/economia' : '/economia/suscripciones', { replace: true }));
 
   return (
     // Contenedor con el fondo de Tempest en todo el apartado

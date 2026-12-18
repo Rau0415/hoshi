@@ -27,6 +27,7 @@ export const AYUDA_MISIONES = (
       <li>Cada misión hecha: <strong>{XP_MISION} XP</strong>. Hacerlas todas: <strong>{XP_DIA_COMPLETO} XP</strong> más.</li>
       <li><strong>Racha</strong> (llama azul): días seguidos completándolas todas. Cada día de racha suma <strong>+10 % de XP</strong>, hasta <strong>×2</strong>.</li>
       <li><strong>Dormir:</strong> apunta las horas con − y +. Desde <strong>{String(SUENO_MIN).replace('.', ',')} h</strong> cuenta como hecha y desde <strong>{SUENO_BIEN} h</strong> da <strong>{XP_SUENO_EXTRA} XP</strong> más.</li>
+      <li><strong>Misiones con cantidad</strong> (como Dormir): apuntas lo que has hecho con − y +. Desde el <strong>mínimo</strong> cuenta como hecha y, si tiene <strong>ampliación</strong>, al llegar a ella da <strong>{XP_SUENO_EXTRA} XP</strong> más.</li>
       <li><strong>Penalización:</strong> si un día no las completas todas, al abrir la app te salta el aviso y la racha vuelve a 0. La XP ganada no se pierde.</li>
     </ul>
     <p>Puedes crearlas, modificarlas o borrarlas en «Editar misiones». Una misión nueva cuenta desde el día en que la creas.</p>
@@ -52,7 +53,8 @@ export const AYUDA_RETOS = (
 export const AYUDA_NUEVA_MISION = (
   <>
     <p>El <strong>objetivo</strong> es opcional y solo se muestra como meta (p. ej. «100» sale como [0/100]).</p>
-    <p>La misión se marca entera cuando la cumples: no se cuentan repeticiones sueltas.</p>
+    <p>Una misión <strong>para marcar</strong> se marca entera cuando la cumples.</p>
+    <p>Una misión <strong>con cantidad</strong> se lleva con − y +, como Dormir: el <strong>mínimo</strong> es lo que tienes que llegar a hacer para que cuente (y no rompa la racha); la <strong>ampliación</strong>, opcional, es una meta mayor que da {XP_SUENO_EXTRA} XP extra. «Cada − / +» es cuánto suma cada toque (p. ej. 0,5).</p>
   </>
 );
 

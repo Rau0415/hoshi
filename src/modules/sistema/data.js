@@ -80,11 +80,16 @@ export async function cargarMisiones() {
   return todas.filter((m) => !m.borradaEn);
 }
 
-/** objetivo es un texto opcional que se muestra como meta, p. ej. "100" o "10km". */
-export function crearMision(nombre, objetivo = '') {
+/**
+ * objetivo es un texto opcional que se muestra como meta, p. ej. "100" o "10km".
+ * `cantidad` (opcional) la convierte en una misión con cantidad, como la de sueño:
+ * { unidad, minimo, ampliacion (o null), paso }.
+ */
+export function crearMision(nombre, objetivo = '', cantidad = null) {
   return db.misiones.add({
     nombre: nombre.trim(),
-    objetivo: objetivo.trim(),
+    objetivo: cantidad ? `${String(cantidad.minimo).replace('.', ',')}${cantidad.unidad}` : objetivo.trim(),
+    ...(cantidad && { tipo: 'cantidad', ...cantidad }),
     // Una misión creada hoy cuenta desde hoy (no penaliza días anteriores)
     desde: claveHoy(),
     borradaEn: null,
@@ -92,9 +97,28 @@ export function crearMision(nombre, objetivo = '') {
   });
 }
 
-/** Cambia el nombre y el objetivo de una misión (no afecta a los días ya cumplidos). */
-export const editarMision = (id, nombre, objetivo = '') =>
-  db.misiones.update(id, { nombre: nombre.trim(), objetivo: objetivo.trim() });
+/**
+ * Cambia el nombre y el objetivo de una misión (no afecta a los días ya cumplidos).
+ * En las de cantidad, `cantidad` trae el mínimo, la ampliación, la unidad y el paso.
+ */
+export const editarMision = (id, nombre, objetivo = '', cantidad = null) =>
+  db.misiones.update(id, {
+    nombre: nombre.trim(),
+    objetivo: cantidad ? `${String(cantidad.minimo).replace('.', ',')}${cantidad.unidad}` : objetivo.trim(),
+    ...cantidad,
+  });
+
+/**
+ * Parámetros de una misión con cantidad (la de sueño o las que crea el usuario), o null:
+ * { unidad, minimo (desde aquí cuenta como hecha), ampliacion (desde aquí da XP extra, o null),
+ *   paso (lo que suman − y +), inicio (valor al pulsar por primera vez), max }.
+ */
+export function parametrosCantidad(m) {
+  if (m?.tipo === 'sueno') return { unidad: 'h', minimo: SUENO_MIN, ampliacion: SUENO_BIEN, paso: 0.5, inicio: 7, max: 14 };
+  if (m?.tipo !== 'cantidad') return null;
+  const tope = m.ampliacion ?? m.minimo;
+  return { unidad: m.unidad ?? '', minimo: m.minimo, ampliacion: m.ampliacion ?? null, paso: m.paso || 1, inicio: m.minimo, max: tope * 5 };
+}
 
 /**
  * Borrar es "archivar": la misión deja de contar desde hoy, pero se conserva
@@ -102,29 +126,44 @@ export const editarMision = (id, nombre, objetivo = '') =>
  */
 export const borrarMision = (id) => db.misiones.update(id, { borradaEn: claveHoy() });
 
-// Una fila de "cumplidas" cuenta como hecha salvo que sea de sueño con menos horas de las mínimas
-const cuenta = (fila) => fila.horas == null || fila.horas >= SUENO_MIN;
+// Cantidad apuntada en una fila de "cumplidas" (las de sueño antiguas la guardan en `horas`)
+const valorDe = (fila) => fila.valor ?? fila.horas ?? null;
+
+/** Mapa id de misión → misión, para saber el mínimo de las de cantidad. */
+async function mapaMisiones() {
+  return new Map((await db.misiones.toArray()).map((m) => [m.id, m]));
+}
+
+// Una fila cuenta como hecha salvo que sea de una misión con cantidad y no llegue al mínimo
+function cuenta(fila, porId) {
+  const v = valorDe(fila);
+  if (v == null) return true;
+  const p = parametrosCantidad(porId.get(fila.misionId)) ?? parametrosCantidad({ tipo: 'sueno' });
+  return v >= p.minimo;
+}
 
 /** Ids de las misiones hechas en un día. */
 export async function cargarCumplidas(fecha) {
+  const [filas, porId] = await Promise.all([db.cumplidas.where('fecha').equals(fecha).toArray(), mapaMisiones()]);
+  return new Set(filas.filter((f) => cuenta(f, porId)).map((f) => f.misionId));
+}
+
+/** Cantidades apuntadas en un día: mapa id de misión → valor. */
+export async function cargarCantidades(fecha) {
   const filas = await db.cumplidas.where('fecha').equals(fecha).toArray();
-  return new Set(filas.filter(cuenta).map((f) => f.misionId));
+  return new Map(filas.filter((f) => valorDe(f) != null).map((f) => [f.misionId, valorDe(f)]));
 }
 
-/** Horas dormidas apuntadas en un día para la misión de sueño (o null). */
-export async function cargarHorasSueno(misionId, fecha) {
-  return (await db.cumplidas.get({ misionId, fecha }))?.horas ?? null;
-}
-
-/** Apunta (o borra, con null) las horas dormidas de un día. */
-export async function guardarHorasSueno(misionId, fecha, horas) {
+/** Apunta (o borra, con null) la cantidad de un día en una misión con cantidad. */
+export async function guardarCantidad(misionId, fecha, valor) {
   const existente = await db.cumplidas.get({ misionId, fecha });
-  if (horas == null) {
+  if (valor == null) {
     if (existente) await db.cumplidas.delete(existente.id);
   } else if (existente) {
-    await db.cumplidas.update(existente.id, { horas });
+    // `horas` era el nombre antiguo del valor en la de sueño: se pasa a `valor`
+    await db.cumplidas.update(existente.id, { valor, horas: undefined });
   } else {
-    await db.cumplidas.add({ misionId, fecha, horas, createdAt: Date.now() });
+    await db.cumplidas.add({ misionId, fecha, valor, createdAt: Date.now() });
   }
 }
 
@@ -244,11 +283,16 @@ export async function cargarEstado() {
   const ids = new Set(misiones.map((m) => m.id));
   const porDia = new Map();
   const extraSueno = new Map(); // XP extra por haber dormido bien, por día
+  const porId = new Map(misiones.map((m) => [m.id, m]));
   for (const c of cumplidas) {
-    if (!ids.has(c.misionId) || !cuenta(c)) continue;
+    if (!ids.has(c.misionId) || !cuenta(c, porId)) continue;
     if (!porDia.has(c.fecha)) porDia.set(c.fecha, new Set());
     porDia.get(c.fecha).add(c.misionId);
-    if (c.horas >= SUENO_BIEN) extraSueno.set(c.fecha, (extraSueno.get(c.fecha) ?? 0) + XP_SUENO_EXTRA);
+    // Ampliación (dormir 8 h, o la que ponga el usuario en sus misiones): XP extra
+    const p = parametrosCantidad(porId.get(c.misionId));
+    if (p?.ampliacion != null && valorDe(c) >= p.ampliacion) {
+      extraSueno.set(c.fecha, (extraSueno.get(c.fecha) ?? 0) + XP_SUENO_EXTRA);
+    }
   }
 
   // ¿Se completaron todas las misiones que contaban ese día?
@@ -350,12 +394,13 @@ export async function diasFallados() {
   if (revisado && revisado >= desde) desde = claveDia(addDays(parseISO(revisado), 1));
 
   const cumplidas = await db.cumplidas.where('fecha').between(desde, ayer, true, true).toArray();
+  const porId = new Map(misiones.map((m) => [m.id, m]));
   const fallados = [];
   for (let d = parseISO(desde); claveDia(d) <= ayer; d = addDays(d, 1)) {
     const fecha = claveDia(d);
     const delDia = misionesDelDia(misiones, fecha);
     if (!delDia.length) continue;
-    const hechas = new Set(cumplidas.filter((c) => c.fecha === fecha && cuenta(c)).map((c) => c.misionId));
+    const hechas = new Set(cumplidas.filter((c) => c.fecha === fecha && cuenta(c, porId)).map((c) => c.misionId));
     if (!delDia.every((m) => hechas.has(m.id))) fallados.push(fecha);
   }
   return fallados;

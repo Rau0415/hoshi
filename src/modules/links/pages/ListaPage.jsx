@@ -9,6 +9,7 @@ import gonPescando from '../assets/gon-pescando.jpg';
 import killuaLengua from '../assets/killua-lengua.jpg';
 import links from '../links.module.css';
 import styles from './ListaPage.module.css';
+import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
 
 export default function ListaPage() {
   const navigate = useNavigate();
@@ -18,6 +19,12 @@ export default function ListaPage() {
   const cuenta = useLiveQuery(contarLinks);
   const [texto, setTexto] = useState('');
   const [aviso, setAviso] = useState(null); // { tipo: 'ok' | 'error', texto }
+  // Deslizar a los lados cambia de categoría (solo entre las que tienen cartas)
+  useDeslizarPestanas(
+    ['todas', ...CATEGORIAS.filter((c) => pendientes?.some((l) => l.categoria === c.id)).map((c) => c.id)],
+    filtro,
+    (id) => setParams(id === 'todas' ? {} : { cat: id }, { replace: true }),
+  );
 
   const guardar = async (valor) => {
     const url = normalizarUrl(valor);

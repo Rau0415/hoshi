@@ -450,3 +450,12 @@
     display: none;
   }
 }
+
+/* Al volver a Inicio las tarjetas ya están: sin animación de entrada ni destello */
+.sinEntrada:not(.editando) .tarjeta {
+  animation: none;
+}
+
+.sinEntrada .brillo {
+  display: none;
+}

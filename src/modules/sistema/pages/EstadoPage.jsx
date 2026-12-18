@@ -10,10 +10,9 @@ import {
   ajustarStats,
   cargarCumplidas,
   cargarEstado,
-  cargarHorasSueno,
-  guardarHorasSueno,
-  SUENO_BIEN,
-  SUENO_MIN,
+  cargarCantidades,
+  guardarCantidad,
+  parametrosCantidad,
   XP_SUENO_EXTRA,
   cargarMisiones,
   cargarNivelVisto,
@@ -44,9 +43,8 @@ export default function EstadoPage() {
   const misiones = useLiveQuery(cargarMisiones);
   const hechas = useLiveQuery(() => cargarCumplidas(hoy), [hoy]);
   const retos = useLiveQuery(cargarRetos);
-  // Misión de sueño (si existe) y las horas apuntadas hoy
-  const sueno = misiones?.find((m) => m.tipo === 'sueno');
-  const horas = useLiveQuery(() => (sueno ? cargarHorasSueno(sueno.id, hoy) : null), [sueno?.id, hoy]);
+  // Cantidades apuntadas hoy en las misiones con cantidad (sueño y las del usuario)
+  const cantidades = useLiveQuery(() => cargarCantidades(hoy), [hoy]);
 
   // Subida de nivel pendiente de mostrar: { desde, hasta, paso }
   const [subida, setSubida] = useState(null);
@@ -93,12 +91,17 @@ export default function EstadoPage() {
     }
   };
 
-  // Sueño: − / + de media en media hora (la primera vez empieza en 7 h)
-  const cambiarHoras = async (delta) => {
-    const antes = horas ?? null;
-    const nuevas = antes == null ? (delta > 0 ? 7 : 6) : Math.min(14, Math.max(0, antes + delta));
-    await guardarHorasSueno(sueno.id, hoy, nuevas);
-    if (!hechas.has(sueno.id) && nuevas >= SUENO_MIN) await comprobarCompleta(sueno.id);
+  // Misiones con cantidad: − / + de paso en paso (la primera vez empieza cerca del mínimo;
+  // en el sueño, en 7 h)
+  const cambiarCantidad = async (m, signo) => {
+    const p = parametrosCantidad(m);
+    const antes = cantidades?.get(m.id) ?? null;
+    const nuevo =
+      antes == null
+        ? Math.max(0, signo > 0 ? p.inicio : p.inicio - p.paso)
+        : Math.min(p.max, Math.max(0, Math.round((antes + signo * p.paso) * 100) / 100));
+    await guardarCantidad(m.id, hoy, nuevo);
+    if (!hechas.has(m.id) && nuevo >= p.minimo) await comprobarCompleta(m.id);
   };
 
   const cerrarBajada = () => {
@@ -183,19 +186,24 @@ export default function EstadoPage() {
               <ul className={styles.misiones}>
                 {misiones.map((m) => {
                   const hecha = hechas.has(m.id);
-                  if (m.tipo === 'sueno') {
-                    const texto = horas == null ? '–' : String(horas).replace('.', ',');
+                  const p = parametrosCantidad(m);
+                  if (p) {
+                    const valor = cantidades?.get(m.id) ?? null;
+                    const coma = (n) => String(n).replace('.', ',');
+                    const texto = valor == null ? '–' : coma(valor);
                     return (
                       <li key={m.id}>
                         <div className={`${styles.mision} ${hecha ? styles.hecha : ''}`}>
                           <span className={styles.misionNombre}>
                             {m.nombre}
-                            {horas >= SUENO_BIEN && <span className={styles.extra}> +{XP_SUENO_EXTRA} XP</span>}
+                            {p.ampliacion != null && valor >= p.ampliacion && (
+                              <span className={styles.extra}> +{XP_SUENO_EXTRA} XP</span>
+                            )}
                           </span>
                           <span className={styles.sueno}>
-                            <button className={styles.paso} onClick={() => cambiarHoras(-0.5)} aria-label="Media hora menos">−</button>
-                            <span className={styles.misionObjetivo} aria-live="polite">[{texto}h/{m.objetivo || `${SUENO_MIN}h`}]</span>
-                            <button className={styles.paso} onClick={() => cambiarHoras(0.5)} aria-label="Media hora más">+</button>
+                            <button className={styles.paso} onClick={() => cambiarCantidad(m, -1)} aria-label={`${coma(p.paso)} ${p.unidad} menos`}>−</button>
+                            <span className={styles.misionObjetivo} aria-live="polite">[{texto}/{coma(p.minimo)}{p.unidad}]</span>
+                            <button className={styles.paso} onClick={() => cambiarCantidad(m, 1)} aria-label={`${coma(p.paso)} ${p.unidad} más`}>+</button>
                           </span>
                           <span className={`${sistema.casilla} ${hecha ? sistema.casillaMarcada : ''}`} aria-hidden="true">
                             {hecha && '✓'}

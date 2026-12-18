@@ -14,6 +14,7 @@ import mascara from '../assets/rimuru-mascara.jpg';
 import guy from '../assets/guy-pagar.jpg';
 import economia from '../economia.module.css';
 import styles from './GastosPage.module.css';
+import LogoServicio from '../../../shared/LogoServicio.jsx';
 
 export default function GastosPage() {
   const [params, setParams] = useSearchParams();
@@ -229,7 +230,10 @@ export default function GastosPage() {
                         <li key={g.id}>
                           <button className={styles.movimiento} onClick={() => borrar(g)} disabled={g.suscripcion}
                             aria-label={`${c.nombre} ${formatoEuros(g.importe)}${g.suscripcion ? '' : ', tocar para borrar'}`}>
-                            <span className={styles.icono} style={{ '--color': c.color }} aria-hidden="true">{c.icono}</span>
+                            {/* Los cobros de suscripciones llevan el logo del servicio (o su inicial) */}
+                            {g.suscripcion
+                              ? <LogoServicio nombre={g.nota} tamano={36} conInicial={c.color} />
+                              : <span className={styles.icono} style={{ '--color': c.color }} aria-hidden="true">{c.icono}</span>}
                             <span className={styles.texto}>
                               <span>{g.nota || c.nombre}</span>
                               {g.nota && <small>{c.nombre}</small>}

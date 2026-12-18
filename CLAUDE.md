@@ -259,6 +259,7 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 - Al completar **todas** las misiones del día sale la ventana **"Misión completada"** con las recompensas: XP ganada, racha y multiplicador. Una misión nueva cuenta desde el día en que se crea; borrarla la archiva desde ese día (la XP ganada se conserva).
 - Las ventanas emergentes del Sistema (penalización, LEVEL UP, rango ascendido) **se cierran solo con la X**. La primera vez que se abre el apartado se toma el nivel actual sin avisar.
 - **Subir de nivel**: ventana de "LEVEL UP" y puntos para repartir entre las estadísticas. Al cambiar de rango, ventana de "rango ascendido".
+- **Misiones con cantidad** (`tipo: 'cantidad'`): el usuario las crea como la de sueño, con **mínimo** (desde ahí cuenta como hecha), **ampliación** opcional (desde ahí da la misma XP extra que dormir 8 h), unidad y cuánto suma cada − / +. Se apuntan con botones − y + pequeños. El valor del día se guarda en `cumplidas.valor` (la de sueño antigua usaba `horas`).
 - **Agua y sueño** (Fase 9): se crean solas una vez (marca `sistema.misionesBase`). **"Beber 2 L"** es una misión normal. **"Dormir"** (`tipo: 'sueno'`) no se marca con un toque: se apuntan las **horas dormidas**; con **6,5 h** o más cuenta como hecha (no rompe la racha) y con **8 h** o más da XP extra.
 
 ### 9.2 Números (valores iniciales, ajustables)
@@ -330,6 +331,10 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - **Noche de lluvia** del arco de Reze: fondo morado oscuro con gotas de lluvia cayendo, acento **verde** de los ojos de Reze (`--accent-musica`), detalles de vinilo/casete y tipografía con aire de cartel.
 - Fotos del usuario en `src/modules/musica/assets/`: `reze-lluvia.jpg` (cabecera, sus ojos bajo la lluvia), `reze-sonrisa.jpg` (nada por escuchar), `denji-flores.jpg` (sin escuchadas) y `reze-ojos.jpg` (sin playlists).
 
+### Deslizar entre pestañas
+- `shared/useDeslizarPestanas.js`: deslizar a izquierda o derecha pasa a la pestaña siguiente o anterior en Economía (Gastos / Suscripciones), Música, Anime (estados), Links (categorías) y Progreso del Gym. No actúa si el gesto empieza en un campo o en algo que ya se desplaza en horizontal.
+- En los movimientos de Economía, los cobros de suscripciones llevan el logo del servicio (o su inicial, p. ej. la G del Gym); la categoría "Suscripciones" queda solo para el reparto global.
+
 ### Logos de servicios
 - `shared/LogoServicio.jsx` dibuja el logo de un servicio (Netflix, Spotify, Crunchyroll, YouTube…) a partir de su nombre, con la librería **simple-icons** (CC0). Se usa en las suscripciones de Economía, las renovaciones y estrenos del Calendario, las canciones y playlists de Música y el botón "Ver en Crunchyroll" de Anime.
 - Las marcas que no están en simple-icons (Amazon/Prime Video, Disney+, Xbox, ChatGPT, Filmin) salen con su inicial en el color de la marca. Claude sí tiene logo.
@@ -339,6 +344,7 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - Sustituye a la tab bar: **no hay barra inferior**. Cada apartado lleva arriba a la izquierda un botón **☆** (`shared/BotonInicio.jsx`, puesto en `Layout.jsx`) que vuelve a Inicio. La pantalla está en `src/modules/inicio/`. Los botones de volver que quedan arriba del todo llevan un margen izquierdo de 46 px para no quedar debajo de la estrella.
 - Estilo propio de Hoshi (星): cielo nocturno con estrellas, tarjetas con el color de acento de cada apartado.
 - **Cabecera** (rediseño del 2026-12-18): fecha y botón Editar arriba; en el centro, el kanji 星 dorado con un halo que late y "HOSHI" debajo en degradado blanco-dorado (sin saludo: decisión del usuario). Estrellas que parpadean y una estrella fugaz de vez en cuando. Las tarjetas entran escalonadas y les cruza un destello del color del apartado. Todo respeta `prefers-reduced-motion`.
+- **Volver a Inicio**: se vuelve a la misma altura en la que se estaba, sin repetir la animación de entrada (memoria mientras la app está abierta). Al entrar en un apartado se empieza arriba (`Layout.jsx`).
 - **Modo editar** (botón "Editar" / "Listo"): las tarjetas tiemblan como en el iPhone; se **pulsan y arrastran** para cambiarlas de sitio (una copia sigue al dedo), el botón **1/2** hace que ocupen una o las dos columnas (cualquier tarjeta; de serie, Sistema y Ajustes van anchas) y un ojo las oculta. Se guarda en `settings` ('inicio.orden', 'inicio.ocultos' e 'inicio.anchas'). Si queda un número impar de tarjetas pequeñas, la última se pone ancha para no dejar hueco.
 - La versión anterior de Inicio está en la etiqueta de Git **`inicio-mosaico-v1`**, por si se quiere volver a ella.
 
@@ -353,7 +359,7 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - Fotos del usuario en `src/modules/economia/assets/`: `tempest-valle.jpg` (cabecera: Rimuru sobre el tocón ante Tempest), `rimuru-perfil.jpg` (tarjeta de Inicio y sin suscripciones), `rimuru-mascara.jpg` (mes sin gastos) y `guy-pagar.jpg` (Guy Crimson, aviso de presupuesto superado).
 
 ## 14. Apartado Calendario (definido el 2026-12-18, Fase 11; Frieren)
-- Pantalla única (`src/modules/calendario/`): **vista de mes** (lunes a domingo; se cambia con las flechas o **deslizando** a izquierda o derecha), el **día elegido** con sus fechas, **próximos pagos** (el próximo cobro de cada suscripción, con su logo o su inicial si no es una marca, p. ej. Gym), **próximas fechas** (estrenos, cumpleaños y eventos) con cuenta atrás ("Hoy", "Mañana", "En 5 días") y la lista de **cumpleaños**.
+- Pantalla única (`src/modules/calendario/`): **vista de mes** (lunes a domingo; se cambia con las flechas o **deslizando** a izquierda o derecha), el **día elegido** con sus fechas, **próximos pagos** (bloque plegable; el próximo cobro de cada suscripción, con su logo o su inicial si no es una marca, p. ej. Gym), **próximas fechas** (estrenos, cumpleaños y eventos; plegable) con cuenta atrás ("Hoy", "Mañana", "En 5 días") y la lista de **cumpleaños** (plegable). Plegado, cada bloque solo enseña su título y lo más cercano; se recuerda en el móvil (`localStorage`). Los cumpleaños solo salen en las listas si faltan **30 días o menos** (en el mes se ven siempre).
 - **Cumpleaños**: se repiten cada año. Se apuntan con el día y el mes del día elegido y un campo opcional de **año de nacimiento**; con él dice la edad que cumple ("Cumple 54 años", y ya al apuntarlo, "Este año cumple…"). Salen con una 🎂 en el día.
 - **Eventos y citas**: título, día, hora opcional, nota y un **emoji** a elegir (o cualquiera escrito con el teclado de emojis). El emoji sale en la esquina del día en el mes (la 🎂 tiene prioridad).
 - **Renovaciones de suscripciones** (de Economía, `cobrosDelMes`) y **estrenos de anime** (próximo episodio de las series Viendo o Al día) salen solos, sin guardarse.

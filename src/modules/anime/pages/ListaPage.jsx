@@ -8,12 +8,15 @@ import { ESTADOS, cargarAnimes, hayNuevo, sumarEpisodio } from '../data.js';
 import { porcentaje, textoProgreso, textoProximo } from '../formato.js';
 import anime from '../anime.module.css';
 import styles from './ListaPage.module.css';
+import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
 
 export default function ListaPage() {
   const animes = useLiveQuery(cargarAnimes);
   // El filtro va en la URL (?estado=…) para que al volver de una ficha siga igual
   const [params, setParams] = useSearchParams();
   const estado = params.get('estado') ?? 'viendo';
+  // Deslizar a los lados pasa al estado siguiente o anterior
+  useDeslizarPestanas(ESTADOS.map((e) => e.id), estado, (id) => setParams({ estado: id }, { replace: true }));
 
   if (!animes) return <AnimeHeader />;
 

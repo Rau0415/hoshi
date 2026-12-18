@@ -9,7 +9,7 @@ import {
 } from 'date-fns';
 import { es } from 'date-fns/locale';
 import {
-  borrarFecha, cargarCumples, cargarEntrenos, cargarFechas, cargarProximas, claveHoy, cuentaAtras, TIPOS,
+  borrarFecha, cargarCumples, cargarEntrenos, cargarFechas, cargarProximas, claveHoy, cuentaAtras, DIAS_CUMPLES, TIPOS,
 } from '../data.js';
 import NuevaFecha from '../components/NuevaFecha.jsx';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
@@ -51,6 +51,29 @@ function Fila({ f, conCuenta, onBorrar }) {
         <div className={styles.fila}>{contenido}</div>
       )}
     </li>
+  );
+}
+
+/**
+ * Bloque plegable (próximos pagos, próximas fechas, cumpleaños). Plegado solo se ve
+ * su título y un resumen; se recuerda en el móvil si estaba abierto o cerrado.
+ */
+function Bloque({ id, titulo, resumen, children }) {
+  const claveGuardada = `calendario.plegado.${id}`;
+  const [plegado, setPlegado] = useState(() => localStorage.getItem(claveGuardada) === '1');
+  const alternar = () => {
+    localStorage.setItem(claveGuardada, plegado ? '0' : '1');
+    setPlegado(!plegado);
+  };
+  return (
+    <section className={`${calendario.panel} ${plegado ? styles.plegado : ''}`}>
+      <button className={styles.cabeceraBloque} onClick={alternar} aria-expanded={!plegado}>
+        <span className={calendario.rotulo}>{titulo}</span>
+        <span className={styles.resumenBloque}>{plegado && resumen}</span>
+        <span className={styles.chevron} aria-hidden="true">›</span>
+      </button>
+      {!plegado && children}
+    </section>
   );
 }
 
@@ -207,17 +230,17 @@ export default function MesPage() {
 
         {/* ---------- Próximos pagos (suscripciones) ---------- */}
         {proximas?.pagos.length > 0 && (
-          <section className={calendario.panel}>
-            <h2 className={calendario.rotulo}>Próximos pagos</h2>
+          <Bloque id="pagos" titulo="Próximos pagos"
+            resumen={`${proximas.pagos[0].titulo} ${cuentaAtras(proximas.pagos[0].fecha).toLowerCase()}`}>
             <ul className={styles.lista}>
               {proximas.pagos.map((f) => <Fila key={f.id} f={f} conCuenta />)}
             </ul>
-          </section>
+          </Bloque>
         )}
 
         {/* ---------- Próximas fechas (estrenos, cumpleaños y eventos) ---------- */}
-        <section className={calendario.panel}>
-          <h2 className={calendario.rotulo}>Próximas fechas</h2>
+        <Bloque id="fechas" titulo="Próximas fechas"
+          resumen={proximas?.fechas[0] ? `${proximas.fechas[0].titulo} ${cuentaAtras(proximas.fechas[0].fecha).toLowerCase()}` : 'Nada'}>
           {proximas?.fechas.length ? (
             <ul className={styles.lista}>
               {proximas.fechas.map((f) => <Fila key={f.id} f={f} conCuenta />)}
@@ -228,11 +251,11 @@ export default function MesPage() {
               <p>No hay nada a la vista.<br />Un buen momento para mirar el atardecer.</p>
             </div>
           )}
-        </section>
+        </Bloque>
 
-        {/* ---------- Cumpleaños ---------- */}
-        <section className={calendario.panel}>
-          <h2 className={calendario.rotulo}>Cumpleaños</h2>
+        {/* ---------- Cumpleaños (solo los de los próximos 30 días) ---------- */}
+        <Bloque id="cumples" titulo="Cumpleaños"
+          resumen={cumples?.[0] ? `${cumples[0].nombre} ${cuentaAtras(cumples[0].proximo).toLowerCase()}` : 'Ninguno cerca'}>
           {cumples?.length ? (
             <ul className={styles.lista}>
               {cumples.map((c) => (
@@ -256,11 +279,11 @@ export default function MesPage() {
           ) : (
             <div className={calendario.vacio}>
               <img src={grupo} alt="" style={{ objectPosition: '70% 40%' }} />
-              <p>Aún no has apuntado cumpleaños.<br />Toca un día y «Apuntar en este día».</p>
+              <p>Ningún cumpleaños en los próximos {DIAS_CUMPLES} días.<br />Los demás los ves tocando su día en el mes.</p>
             </div>
           )}
           {cumples?.length > 0 && <p className={styles.pista}>Toca un evento o cumpleaños para borrarlo.</p>}
-        </section>
+        </Bloque>
       </div>
     </>
   );

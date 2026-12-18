@@ -11,12 +11,15 @@ import MapaCuerpo from '../components/MapaCuerpo.jsx';
 import ui from '../../../shared/ui.module.css';
 import gym from '../gym.module.css';
 import styles from './ProgressPage.module.css';
+import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
 
 // Si el usuario prefiere menos movimiento, la gráfica aparece sin animar
 const sinAnimacion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function ProgressPage() {
   const [periodo, setPeriodo] = useState('mes'); // 'mes' | 'total'
+  // Deslizar a los lados cambia entre "Este mes" y "Total"
+  useDeslizarPestanas(['mes', 'total'], periodo, setPeriodo);
   const dias = useLiveQuery(cargarDiasEntrenados);
   const ejercicios = useLiveQuery(cargarEjercicios);
 

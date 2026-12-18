@@ -1,6 +1,6 @@
 // Estructura común: contenido de la pantalla + botón ☆ para volver a Inicio
 // (desde la Fase 9 no hay barra inferior: se navega desde Inicio)
-import { Suspense } from 'react';
+import { Suspense, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import BotonInicio from '../shared/BotonInicio.jsx';
 import AvisoPenalizacion from '../modules/sistema/components/AvisoPenalizacion.jsx';
@@ -10,6 +10,11 @@ export default function Layout() {
   const location = useLocation();
   // El primer segmento de la ruta indica el apartado (p. ej. "gym")
   const modulo = location.pathname.split('/')[1] || '';
+
+  // Al entrar en un apartado se empieza arriba (Inicio recupera él solo su altura)
+  useLayoutEffect(() => {
+    if (modulo) window.scrollTo(0, 0);
+  }, [modulo]);
 
   return (
     // data-module cambia la variable --accent al color del apartado

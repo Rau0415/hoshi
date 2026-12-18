@@ -167,3 +167,48 @@
 .botones button:disabled {
   opacity: 0.4;
 }
+
+/* Tipo de misión: marcar o con cantidad */
+.tipos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgb(110 195 255 / 0.35);
+  border-radius: 3px;
+  opacity: 0.55;
+}
+
+.tipo small {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.tipoElegido {
+  opacity: 1;
+  border-color: var(--accent-sistema);
+  box-shadow: 0 0 10px rgb(60 160 255 / 0.45), inset 0 0 10px rgb(60 160 255 / 0.2);
+}
+
+/* Campos de una misión con cantidad, en dos columnas */
+.cantidad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+}
+
+.cantidad .campoEtiqueta {
+  margin-bottom: 4px;
+}

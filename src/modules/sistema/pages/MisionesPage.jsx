@@ -8,19 +8,67 @@ import { AYUDA_MISIONES, AYUDA_NUEVA_MISION } from '../ayudas.jsx';
 import sistema from '../sistema.module.css';
 import styles from './EditarPage.module.css';
 
+// Campos de una misión con cantidad, como textos (para poder escribir "6,5")
+const CANTIDAD_VACIA = { unidad: '', minimo: '', ampliacion: '', paso: '1' };
+
+/** Lee un número escrito con coma o punto; null si no vale. */
+function numero(texto) {
+  const n = Number(String(texto).replace(',', '.').trim());
+  return texto !== '' && Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** Convierte los campos en { unidad, minimo, ampliacion, paso } o null si falta algo. */
+function leerCantidad(c) {
+  const minimo = numero(c.minimo);
+  const paso = numero(c.paso) ?? 1;
+  const ampliacion = c.ampliacion.trim() ? numero(c.ampliacion) : null;
+  if (minimo == null || (c.ampliacion.trim() && (ampliacion == null || ampliacion <= minimo))) return null;
+  return { unidad: c.unidad.trim(), minimo, ampliacion, paso };
+}
+
+const aTexto = (n) => (n == null ? '' : String(n).replace('.', ','));
+
+/** Campos de mínimo, unidad, ampliación y paso (al crear y al modificar). */
+function CamposCantidad({ valor, onChange, id }) {
+  const cambiar = (campo) => (e) => onChange({ ...valor, [campo]: e.target.value });
+  return (
+    <div className={styles.cantidad}>
+      <label className={styles.campoEtiqueta} htmlFor={`${id}-min`}>Mínimo</label>
+      <label className={styles.campoEtiqueta} htmlFor={`${id}-unidad`}>Unidad</label>
+      <input id={`${id}-min`} className={sistema.campo} inputMode="decimal" value={valor.minimo}
+        onChange={cambiar('minimo')} placeholder="20" autoComplete="off" />
+      <input id={`${id}-unidad`} className={sistema.campo} value={valor.unidad}
+        onChange={cambiar('unidad')} placeholder="págs, km, min…" autoComplete="off" />
+      <label className={styles.campoEtiqueta} htmlFor={`${id}-amp`}>Ampliación (opcional)</label>
+      <label className={styles.campoEtiqueta} htmlFor={`${id}-paso`}>Cada − / +</label>
+      <input id={`${id}-amp`} className={sistema.campo} inputMode="decimal" value={valor.ampliacion}
+        onChange={cambiar('ampliacion')} placeholder="40" autoComplete="off" />
+      <input id={`${id}-paso`} className={sistema.campo} inputMode="decimal" value={valor.paso}
+        onChange={cambiar('paso')} placeholder="1" autoComplete="off" />
+    </div>
+  );
+}
+
 export default function MisionesPage() {
   const misiones = useLiveQuery(cargarMisiones);
   const [nombre, setNombre] = useState('');
   const [objetivo, setObjetivo] = useState('');
-  // Misión que se está modificando: { id, nombre, objetivo } o null
+  // Tipo de la misión nueva: 'marcar' (un toque) o 'cantidad' (− y +, como la de sueño)
+  const [tipo, setTipo] = useState('marcar');
+  const [cantidad, setCantidad] = useState(CANTIDAD_VACIA);
+  // Misión que se está modificando: { id, nombre, objetivo, cantidad?, sueno? } o null
   const [editando, setEditando] = useState(null);
+
+  const cantidadNueva = tipo === 'cantidad' ? leerCantidad(cantidad) : null;
+  const puedeCrear = nombre.trim() && (tipo === 'marcar' || cantidadNueva);
 
   const crear = async (e) => {
     e.preventDefault();
-    if (!nombre.trim()) return;
-    await crearMision(nombre, objetivo);
+    if (!puedeCrear) return;
+    await crearMision(nombre, objetivo, cantidadNueva);
     setNombre('');
     setObjetivo('');
+    setCantidad(CANTIDAD_VACIA);
   };
 
   const borrar = (m) => {
@@ -28,6 +76,19 @@ export default function MisionesPage() {
       borrarMision(m.id);
     }
   };
+
+  const empezarEdicion = (m) =>
+    setEditando({
+      id: m.id,
+      nombre: m.nombre,
+      objetivo: m.objetivo ?? '',
+      // Solo las de cantidad del usuario tienen estos campos (la de sueño va con sus números fijos)
+      cantidad: m.tipo === 'cantidad'
+        ? { unidad: m.unidad ?? '', minimo: aTexto(m.minimo), ampliacion: aTexto(m.ampliacion), paso: aTexto(m.paso ?? 1) }
+        : null,
+      sueno: m.tipo === 'sueno',
+    });
+  const cantidadEditada = editando?.cantidad ? leerCantidad(editando.cantidad) : null;
 
   return (
     <section className={styles.pagina}>
@@ -47,16 +108,41 @@ export default function MisionesPage() {
           placeholder="Flexiones"
           autoComplete="off"
         />
-        <label className={styles.campoEtiqueta} htmlFor="mision-objetivo">Objetivo (opcional)</label>
-        <input
-          id="mision-objetivo"
-          className={sistema.campo}
-          value={objetivo}
-          onChange={(e) => setObjetivo(e.target.value)}
-          placeholder="100, 10km, 20 min…"
-          autoComplete="off"
-        />
-        <button className={`${sistema.boton} ${styles.enviar}`} disabled={!nombre.trim()}>Añadir</button>
+
+        <span className={styles.campoEtiqueta}>Tipo</span>
+        <div className={styles.tipos} role="radiogroup" aria-label="Tipo de misión">
+          {[['marcar', 'Marcar', 'Un toque al hacerla'], ['cantidad', 'Con cantidad', 'Con − y +, como Dormir']].map(
+            ([id, texto, detalle]) => (
+              <button key={id} type="button" role="radio" aria-checked={tipo === id}
+                className={`${styles.tipo} ${tipo === id ? styles.tipoElegido : ''}`} onClick={() => setTipo(id)}>
+                {texto}
+                <small>{detalle}</small>
+              </button>
+            ),
+          )}
+        </div>
+
+        {tipo === 'marcar' ? (
+          <>
+            <label className={styles.campoEtiqueta} htmlFor="mision-objetivo">Objetivo (opcional)</label>
+            <input
+              id="mision-objetivo"
+              className={sistema.campo}
+              value={objetivo}
+              onChange={(e) => setObjetivo(e.target.value)}
+              placeholder="100, 10km, 20 min…"
+              autoComplete="off"
+            />
+          </>
+        ) : (
+          <>
+            <CamposCantidad valor={cantidad} onChange={setCantidad} id="nueva" />
+            {cantidad.ampliacion.trim() && !cantidadNueva && numero(cantidad.minimo) && (
+              <p className={styles.nota}>La ampliación tiene que ser mayor que el mínimo.</p>
+            )}
+          </>
+        )}
+        <button className={`${sistema.boton} ${styles.enviar}`} disabled={!puedeCrear}>Añadir</button>
       </form>
 
       <div className={sistema.ventana}>
@@ -74,20 +160,28 @@ export default function MisionesPage() {
                   aria-label="Nombre"
                   autoFocus
                 />
-                <input
-                  className={sistema.campo}
-                  value={editando.objetivo}
-                  onChange={(e) => setEditando({ ...editando, objetivo: e.target.value })}
-                  placeholder="Objetivo (opcional)"
-                  aria-label="Objetivo"
-                />
+                {editando.cantidad ? (
+                  <CamposCantidad valor={editando.cantidad} id={`m${m.id}`}
+                    onChange={(c) => setEditando({ ...editando, cantidad: c })} />
+                ) : (
+                  !editando.sueno && (
+                    <input
+                      className={sistema.campo}
+                      value={editando.objetivo}
+                      onChange={(e) => setEditando({ ...editando, objetivo: e.target.value })}
+                      placeholder="Objetivo (opcional)"
+                      aria-label="Objetivo"
+                    />
+                  )
+                )}
                 <div className={styles.botones}>
                   <button className={sistema.enlace} onClick={() => setEditando(null)}>Cancelar</button>
                   <button
                     className={sistema.boton}
-                    disabled={!editando.nombre.trim()}
+                    disabled={!editando.nombre.trim() || (editando.cantidad && !cantidadEditada)}
                     onClick={async () => {
-                      await editarMision(m.id, editando.nombre, editando.objetivo);
+                      // La de sueño conserva su objetivo; las demás, el que se haya escrito
+                      await editarMision(m.id, editando.nombre, editando.objetivo, cantidadEditada);
                       setEditando(null);
                     }}
                   >
@@ -99,11 +193,16 @@ export default function MisionesPage() {
             <li key={m.id} className={styles.fila}>
               <button
                 className={styles.editar}
-                onClick={() => setEditando({ id: m.id, nombre: m.nombre, objetivo: m.objetivo ?? '' })}
+                onClick={() => empezarEdicion(m)}
                 aria-label={`Modificar ${m.nombre}`}
               >
                 <span className={styles.nombre}>{m.nombre}</span>
-                {m.objetivo && <span className={styles.detalle}>[{m.objetivo}]</span>}
+                {m.objetivo && (
+                  <span className={styles.detalle}>
+                    [{m.objetivo}
+                    {m.tipo === 'cantidad' && m.ampliacion != null && ` · +${aTexto(m.ampliacion)}${m.unidad ?? ''}`}]
+                  </span>
+                )}
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
                   strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 20h4L19 9l-4-4L4 16z" />

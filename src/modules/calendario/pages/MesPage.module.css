@@ -292,3 +292,48 @@
     animation: none;
   }
 }
+
+/* Bloques plegables: la cabecera entera es el botón */
+.cabeceraBloque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: -8px 0 2px;
+  text-align: left;
+}
+
+.cabeceraBloque > span:first-child {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.resumenBloque {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: rgb(223 233 226 / 0.7);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.chevron {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--calendario-oro);
+  transform: rotate(90deg);
+  transition: transform 200ms ease;
+}
+
+/* Plegado: más bajo y con la flecha hacia la derecha */
+.plegado {
+  padding-top: 10px;
+  padding-bottom: 6px;
+}
+
+.plegado .chevron {
+  transform: none;
+}

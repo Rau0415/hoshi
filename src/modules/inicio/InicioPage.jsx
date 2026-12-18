@@ -2,7 +2,7 @@
 // con la foto de su cabecera y un dato vivo. Sustituye a la barra inferior.
 // La versión anterior (mosaico sin cabecera animada ni edición) está en la etiqueta
 // de Git `inicio-mosaico-v1`, por si se quiere volver a ella.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
@@ -34,6 +34,10 @@ const APARTADOS = [
   { id: 'ajustes', nombre: 'Ajustes', foto: ajustes, encuadre: '30% 75%', ancha: true },
 ];
 
+// Memoria de Inicio mientras la app está abierta: al volver de un apartado se vuelve a la
+// misma altura, sin repetir la animación de entrada ni parpadear mientras cargan los datos
+const memoria = { scroll: 0, visto: false, resumen: undefined, disposicion: undefined };
+
 /** Ordena los apartados según el orden guardado (los nuevos, al final). */
 function ordenar(orden) {
   const pos = new Map(orden.map((id, i) => [id, i]));
@@ -41,8 +45,13 @@ function ordenar(orden) {
 }
 
 export default function InicioPage() {
-  const resumen = useLiveQuery(cargarResumen);
-  const disposicion = useLiveQuery(cargarDisposicion);
+  // Mientras llegan los datos se usan los de la última vez (así no parpadea al volver)
+  const resumen = useLiveQuery(cargarResumen, [], memoria.resumen);
+  const disposicion = useLiveQuery(cargarDisposicion, [], memoria.disposicion);
+  memoria.resumen = resumen;
+  memoria.disposicion = disposicion;
+  // La animación de entrada de las tarjetas, solo la primera vez que se abre Inicio
+  const [conEntrada] = useState(() => !memoria.visto);
   const [editando, setEditando] = useState(false);
   // Arrastre en curso: qué tarjeta, dónde está el dedo y el orden provisional
   const [arrastre, setArrastre] = useState(null);
@@ -54,6 +63,22 @@ export default function InicioPage() {
   useEffect(() => {
     crearMisionesBase();
     cargarSuscripcionesIniciales();
+  }, []);
+
+  // Vuelve a la altura en la que estaba y la va apuntando mientras se hace scroll
+  const recolocado = useRef(false);
+  useLayoutEffect(() => {
+    if (!disposicion || recolocado.current) return;
+    recolocado.current = true;
+    memoria.visto = true;
+    window.scrollTo(0, memoria.scroll);
+  }, [disposicion]);
+  useEffect(() => {
+    const apuntar = () => {
+      memoria.scroll = window.scrollY;
+    };
+    window.addEventListener('scroll', apuntar, { passive: true });
+    return () => window.removeEventListener('scroll', apuntar);
   }, []);
 
   // Mientras se arrastra, se sigue el dedo en toda la ventana (aunque salga de la tarjeta)
@@ -164,7 +189,7 @@ export default function InicioPage() {
         <p className={styles.ayudaEditar}>Arrastra una tarjeta para moverla. El botón 1/2 cambia su ancho y el ojo la oculta.</p>
       )}
 
-      <nav className={`${styles.mosaico} ${editando ? styles.editando : ''}`} aria-label="Apartados">
+      <nav className={`${styles.mosaico} ${editando ? styles.editando : ''} ${conEntrada ? '' : styles.sinEntrada}`} aria-label="Apartados">
         {visibles.map((a, i) => {
           const oculto = ocultos.has(a.id);
           const contenido = (
