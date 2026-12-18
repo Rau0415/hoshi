@@ -11,6 +11,7 @@ import sistema from '../sistema/assets/jinwoo-dagas.jpg';
 import links from '../links/assets/gon-pescando.jpg';
 import musica from '../musica/assets/reze-lluvia.jpg';
 import economia from '../economia/assets/rimuru-perfil.jpg';
+import calendario from '../calendario/assets/frieren-bosque.jpg';
 import ajustes from '../ajustes/assets/senku-pizarra.jpg';
 import { cargarResumen } from './datos.js';
 import { crearMisionesBase } from '../sistema/data.js';
@@ -24,8 +25,8 @@ const APARTADOS = [
   { id: 'anime', nombre: 'Anime', foto: anime, encuadre: '70% 40%' },
   { id: 'links', nombre: 'Links', foto: links, encuadre: '50% 40%' },
   { id: 'musica', nombre: 'Música', foto: musica, encuadre: '50% 25%' },
-  // Ancha mientras no haya Calendario (con él irán en pareja)
-  { id: 'economia', nombre: 'Economía', foto: economia, encuadre: '40% 40%', ancha: true },
+  { id: 'economia', nombre: 'Economía', foto: economia, encuadre: '40% 40%' },
+  { id: 'calendario', nombre: 'Calendario', foto: calendario, encuadre: '50% 40%' },
   { id: 'ajustes', nombre: 'Ajustes', foto: ajustes, encuadre: '30% 75%', ancha: true },
 ];
 

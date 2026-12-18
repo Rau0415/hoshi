@@ -177,7 +177,7 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 - Cabecera con imagen personalizable.
 
 ### Fase 4 — Ajustes y copia de seguridad
-- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links, canciones, gastos y suscripciones (`contarDatos` en `backup.js`).
+- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones y fechas (`contarDatos` en `backup.js`).
 
 ### Fase 5 — Anime (ver sección 8)
 - **Esperar** a que el usuario pase las fotos de ambiente y su lista de animes antes de empezar.
@@ -345,10 +345,12 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - Fotos del usuario en `src/modules/economia/assets/`: `tempest-valle.jpg` (cabecera: Rimuru sobre el tocón ante Tempest), `rimuru-perfil.jpg` (tarjeta de Inicio y sin suscripciones), `rimuru-mascara.jpg` (mes sin gastos) y `guy-pagar.jpg` (Guy Crimson, aviso de presupuesto superado).
 
 ## 14. Apartado Calendario (definido el 2026-12-18, Fase 11; Frieren)
-- Vista de mes y lista de **próximas fechas** con cuenta atrás ("en 5 días").
-- **Cumpleaños**: se repiten cada año; si se sabe el año de nacimiento, dice la edad que cumple.
-- **Citas y eventos**: un día con hora opcional y nota.
-- **Renovaciones de suscripciones** (de Economía) y **estrenos de anime** (próximo episodio de las series Viendo o Al día) salen solos.
-- **Entrenos del Gym**, de forma **sutil**: solo una marca pequeña en los días entrenados (el detalle está en Gym).
-- Sin notificaciones push: se ve al abrir la app.
-- Ambiente de Frieren (el paso del tiempo). Fotos del usuario en `src/modules/calendario/assets/` (pendientes).
+- Pantalla única (`src/modules/calendario/`): **vista de mes** (lunes a domingo, navegable), el **día elegido** con sus fechas, **próximas fechas** con cuenta atrás ("Hoy", "Mañana", "En 5 días") y la lista de **cumpleaños**.
+- **Cumpleaños**: se repiten cada año; si se sabe el año de nacimiento, dice la edad que cumple ("Cumple 54 años"). Salen con una 🎂 en el día.
+- **Eventos y citas**: título, día, hora opcional y nota.
+- **Renovaciones de suscripciones** (de Economía, `cobrosDelMes`) y **estrenos de anime** (próximo episodio de las series Viendo o Al día) salen solos, sin guardarse.
+- **Gym, sutil**: solo una rayita roja bajo el número de los días entrenados.
+- Se apunta con "+ Apuntar en este día"; tocar un evento o cumpleaños lo borra (con confirmación). Sin notificaciones push.
+- **Modelo de datos** (`db.version(9)`): `fechas: ++id, tipo, fecha, createdAt` — `cumple` (nombre, dia, mes, anio o null) y `evento` (titulo, fecha, hora, nota). Entra en la copia de seguridad.
+- **Estilo**: noche de bosque verde con pétalos flotando, acento **verde salvia** (`--accent-calendario`), detalles en **oro viejo** (`--calendario-oro`) y paneles como páginas de grimorio. Lema: **"Que el tiempo no se te escape"**.
+- Fotos del usuario en `src/modules/calendario/assets/`: `frieren-escribiendo.jpg` (cabecera, a la luz del candil), `frieren-bosque.jpg` (tarjeta de Inicio), `atardecer.jpg` (sin próximas fechas) y `grupo-escaleras.jpg` (sin cumpleaños).

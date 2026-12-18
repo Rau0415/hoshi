@@ -5,12 +5,13 @@ import { db } from '../../db/db.js';
 import { episodiosEmitidos } from '../anime/data.js';
 import { cargarCumplidas, cargarMisiones, claveHoy } from '../sistema/data.js';
 import { cargarMes, claveMes, formatoEuros } from '../economia/data.js';
+import { cargarProximas, cuentaAtras } from '../calendario/data.js';
 
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
 export async function cargarResumen() {
   const mes = format(new Date(), 'yyyy-MM');
-  const [workouts, animes, misiones, hechas, links, canciones, economia] = await Promise.all([
+  const [workouts, animes, misiones, hechas, links, canciones, economia, proximas] = await Promise.all([
     db.workouts.where('date').startsWith(mes).toArray(),
     db.animes.toArray(),
     cargarMisiones(),
@@ -18,6 +19,7 @@ export async function cargarResumen() {
     db.links.where('estado').equals('pendiente').count(),
     db.canciones.where('estado').equals('pendiente').count(),
     cargarMes(claveMes(new Date())),
+    cargarProximas(1),
   ]);
 
   const entrenos = workouts.filter((w) => w.type).length;
@@ -38,6 +40,7 @@ export async function cargarResumen() {
     economia: economia.presupuesto
       ? `${formatoEuros(economia.total)} de ${formatoEuros(economia.presupuesto)}`
       : `${formatoEuros(economia.total)} este mes`,
+    calendario: proximas[0] ? `${cuentaAtras(proximas[0].fecha)}: ${proximas[0].titulo}` : 'Nada a la vista',
     ajustes: 'Copia de seguridad',
   };
 }

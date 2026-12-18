@@ -72,3 +72,11 @@ db.version(8).stores({
   gastos: '++id, fecha, categoria, createdAt',
   suscripciones: '++id, createdAt',
 });
+
+// Versión 9: apartado Calendario (Frieren).
+//   fechas: tipo (cumple|evento), createdAt
+//     cumple: nombre, dia, mes (1-12), anio (o null si no se sabe)
+//     evento: titulo, fecha 'YYYY-MM-DD', hora ('HH:MM' o ''), nota
+db.version(9).stores({
+  fechas: '++id, tipo, fecha, createdAt',
+});

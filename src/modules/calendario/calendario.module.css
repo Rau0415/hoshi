@@ -1,0 +1,135 @@
+/* Estilos comunes del Calendario: Frieren. Noche tranquila en verde bosque,
+   acento verde salvia, detalles en oro viejo y pétalos de flores flotando. */
+
+.calendario {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
+  background: linear-gradient(180deg, #0e1713 0%, #101d18 55%, #13231c 100%);
+}
+
+/* Pétalos (el hechizo de las flores de Frieren), dibujados con degradados */
+.calendario::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(3px 2px at 14% 22%, #f0b8d077 50%, transparent),
+    radial-gradient(2px 3px at 82% 14%, #fff5d677 50%, transparent),
+    radial-gradient(3px 2px at 64% 46%, #c9b6ff66 50%, transparent),
+    radial-gradient(2px 2px at 26% 70%, #fff5d666 50%, transparent),
+    radial-gradient(3px 2px at 90% 78%, #f0b8d066 50%, transparent),
+    radial-gradient(2px 3px at 48% 92%, #c9b6ff55 50%, transparent);
+  animation: flotar 14s ease-in-out infinite alternate;
+}
+
+@keyframes flotar {
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendario::before {
+    animation: none;
+  }
+}
+
+/* Bajo la barra de inicio del iPhone también es el bosque */
+:global(div[data-module='calendario']) {
+  background: #13231c;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 16px 24px;
+}
+
+/* Panel como una página de grimorio: papel oscuro con filete dorado */
+.panel {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgb(24 40 33 / 0.78);
+  border: 1px solid rgb(232 199 122 / 0.28);
+  box-shadow: inset 0 0 0 4px rgb(14 23 19 / 0.6), inset 0 0 0 5px rgb(232 199 122 / 0.12), 0 8px 22px rgb(0 0 0 / 0.3);
+}
+
+.rotulo {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--calendario-oro);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 700;
+  color: #0f1d16;
+  background: var(--accent-calendario);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #5f8e72;
+}
+
+.boton:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #5f8e72;
+}
+
+.boton:disabled {
+  opacity: 0.45;
+}
+
+.secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px;
+  font-weight: 600;
+  color: #dfe9e2;
+  border: 1px solid rgb(168 213 186 / 0.35);
+  border-radius: 12px;
+}
+
+.campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 17px;
+  color: #eef4ef;
+  background: rgb(0 0 0 / 0.25);
+  border: 1px solid rgb(168 213 186 / 0.3);
+  border-radius: 12px;
+}
+
+.campo:focus {
+  outline: none;
+  border-color: var(--accent-calendario);
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: #b9cbbf;
+}
+
+.vacio img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgb(232 199 122 / 0.3);
+}

@@ -1,0 +1,54 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tipos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tipo {
+  min-height: 44px;
+  font-weight: 600;
+  color: #dfe9e2;
+  border: 1px solid rgb(168 213 186 / 0.3);
+  border-radius: 12px;
+}
+
+.elegido {
+  color: #0f1d16;
+  background: var(--accent-calendario);
+  border-color: var(--accent-calendario);
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+}
+
+.hora {
+  flex: 0 0 7.5em;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #dfe9e2;
+}
+
+.casilla input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent-calendario);
+}
+
+.botones {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+}

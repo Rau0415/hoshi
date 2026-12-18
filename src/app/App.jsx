@@ -15,6 +15,7 @@ const SistemaPage = lazy(() => import('../modules/sistema/SistemaPage.jsx'));
 const LinksPage = lazy(() => import('../modules/links/LinksPage.jsx'));
 const MusicaPage = lazy(() => import('../modules/musica/MusicaPage.jsx'));
 const EconomiaPage = lazy(() => import('../modules/economia/EconomiaPage.jsx'));
+const CalendarioPage = lazy(() => import('../modules/calendario/CalendarioPage.jsx'));
 const AjustesPage = lazy(() => import('../modules/ajustes/AjustesPage.jsx'));
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/links/*" element={<LinksPage />} />
           <Route path="/musica/*" element={<MusicaPage />} />
           <Route path="/economia/*" element={<EconomiaPage />} />
+          <Route path="/calendario/*" element={<CalendarioPage />} />
           <Route path="/ajustes" element={<AjustesPage />} />
           {/* Cualquier otra ruta lleva a Inicio */}
           <Route path="*" element={<Navigate to="/" replace />} />

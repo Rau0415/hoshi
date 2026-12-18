@@ -103,11 +103,12 @@ export const DATOS = [
   { id: 'canciones', uno: 'canción', varios: 'canciones' },
   { id: 'gastos', uno: 'gasto', varios: 'gastos' },
   { id: 'suscripciones', uno: 'suscripción', varios: 'suscripciones' },
+  { id: 'fechas', uno: 'fecha', varios: 'fechas' },
 ];
 
 /** Cuenta lo que hay guardado ahora mismo en el dispositivo. */
 export async function contarDatos() {
-  const [entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones] = await Promise.all([
+  const [entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones, fechas] = await Promise.all([
     db.workouts.filter((w) => !!w.type).count(),
     db.marcas.count(),
     db.misiones.filter((m) => !m.borradaEn).count(),
@@ -116,8 +117,9 @@ export async function contarDatos() {
     db.canciones.count(),
     db.gastos.count(),
     db.suscripciones.count(),
+    db.fechas.count(),
   ]);
-  return { entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones };
+  return { entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones, fechas };
 }
 
 /** Cuenta lo mismo, pero dentro de una copia (para avisar antes de importarla). */
@@ -132,6 +134,7 @@ function contarCopia(tablas) {
     canciones: t('canciones').length,
     gastos: t('gastos').length,
     suscripciones: t('suscripciones').length,
+    fechas: t('fechas').length,
   };
 }
 

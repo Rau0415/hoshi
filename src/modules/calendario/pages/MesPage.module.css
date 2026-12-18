@@ -1,0 +1,260 @@
+/* Cabecera: Frieren escribiendo a la luz del candil */
+.cabecera {
+  position: relative;
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(62vw, 40vh) + var(--safe-top));
+  overflow: hidden;
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 40%;
+  display: block;
+  animation: entrar 1200ms ease-out both;
+}
+
+.fundido {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(14 23 19 / 0.35) 0%, transparent 25%),
+    linear-gradient(to bottom, transparent 45%, rgb(14 23 19 / 0.7) 78%, #0e1713 100%);
+}
+
+.contenido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+}
+
+.subtitulo {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  color: var(--calendario-oro);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+
+.tituloApartado {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #f3efe2;
+  text-shadow: 0 0 16px rgb(232 199 122 / 0.35), 0 2px 6px rgb(0 0 0 / 0.8);
+}
+
+@keyframes entrar {
+  from {
+    transform: scale(1.06);
+    filter: brightness(0.4);
+  }
+}
+
+/* ---------- Mes ---------- */
+.mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.flecha {
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  color: var(--accent-calendario);
+}
+
+.nombreMes {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  text-transform: capitalize;
+  color: #f3efe2;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.diaSemana {
+  padding-bottom: 4px;
+  text-align: center;
+  font-size: 12px;
+  color: #8fa898;
+}
+
+.dia {
+  position: relative;
+  aspect-ratio: 1 / 1.15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5px;
+  border-radius: 10px;
+  color: #e7eee9;
+  transition: background var(--transition-fast);
+}
+
+.numero {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fuera {
+  opacity: 0.3;
+}
+
+.hoy .numero {
+  font-weight: 800;
+  color: var(--calendario-oro);
+}
+
+.hoy {
+  box-shadow: inset 0 0 0 1px rgb(232 199 122 / 0.6);
+}
+
+.elegido {
+  background: rgb(168 213 186 / 0.2);
+  box-shadow: inset 0 0 0 1.5px var(--accent-calendario);
+}
+
+.tarta {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 10px;
+}
+
+.puntos {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.puntos span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Gym: una rayita muy discreta al pie del día */
+.entreno {
+  position: absolute;
+  bottom: 4px;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(220 90 90 / 0.65);
+}
+
+.leyenda {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #9fb5a7;
+}
+
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.leyenda span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.leyenda .leyendaGym {
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(220 90 90 / 0.65);
+}
+
+/* ---------- Listas ---------- */
+.lista {
+  list-style: none;
+}
+
+.lista li + li {
+  border-top: 1px solid rgb(232 199 122 / 0.1);
+}
+
+.fila {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: #eef4ef;
+}
+
+.icono {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color) 60%, transparent);
+}
+
+.texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.texto small {
+  font-size: 12px;
+  color: #9fb5a7;
+}
+
+.cuenta {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--calendario-oro);
+}
+
+.nada {
+  font-size: 14px;
+  color: #9fb5a7;
+}
+
+.anadir {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.pista {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #7f988a;
+}
