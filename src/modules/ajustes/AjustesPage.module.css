@@ -1,38 +1,229 @@
-.titulo {
-  font-size: 44px;
+/* Ajustes: "laboratorio de Senku" (Dr. Stone)
+   Pizarra verde oscura, trazos de tiza blanca y el verde lima de la petrificación. */
+
+.laboratorio {
+  /* Ocupa al menos toda la pantalla visible */
+  min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
+  background:
+    /* Polvo de tiza: manchas muy suaves */
+    radial-gradient(ellipse at 15% 30%, rgb(238 240 232 / 0.05), transparent 45%),
+    radial-gradient(ellipse at 85% 75%, rgb(238 240 232 / 0.04), transparent 40%),
+    var(--pizarra);
 }
 
-.bloque {
+/* Debajo de la tab bar (translúcida) también se ve la pizarra */
+:global(div[data-module='ajustes']) {
+  background: var(--pizarra);
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  position: relative;
+  /* Sube por debajo de la Dynamic Island: la foto ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(78vw, 48vh) + var(--safe-top));
+  overflow: hidden;
+}
+
+.cabeceraImagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Encuadre: "E = mc²" y la cara de Senku */
+  object-position: center 68%;
+  display: block;
+  animation: revelar 900ms ease-out both;
+}
+
+.fundido {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(22 27 24 / 0.3) 0%, transparent 25%, transparent 55%, var(--pizarra) 100%);
+}
+
+.cabeceraTexto {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+}
+
+.titulo {
+  font-size: 60px;
+  line-height: 1;
+  color: var(--tiza);
+  /* Efecto tiza: bordes algo difusos */
+  text-shadow:
+    0 0 1px rgb(238 240 232 / 0.9),
+    0 0 6px rgb(238 240 232 / 0.25);
+}
+
+/* Lema de Senku, en verde lima brillante */
+.lema {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--accent-ajustes);
+  text-shadow: 0 0 12px rgb(182 227 90 / 0.6);
+}
+
+/* ---------- Contenido ---------- */
+
+.pagina {
+  padding: 8px 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
+}
+
+.subtitulo {
+  font-size: 22px;
+  color: rgb(238 240 232 / 0.7);
+  /* Subrayado a mano, como en una pizarra */
+  border-bottom: 2px dashed rgb(238 240 232 / 0.25);
+  padding-bottom: 4px;
+}
+
+/* Tarjeta de pizarra: borde de tiza discontinuo */
+.pizarra {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.03);
+  border: 1.5px dashed rgb(238 240 232 / 0.3);
+  animation: aparecer 500ms ease-out both;
 }
 
 .texto {
   font-size: 15px;
+  color: var(--tiza);
 }
 
+/* Datos guardados, como cifras escritas con tiza */
+.datos {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  color: rgb(238 240 232 / 0.65);
+}
+
+.cifra {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.03em;
+  color: var(--accent-ajustes);
+  margin-right: 2px;
+}
+
+/* ---------- Botones ---------- */
+
 .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   min-height: 50px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.boton:active {
+  transform: scale(0.97);
 }
 
 .boton:disabled {
   opacity: 0.5;
 }
 
-.aviso {
-  font-size: 13px;
+.principal {
+  color: var(--on-accent);
+  background: var(--accent-ajustes);
+  box-shadow: 0 0 18px rgb(182 227 90 / 0.3);
 }
 
+.secundario {
+  color: var(--tiza);
+  background: rgb(22 27 24 / 0.75);
+  border: 1.5px solid rgb(182 227 90 / 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ---------- Revivir datos (Senku saliendo de la piedra) ---------- */
+
+.revivir {
+  min-height: 290px;
+  padding: 0;
+  overflow: hidden;
+  justify-content: flex-end;
+  border-color: rgb(182 227 90 / 0.45);
+}
+
+.revivirImagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Encuadre: el ojo rojo y la piedra rompiéndose */
+  object-position: 60% 44%;
+}
+
+/* Contenido sobre la foto, con un fundido para que se lea */
+.revivirContenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 60px 16px 16px;
+  background: linear-gradient(to bottom, transparent, rgb(22 27 24 / 0.85) 45%, var(--pizarra));
+}
+
+.revivirTitulo {
+  font-size: 30px;
+  color: var(--tiza);
+  text-shadow: 0 0 14px rgb(182 227 90 / 0.5);
+}
+
+.aviso {
+  font-size: 13px;
+  color: rgb(238 240 232 / 0.7);
+}
+
+/* ---------- Mensaje tras exportar/importar ---------- */
+
 .mensaje {
-  margin-top: 14px;
   padding: 12px 14px;
-  border-radius: var(--radius);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--tiza);
+  background: rgb(182 227 90 / 0.08);
+  border: 1.5px dashed rgb(182 227 90 / 0.5);
 }
 
 .error {
   border-color: var(--accent-gym);
+  background: rgb(163 24 31 / 0.12);
   color: #f0a3a3;
+}
+
+@keyframes revelar {
+  from {
+    transform: scale(1.1);
+    filter: brightness(0.3);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }

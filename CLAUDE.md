@@ -130,6 +130,11 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 - **Exportar**: descarga un `.json` con todos los datos (las imágenes en base64).
 - **Importar**: restaura desde ese `.json` (pidiendo confirmación antes de sobrescribir).
 
+### Estilo de Ajustes (Dr. Stone)
+- El usuario quiere **un anime/personaje distinto para cada apartado** (Gym: su imagen "LUCK: 1%"; Anime: Lucy; Ajustes: Senku).
+- **"Laboratorio de Senku"**: fondo verde pizarra (`--pizarra`), textos en blanco tiza (`--tiza`), bordes de tiza discontinuos y acento **verde lima** de la petrificación (`--accent-ajustes`). Lema: **"10 000 millones por ciento"**.
+- Fotos en `src/modules/ajustes/assets/`: `senku-pizarra.jpg` (cabecera, Senku ante las fórmulas) y `senku-piedra.jpg` (tarjeta **"Revivir datos"** para importar: restaurar = despetrificar).
+
 ## 7. Fases
 
 > Termina cada fase, resume, explica cómo probarla y **espera la confirmación del usuario**.
