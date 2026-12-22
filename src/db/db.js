@@ -1,5 +1,6 @@
 // Base de datos local (IndexedDB) gestionada con Dexie
 import Dexie from 'dexie';
+import { crearSyncId, middlewareCola } from '../sync/queue.js';
 
 export const db = new Dexie('hoshi');
 
@@ -80,3 +81,51 @@ db.version(8).stores({
 db.version(9).stores({
   fechas: '++id, tipo, fecha, createdAt',
 });
+
+// Versión 10: sincronización con Hoshi Server (carpeta src/sync).
+//   syncId: identificador global de cada registro, igual en todos los dispositivos
+//           (el id numérico sigue siendo el local; settings usa su propia key)
+//   syncQueue:     cambios pendientes de subir (una fila por registro)
+//   syncMeta:      servidor, token y cursor de este dispositivo
+//   syncConflicts: versiones descartadas cuando algo cambió en dos sitios a la vez
+db.version(10)
+  .stores({
+    workouts: '++id, &syncId, &date, type, notes, createdAt',
+    marcas: '++id, &syncId, ejercicio, fecha',
+    animes: '++id, &syncId, &anilistId, estado, updatedAt',
+    misiones: '++id, &syncId, createdAt',
+    cumplidas: '++id, &syncId, &[misionId+fecha], fecha, misionId',
+    retos: '++id, &syncId, createdAt',
+    links: '++id, &syncId, &numero, estado, createdAt',
+    canciones: '++id, &syncId, tipo, estado, createdAt',
+    gastos: '++id, &syncId, fecha, categoria, createdAt',
+    suscripciones: '++id, &syncId, createdAt',
+    fechas: '++id, &syncId, tipo, fecha, createdAt',
+    syncQueue: '[tabla+syncId], creado',
+    syncMeta: 'key',
+    syncConflicts: '++id, fecha',
+  })
+  .upgrade(async (tx) => {
+    // Lo que cada dispositivo creó solo la primera vez (agua, sueño, playlists y suscripciones)
+    // recibe el mismo syncId en todos, para que al sincronizar no salga repetido
+    const fijo = {
+      misiones: (m) => (m.tipo === 'sueno' ? 'base:dormir' : m.nombre === 'Beber agua' ? 'base:agua' : null),
+      canciones: (c) => (c.tipo === 'playlist' ? `playlist:${c.url}` : null),
+      suscripciones: (s) => `suscripcion:${s.nombre.toLowerCase()}`,
+    };
+    const misiones = new Map();
+    // misiones va antes que cumplidas: su syncId forma parte del de cada misión cumplida
+    for (const t of ['workouts', 'marcas', 'animes', 'misiones', 'cumplidas', 'retos', 'links', 'canciones', 'gastos', 'suscripciones', 'fechas']) {
+      const usados = new Set();
+      await tx.table(t).toCollection().modify((fila) => {
+        let syncId = fijo[t]?.(fila) ?? crearSyncId(t, fila, misiones.get(fila.misionId));
+        if (usados.has(syncId)) syncId = crearSyncId('', fila); // repetido: uno al azar
+        usados.add(syncId);
+        fila.syncId = syncId;
+        if (t === 'misiones') misiones.set(fila.id, { syncId, periodo: fila.periodo });
+      });
+    }
+  });
+
+// Apunta en la cola todo lo que cambia (ver src/sync/queue.js)
+db.use(middlewareCola);

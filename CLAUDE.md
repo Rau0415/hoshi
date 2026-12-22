@@ -6,8 +6,8 @@
 
 Una app personal con varios apartados (Gym, y más adelante otros como Economía, Pendientes, Hábitos…), pensada para usarse **en un iPhone** como **PWA** (web app instalada en la pantalla de inicio desde Safari).
 
-- **Sin servidor y sin coste**: la app es 100 % frontend, alojada gratis en **GitHub Pages**.
-- **Los datos se guardan en el propio iPhone** (IndexedDB). No salen del dispositivo.
+- **Sin coste**: la app es 100 % frontend, alojada gratis en **GitHub Pages**. No necesita servidor para funcionar; opcionalmente se sincroniza con **Hoshi Server**, en el PC del usuario (sección 15).
+- **Los datos se guardan en cada dispositivo** (IndexedDB) y, si se vincula, también en el PC del usuario. Nunca en GitHub ni en servicios ajenos.
 - **Sin notificaciones push** (requerirían servidor). Todo ocurre dentro de la app.
 - Uso **personal** de un solo usuario: no hay login ni cuentas.
 
@@ -203,6 +203,9 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 ### Fase 11 — Calendario (ver sección 14)
 - Cumpleaños, citas, renovaciones de suscripciones, entrenos y estrenos de anime. Ambiente de Frieren. **Esperar las fotos del usuario.**
 
+### Fases 12 a 17 — Hoshi Server (ver sección 15) ✅
+- Construidas de una vez por decisión del usuario (2026-12-22). La versión anterior está en la etiqueta de Git **`antes-hoshi-server`**.
+
 ### Fases futuras
 - Nuevos apartados (Economía, Pendientes, Hábitos, Noticias…). **Se definirán con el usuario antes de construirlos**; no los empieces sin una especificación.
 
@@ -370,3 +373,35 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - **Modelo de datos** (`db.version(9)`): `fechas: ++id, tipo, fecha, createdAt` — `cumple` (nombre, dia, mes, anio o null) y `evento` (titulo, fecha, hora, nota, emoji). Entra en la copia de seguridad.
 - **Estilo**: noche de bosque verde con pétalos flotando, acento **verde salvia** (`--accent-calendario`), detalles en **oro viejo** (`--calendario-oro`) y paneles como páginas de grimorio. Lema: **"Que el tiempo no se te escape"**.
 - Fotos del usuario en `src/modules/calendario/assets/`: `frieren-escribiendo.jpg` (cabecera, a la luz del candil), `frieren-bosque.jpg` (tarjeta de Inicio), `atardecer.jpg` (sin próximas fechas) y `grupo-escaleras.jpg` (sin cumpleaños).
+
+## 15. Hoshi Server: sincronización iPhone ↔ PC (construido el 2026-12-22)
+
+**Local primero**: Hoshi funciona igual con el PC apagado. Los cambios se guardan en el dispositivo y se sincronizan cuando el servidor está disponible. Sin servicios de pago, sin abrir puertos y sin Tailscale Funnel.
+
+### 15.1 Piezas
+- **Servidor** (`server/`, con su propio `package.json`): Node 24 + Express + SQLite (`node:sqlite`, incluido en Node). Solo escucha en `127.0.0.1:3001`; **Tailscale Serve** lo publica con HTTPS en la red privada. No entra en el build de Vite.
+- **App** (`src/sync/`): `config.js` (qué se sincroniza), `queue.js` (middleware de Dexie y cola), `aplicar.js` (aplicar cambios y choques), `engine.js` (cuándo y en qué orden), `client.js` (API), `serialization.js` (Blob ↔ base64), `useSync.js` (estado para la interfaz).
+- **Interfaz**: sección Hoshi Server de Ajustes (`ajustes/components/`) y un puntito junto a la fecha en Inicio (`IndicadorSync.jsx`), solo si está vinculado.
+
+### 15.2 Comandos (en la carpeta del proyecto)
+- `npm run server`: arranca el servidor (si no hay dispositivos, muestra un código para vincular).
+- `npm run server:codigo`: código para vincular otro dispositivo (un solo uso, 30 minutos).
+- `npm run server:restaurar -- <copia>`: restaura una copia del servidor (con él cerrado). Los dispositivos vuelven a subir lo que tienen, así que no sirve para volver atrás en el tiempo: para eso, importar un JSON.
+- La primera vez: `npm install` dentro de `server/` y `tailscale serve --bg 3001`.
+
+### 15.3 Cómo funciona
+- Cada registro tiene un **`syncId`** global además del `id` local (`db.version(10)`). Donde solo puede haber uno se saca de sus datos (`dia:2026-12-22`, misión + día, misión + semana, misiones base, playlists y suscripciones iniciales), para que no se duplique entre dispositivos.
+- El **middleware** apunta cada escritura en `syncQueue` dentro de la misma transacción: una fila por registro, con los campos cambiados. **No hace falta tocar los apartados**, pero una tabla nueva hay que añadirla a `TABLAS` en `src/sync/config.js` y en `server/config.js`, con `&syncId` en su esquema.
+- El servidor da a cada cambio una **revisión** que siempre crece (no se fía de los relojes). Solo acepta cambios de un dispositivo que ya ha descargado todo lo anterior; si no, responde 409 y el dispositivo descarga primero. Los borrados dejan una **lápida** para que nada reaparezca.
+- **Choques**: campos distintos se juntan; si es el mismo campo gana el último en llegar al servidor, y la otra versión se guarda en `syncConflicts` y se puede recuperar en Ajustes ("Cambios en dos sitios"). Entre borrar y editar: se conserva la edición si aún no se había subido; si se borró después, se guarda la versión editada.
+- **Cuándo**: al abrir, al volver a la app, al recuperar la conexión, 2 s después de un cambio y cada minuto; con el PC apagado, cada vez más espaciado (hasta 10 min). iOS no deja sincronizar con la app cerrada.
+- La ventana de penalización espera a la sincronización en marcha (máx. 5 s).
+- **No se sincroniza**: el token, la cola, `anime.ultimaActualizacion` y las portadas de anime (cada dispositivo se las descarga de AniList).
+- Al vincular un dispositivo con el servidor ya con datos, se pregunta: **usar los del servidor** o **juntar los dos**.
+
+### 15.4 Seguridad y copias
+- Un **token por dispositivo**; el servidor solo guarda su hash. Se pueden quitar dispositivos desde Ajustes. El token no entra en la copia JSON.
+- La red de Tailscale del usuario tiene **equipos de otras personas**: pueden llegar a la dirección, pero sin token solo ven que el servidor existe.
+- CORS solo para la web de Hoshi (`ORIGENES`). `server/.env`, `server/data` y `server/backups` están en `.gitignore`.
+- **Copias** en `server/backups`: una al día y otra antes de migrar; se conservan 7 diarias y 4 semanales.
+- `PROTOCOLO` (en los dos `config.js`): se sube en ambos si cambia algo incompatible; la app deja de sincronizar y avisa, sin tocar datos.

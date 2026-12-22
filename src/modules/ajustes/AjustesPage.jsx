@@ -7,6 +7,8 @@ import { es } from 'date-fns/locale';
 import {
   DATOS, contarDatos, exportarCopia, leerCopia, restaurarCopia, textoResumen,
 } from '../../db/backup.js';
+import { useSync } from '../../sync/useSync.js';
+import HoshiServer from './components/HoshiServer.jsx';
 import senkuPizarra from './assets/senku-pizarra.jpg';
 import senkuPiedra from './assets/senku-piedra.jpg';
 import styles from './AjustesPage.module.css';
@@ -19,6 +21,7 @@ export default function AjustesPage() {
 
   // Lo que hay guardado ahora mismo (para saber qué se va a copiar)
   const cuentas = useLiveQuery(contarDatos);
+  const vinculado = !!useSync()?.vinculo;
 
   const exportar = async () => {
     setOcupado(true);
@@ -43,7 +46,9 @@ export default function AjustesPage() {
       const fecha = format(resumen.exportado, "d 'de' MMMM 'de' yyyy, HH:mm", { locale: es });
       const seguro = confirm(
         `Copia del ${fecha} con ${textoResumen(resumen.cuentas)}.\n\n` +
-          'Se BORRARÁN todos los datos actuales y se sustituirán por los de la copia. ¿Continuar?'
+          'Se BORRARÁN todos los datos actuales y se sustituirán por los de la copia. ' +
+          (vinculado ? 'También en tus otros dispositivos al sincronizar. ' : '') +
+          '¿Continuar?'
       );
       if (!seguro) return;
       setOcupado(true);
@@ -74,7 +79,10 @@ export default function AjustesPage() {
         {/* Guardar: la "fórmula" de tus datos apuntada en la pizarra */}
         <div className={styles.pizarra}>
           <p className={styles.texto}>
-            Tus datos solo están guardados en este dispositivo. Haz una copia de vez en cuando
+            {vinculado
+              ? 'Sincronizar no es lo mismo que tener una copia: si borras algo, se borra en todos. '
+              : 'Tus datos solo están guardados en este dispositivo. '}
+            Haz una copia de vez en cuando
             y guárdala en un sitio seguro (Archivos, iCloud…).
           </p>
           {cuentas && (
@@ -108,14 +116,17 @@ export default function AjustesPage() {
           </div>
         </div>
 
-        {/* Selector de archivos oculto */}
-        <input ref={inputRef} type="file" accept=".json,application/json" hidden onChange={importar} />
-
         {mensaje && (
           <p className={`${styles.mensaje} ${mensaje.tipo === 'error' ? styles.error : ''}`} role="status">
             {mensaje.texto}
           </p>
         )}
+
+        <HoshiServer />
+
+        {/* Selector de archivos oculto */}
+        <input ref={inputRef} type="file" accept=".json,application/json" hidden onChange={importar} />
+
       </section>
     </div>
   );

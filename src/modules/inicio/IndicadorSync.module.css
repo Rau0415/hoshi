@@ -1,0 +1,39 @@
+/* Punto de estado de la sincronización, junto a la fecha */
+.punto {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #7fd99a;
+}
+
+.apagado {
+  background: rgb(255 255 255 / 0.3);
+}
+
+.pendiente {
+  background: transparent;
+  border: 1.5px solid #f0c75e;
+}
+
+.atencion {
+  background: #f0c75e;
+}
+
+.activo {
+  animation: latir 900ms ease-in-out infinite alternate;
+}
+
+@keyframes latir {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activo {
+    animation: none;
+  }
+}

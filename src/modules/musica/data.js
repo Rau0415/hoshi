@@ -280,6 +280,7 @@ export async function cargarPlaylistsIniciales() {
       const existe = await db.canciones.filter((c) => c.url === p.url).first();
       if (existe) continue;
       await db.canciones.add({
+        syncId: `playlist:${p.url}`, // el mismo en todos los dispositivos
         url: p.url,
         tipo: 'playlist',
         estado: null,

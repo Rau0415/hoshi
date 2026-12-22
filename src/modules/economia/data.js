@@ -62,9 +62,10 @@ const diaEnMes = (dia, anio, mes0) => Math.min(dia, getDaysInMonth(new Date(anio
  * Crea una suscripción a partir de la fecha de su próximo cobro (la que conoce el usuario).
  * Desde ese cobro cuenta en el gasto del mes.
  */
-export function anadirSuscripcion(nombre, importe, periodo, proximoCobro) {
+export function anadirSuscripcion(nombre, importe, periodo, proximoCobro, syncId) {
   const f = parseISO(proximoCobro);
   return db.suscripciones.add({
+    ...(syncId && { syncId }), // solo en las iniciales: el mismo en todos los dispositivos
     nombre: nombre.trim(),
     importe,
     periodo, // 'mes' | 'anio'
@@ -90,7 +91,7 @@ export async function cargarSuscripcionesIniciales() {
     const nombres = new Set((await db.suscripciones.toArray()).map((s) => s.nombre.toLowerCase()));
     for (const s of suscripcionesIniciales) {
       if (nombres.has(s.nombre.toLowerCase())) continue;
-      await anadirSuscripcion(s.nombre, s.importe, s.periodo, s.proximoCobro);
+      await anadirSuscripcion(s.nombre, s.importe, s.periodo, s.proximoCobro, `suscripcion:${s.nombre.toLowerCase()}`);
     }
     await db.settings.put({ key: 'economia.suscripcionesIniciales', value: true });
   });

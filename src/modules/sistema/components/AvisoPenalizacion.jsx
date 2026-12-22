@@ -3,6 +3,8 @@
 // Se monta en el Layout para que aparezca nada más abrir Hoshi.
 import { useCallback, useEffect, useState } from 'react';
 import { aceptarPenalizacion, diasFallados } from '../data.js';
+import { esperarSync } from '../../../sync/engine.js';
+import { useSync } from '../../../sync/useSync.js';
 import estatua from '../assets/estatua.jpg';
 import VentanaSistema from './VentanaSistema.jsx';
 import sistema from '../sistema.module.css';
@@ -12,7 +14,8 @@ export default function AvisoPenalizacion() {
   const [fallados, setFallados] = useState([]);
 
   const comprobar = useCallback(() => {
-    diasFallados().then(setFallados).catch(() => {});
+    // Primero se sincroniza: quizá las misiones se marcaron en otro dispositivo
+    esperarSync().then(diasFallados).then(setFallados).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -22,6 +25,12 @@ export default function AvisoPenalizacion() {
     document.addEventListener('visibilitychange', alVolver);
     return () => document.removeEventListener('visibilitychange', alVolver);
   }, [comprobar]);
+
+  // Y si llegan cambios con la ventana abierta, se vuelve a mirar
+  const ultimaSync = useSync()?.ultimaSync;
+  useEffect(() => {
+    if (ultimaSync) comprobar();
+  }, [ultimaSync, comprobar]);
 
   if (!fallados.length) return null;
 

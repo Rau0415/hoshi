@@ -18,6 +18,7 @@ import ajustes from '../ajustes/assets/senku-pizarra.jpg';
 import { cargarResumen, cargarDisposicion, guardarDisposicion } from './datos.js';
 import { crearMisionesBase } from '../sistema/data.js';
 import { cargarSuscripcionesIniciales } from '../economia/data.js';
+import IndicadorSync from './IndicadorSync.jsx';
 import styles from './InicioPage.module.css';
 
 // Para añadir un apartado: se añade aquí (y su ruta en App.jsx).
@@ -167,7 +168,7 @@ export default function InicioPage() {
 
       <header className={styles.cabecera}>
         <div className={styles.lineaSuperior}>
-          <p className={styles.fecha}>{hoy}</p>
+          <p className={styles.fecha}>{hoy}<IndicadorSync /></p>
           <button
             type="button"
             className={`${styles.editar} ${editando ? styles.editarActivo : ''}`}

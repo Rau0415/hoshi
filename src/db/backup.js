@@ -1,54 +1,21 @@
 // Copia de seguridad: exporta toda la base de datos a JSON y la restaura.
 // Las imágenes (Blob) se guardan dentro del JSON como texto base64.
 import { db } from './db.js';
+import { TABLAS_INTERNAS } from '../sync/config.js';
+import { deserializarFila, serializarFila } from '../sync/serialization.js';
 
 const APP = 'hoshi';
 const FORMATO = 1; // versión del formato del archivo de copia
 
-// ---------- Blobs <-> base64 ----------
-
-// Convierte un Blob en { __blob, tipo, base64 } para poder meterlo en un JSON
-function blobABase64(blob) {
-  return new Promise((resolve, reject) => {
-    const lector = new FileReader();
-    lector.onload = () => {
-      // El resultado es "data:image/jpeg;base64,XXXX": nos quedamos con XXXX
-      const base64 = String(lector.result).split(',')[1];
-      resolve({ __blob: true, tipo: blob.type, base64 });
-    };
-    lector.onerror = () => reject(lector.error);
-    lector.readAsDataURL(blob);
-  });
-}
-
-function base64ABlob({ tipo, base64 }) {
-  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-  return new Blob([bytes], { type: tipo });
-}
-
-// Recorre los campos de una fila y convierte los Blob (y al revés al importar)
-async function serializarFila(fila) {
-  const copia = { ...fila };
-  for (const [campo, valor] of Object.entries(copia)) {
-    if (valor instanceof Blob) copia[campo] = await blobABase64(valor);
-  }
-  return copia;
-}
-
-function deserializarFila(fila) {
-  const copia = { ...fila };
-  for (const [campo, valor] of Object.entries(copia)) {
-    if (valor && typeof valor === 'object' && valor.__blob) copia[campo] = base64ABlob(valor);
-  }
-  return copia;
-}
+// Las tablas internas de la sincronización (cola, token…) no entran en la copia
+const tablasDeDatos = () => db.tables.filter((t) => !TABLAS_INTERNAS.includes(t.name));
 
 // ---------- Exportar ----------
 
 /** Crea el objeto de copia con todas las tablas. */
 export async function crearCopia() {
   const tablas = {};
-  for (const tabla of db.tables) {
+  for (const tabla of tablasDeDatos()) {
     const filas = await tabla.toArray();
     tablas[tabla.name] = await Promise.all(filas.map(serializarFila));
   }
@@ -173,10 +140,10 @@ export async function leerCopia(archivo) {
 /** Sustituye TODOS los datos actuales por los de la copia (en una sola transacción). */
 export async function restaurarCopia(copia) {
   // Solo se restauran tablas que existen en el esquema actual
-  const tablas = db.tables.filter((t) => Array.isArray(copia.tablas[t.name]));
-  await db.transaction('rw', db.tables, async () => {
+  const tablas = tablasDeDatos().filter((t) => Array.isArray(copia.tablas[t.name]));
+  await db.transaction('rw', tablasDeDatos(), async () => {
     // Si algo falla dentro de la transacción, Dexie deshace todo: no se pierden datos
-    for (const tabla of db.tables) await tabla.clear();
+    for (const tabla of tablasDeDatos()) await tabla.clear();
     for (const tabla of tablas) {
       await tabla.bulkPut(copia.tablas[tabla.name].map(deserializarFila));
     }

@@ -181,9 +181,10 @@ export async function crearMisionesBase() {
     const ahora = Date.now();
     const base = { desde: claveHoy(), borradaEn: null };
     await db.misiones.bulkAdd([
-      { ...base, nombre: 'Beber agua', objetivo: '2L', createdAt: ahora },
+      // syncId fijo: si otro dispositivo también las crea, son las mismas
+      { ...base, syncId: 'base:agua', nombre: 'Beber agua', objetivo: '2L', createdAt: ahora },
       // La de sueño no se marca con un toque: se apuntan las horas (tipo 'sueno')
-      { ...base, nombre: 'Dormir', objetivo: '6,5h', tipo: 'sueno', createdAt: ahora + 1 },
+      { ...base, syncId: 'base:dormir', nombre: 'Dormir', objetivo: '6,5h', tipo: 'sueno', createdAt: ahora + 1 },
     ]);
     await db.settings.put({ key: CLAVE_MISIONES_BASE, value: true });
   });

@@ -1,0 +1,18 @@
+{
+  "name": "hoshi-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning --env-file-if-exists=.env index.js",
+    "codigo": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env codigo.js",
+    "restaurar": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env restaurar.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
