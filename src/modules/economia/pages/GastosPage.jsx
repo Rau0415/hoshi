@@ -14,6 +14,7 @@ import guy from '../assets/guy-pagar.jpg';
 import economia from '../economia.module.css';
 import styles from './GastosPage.module.css';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
+import { useFlechas } from '../../../shared/teclado.js';
 
 export default function GastosPage() {
   const [params, setParams] = useSearchParams();
@@ -36,6 +37,8 @@ export default function GastosPage() {
     // Al cambiar de mes, el gasto nuevo se apunta en ese mes (hoy o su último día)
     setFecha(nuevo === mesActual ? hoy : format(new Date(Number(nuevo.slice(0, 4)), Number(nuevo.slice(5)), 0), 'yyyy-MM-dd'));
   };
+
+  useFlechas((n) => (n < 0 || mes < mesActual) && cambiarMes(n));
 
   const apuntar = async (e) => {
     e.preventDefault();
@@ -76,7 +79,8 @@ export default function GastosPage() {
 
   return (
     <>
-      <div className={economia.pagina}>
+      <div className={`${economia.pagina} ${styles.conLateral}`} data-pagina="dos">
+        <div data-columna>
         {/* ---------- Mes y total ---------- */}
         <section className={economia.panel}>
           <div className={styles.mes}>
@@ -178,6 +182,9 @@ export default function GastosPage() {
           </button>
         </form>
 
+        </div>
+
+        <div data-columna>
         {movimientos.length === 0 ? (
           <section className={`${economia.panel} ${economia.vacio}`}>
             <img src={mascara} alt="" />
@@ -185,6 +192,7 @@ export default function GastosPage() {
           </section>
         ) : (
           <>
+            <div data-columna className={styles.graficas}>
             {/* ---------- Por categoría ---------- */}
             <section className={economia.panel}>
               <h2 className={economia.rotulo}>Por categoría</h2>
@@ -214,6 +222,8 @@ export default function GastosPage() {
                 ))}
               </ol>
             </section>
+
+            </div>
 
             {/* ---------- Movimientos ---------- */}
             <section className={economia.panel}>
@@ -248,6 +258,7 @@ export default function GastosPage() {
             </section>
           </>
         )}
+        </div>
       </div>
     </>
   );

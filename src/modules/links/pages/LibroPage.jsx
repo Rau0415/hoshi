@@ -22,7 +22,7 @@ export default function LibroPage() {
         </p>
       </LinksHeader>
 
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina>
         <button className={styles.volver} onClick={() => navigate('/links')}>‹ Cartas por ver</button>
 
         {vistas.length === 0 ? (

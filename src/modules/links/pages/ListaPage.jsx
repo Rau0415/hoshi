@@ -10,6 +10,7 @@ import killuaLengua from '../assets/killua-lengua.jpg';
 import links from '../links.module.css';
 import styles from './ListaPage.module.css';
 import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
+import { usePegar } from '../../../shared/teclado.js';
 
 export default function ListaPage() {
   const navigate = useNavigate();
@@ -44,6 +45,9 @@ export default function ListaPage() {
     }
   };
 
+  // En el PC: Ctrl + V en cualquier parte de la pantalla
+  usePegar(guardar);
+
   // Lee el portapapeles (en el iPhone sale el botón "Pegar" del sistema para permitirlo)
   const pegar = async () => {
     try {
@@ -70,7 +74,8 @@ export default function ListaPage() {
         </p>
       </LinksHeader>
 
-      <div className={styles.pagina}>
+      <div className={`${styles.pagina} ${styles.conLateral}`} data-pagina="dos">
+        <div data-columna="fija">
         {/* Guardar un link */}
         {/* noValidate: aceptamos links sin "https://" (los completa normalizarUrl) */}
         <form
@@ -110,6 +115,9 @@ export default function ListaPage() {
           )}
         </form>
 
+        </div>
+
+        <div data-columna>
         {/* Filtro por categoría */}
         {usadas.length > 1 && (
           <div className={styles.filtros} role="tablist" aria-label="Categoría">
@@ -143,6 +151,7 @@ export default function ListaPage() {
             ))}
           </ul>
         )}
+        </div>
       </div>
     </>
   );

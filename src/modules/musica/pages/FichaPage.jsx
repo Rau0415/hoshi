@@ -26,7 +26,7 @@ export default function FichaPage() {
   if (c === undefined) return null;
   if (!c) {
     return (
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina="ficha">
         <p className={musica.muted}>Esta canción ya no existe.</p>
         <button className={musica.secundario} onClick={() => navigate('/musica')}>Volver</button>
       </div>
@@ -61,7 +61,7 @@ export default function FichaPage() {
   };
 
   return (
-    <div className={styles.pagina}>
+    <div className={styles.pagina} data-pagina="ficha">
       <button className={styles.volver} onClick={() => navigate(-1)}>‹ Música</button>
 
       {/* Portada grande; en las canciones el vinilo gira */}

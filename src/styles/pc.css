@@ -1,0 +1,115 @@
+/* Hoshi en el PC. Todo va dentro de @media: por debajo de 1000 px (el iPhone) no cambia nada.
+   Aquí está lo común a todos los apartados; lo propio de cada uno, al final de su CSS.
+   Se marca con atributos en el HTML:
+   - data-cabecera: la foto de arriba; dentro, data-fondo es la copia desenfocada
+   - data-pagina: contenido a dos columnas ("dos"), a una estrecha ("ficha") o a todo el ancho ("ancha")
+   - data-columna: agrupa tarjetas en una columna */
+
+/* En el móvil los grupos no existen (sus tarjetas van directas en la página) y la copia no se ve */
+[data-columna] {
+  display: contents;
+}
+
+[data-fondo] {
+  display: none;
+}
+
+:root {
+  --menu-ancho: 0px;
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --menu-ancho: 84px;
+    /* Margen a los lados: el contenido no pasa de 1240 px y queda centrado */
+    --borde-pc: max(32px, calc((100% - 1240px) / 2));
+    scrollbar-color: #ffffff30 transparent;
+  }
+
+  /* ---------- Cabecera: la foto a la derecha, sin estirarla, sobre su copia desenfocada ---------- */
+
+  main [data-cabecera] {
+    height: 320px;
+  }
+
+  main [data-cabecera] > img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(66%, 860px);
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 88%, rgb(0 0 0 / 0.55));
+    mask-image: linear-gradient(to right, transparent, #000 38%, #000 88%, rgb(0 0 0 / 0.55));
+  }
+
+  main [data-cabecera] > img[data-fondo] {
+    display: block;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: cover;
+    filter: blur(34px) brightness(0.5) saturate(1.2);
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  main [data-cabecera] [data-titulo] {
+    left: var(--borde-pc);
+    right: var(--borde-pc);
+    bottom: 22px;
+  }
+
+  main [data-cabecera] h1 {
+    font-size: 84px;
+  }
+
+  /* ---------- Contenido ---------- */
+
+  main [data-pagina] {
+    padding: 22px var(--borde-pc) 48px;
+  }
+
+  main [data-pagina='dos'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+  }
+
+  main [data-pagina='ficha'] {
+    padding-inline: max(32px, calc((100% - 720px) / 2));
+  }
+
+  main [data-columna] {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  /* La columna de los formularios se queda a la vista al bajar */
+  main [data-columna='fija'] {
+    position: sticky;
+    top: 22px;
+  }
+
+}
+
+/* ---------- Ratón y teclado (los toques del iPhone no disparan esto) ---------- */
+@media (min-width: 1000px) and (hover: hover) {
+  main button:not(:disabled):hover,
+  main a:hover {
+    filter: brightness(1.15);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 60%, white);
+    outline-offset: 2px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --menu-ancho: 244px;
+  }
+}

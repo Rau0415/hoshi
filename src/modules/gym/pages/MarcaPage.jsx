@@ -58,7 +58,7 @@ export default function MarcaPage() {
   };
 
   return (
-    <section className={ui.page}>
+    <section className={ui.page} data-pagina="ficha">
       <header className={ui.header}>
         <BackButton fallback="/gym/progreso" />
         <div>

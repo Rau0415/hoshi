@@ -1,5 +1,6 @@
 /* Reset mínimo y estilos base */
 @import './variables.css';
+@import './pc.css';
 
 *,
 *::before,

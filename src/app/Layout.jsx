@@ -1,13 +1,18 @@
 // Estructura común: contenido de la pantalla + botón ☆ para volver a Inicio
 // (desde la Fase 9 no hay barra inferior: se navega desde Inicio)
-import { Suspense, useLayoutEffect } from 'react';
+import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import BotonInicio from '../shared/BotonInicio.jsx';
 import AvisoPenalizacion from '../modules/sistema/components/AvisoPenalizacion.jsx';
+import usePC from '../shared/usePC.js';
 import styles from './Layout.module.css';
+
+// Solo se descarga en el PC
+const MenuLateral = lazy(() => import('./MenuLateral.jsx'));
 
 export default function Layout() {
   const location = useLocation();
+  const pc = usePC();
   // El primer segmento de la ruta indica el apartado (p. ej. "gym")
   const modulo = location.pathname.split('/')[1] || '';
 
@@ -27,8 +32,8 @@ export default function Layout() {
           <Outlet />
         </Suspense>
       </main>
-      {/* En los apartados (no en Inicio), la estrella para volver */}
-      {modulo && <BotonInicio />}
+      {/* En el PC, el menú lateral; en el iPhone, la estrella para volver (no en Inicio) */}
+      {pc ? <Suspense fallback={null}><MenuLateral /></Suspense> : modulo && <BotonInicio />}
       {/* Ventana de penalización del Sistema: sale al abrir la app, en cualquier apartado */}
       <AvisoPenalizacion />
     </div>

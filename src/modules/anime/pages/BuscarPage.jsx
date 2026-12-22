@@ -59,7 +59,7 @@ export default function BuscarPage() {
   };
 
   return (
-    <div className={styles.pagina}>
+    <div className={styles.pagina} data-pagina>
       <div className={styles.barra}>
         <BackButton fallback="/anime" />
         <input

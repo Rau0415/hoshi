@@ -36,7 +36,7 @@ export default function FichaPage() {
   if (a === undefined) return null;
   if (a === null) {
     return (
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina="ficha">
         <BackButton fallback="/anime" />
         <p className={styles.aviso}>Este anime ya no está en tu lista.</p>
       </div>
@@ -64,7 +64,7 @@ export default function FichaPage() {
         <Portada anime={a} className={styles.fondoImagen} />
       </div>
 
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina="ficha">
         <BackButton fallback="/anime" />
 
         <header className={styles.cabecera}>

@@ -18,6 +18,7 @@ import atardecer from '../assets/atardecer.jpg';
 import grupo from '../assets/grupo-escaleras.jpg';
 import calendario from '../calendario.module.css';
 import styles from './MesPage.module.css';
+import { useFlechas } from '../../../shared/teclado.js';
 
 const DIAS_SEMANA = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const clave = (d) => format(d, 'yyyy-MM-dd');
@@ -108,6 +109,8 @@ export default function MesPage() {
     ir({ mes: format(nuevo, 'yyyy-MM'), dia: clave(nuevo) === hoy.slice(0, 7) + '-01' ? hoy : clave(nuevo) });
   };
 
+  useFlechas(cambiarMes);
+
   // Deslizar el dedo a izquierda o derecha sobre el mes lo cambia
   const alTocar = (e) => {
     const t = e.touches[0];
@@ -142,16 +145,17 @@ export default function MesPage() {
 
   return (
     <>
-      <header className={styles.cabecera}>
+      <header className={styles.cabecera} data-cabecera>
+        <img data-fondo src={escribiendo} alt="" />
         <img className={styles.imagen} src={escribiendo} alt="" />
         <div className={styles.fundido} aria-hidden="true" />
-        <div className={styles.contenido}>
+        <div className={styles.contenido} data-titulo>
           <p className={styles.subtitulo}>Que el tiempo no se te escape</p>
           <h1 className={styles.tituloApartado}>Calendario</h1>
         </div>
       </header>
 
-      <div className={calendario.pagina}>
+      <div className={`${calendario.pagina} ${styles.conLateral}`} data-pagina="dos">
         {/* ---------- Mes ---------- */}
         <section className={calendario.panel}>
           <div className={styles.mes}>
@@ -192,6 +196,13 @@ export default function MesPage() {
                       <span key={t} style={{ background: TIPOS[t].color }} />
                     ))}
                   </span>
+                  {/* En el PC caben los nombres (en el iPhone, solo los puntos) */}
+                  <span className={styles.nombres} aria-hidden="true">
+                    {delDia.slice(0, 2).map((f) => (
+                      <span key={f.id} style={{ '--color': TIPOS[f.tipo].color }}>{f.titulo}</span>
+                    ))}
+                    {delDia.length > 2 && <small>+{delDia.length - 2} más</small>}
+                  </span>
                   {/* El Gym, de forma sutil: una rayita bajo el número */}
                   {entrenos?.has(k) && <span className={styles.entreno} aria-hidden="true" />}
                 </button>
@@ -206,6 +217,7 @@ export default function MesPage() {
           </ul>
         </section>
 
+        <div data-columna>
         {/* ---------- Día elegido ---------- */}
         <section className={calendario.panel}>
           <h2 className={calendario.rotulo}>
@@ -284,6 +296,7 @@ export default function MesPage() {
           )}
           {cumples?.length > 0 && <p className={styles.pista}>Toca un evento o cumpleaños para borrarlo.</p>}
         </Bloque>
+        </div>
       </div>
     </>
   );

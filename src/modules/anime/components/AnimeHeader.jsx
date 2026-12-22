@@ -6,7 +6,8 @@ import styles from './AnimeHeader.module.css';
 
 export default function AnimeHeader({ children }) {
   return (
-    <header className={styles.cabecera}>
+    <header className={styles.cabecera} data-cabecera>
+      <img data-fondo src={FOTO_CABECERA.src} alt="" />
       <img
         className={styles.imagen}
         src={FOTO_CABECERA.src}
@@ -14,7 +15,7 @@ export default function AnimeHeader({ children }) {
         alt=""
       />
       <div className={styles.fundido} aria-hidden="true" />
-      <div className={styles.contenido}>
+      <div className={styles.contenido} data-titulo>
         <h1 className={`${anime.brillo} ${styles.titulo}`}>Anime</h1>
         {children}
       </div>

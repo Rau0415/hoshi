@@ -138,3 +138,58 @@
 .entrenado.hoyMarca {
   box-shadow: inset 0 0 0 2px var(--paper), 2px 2px 0 var(--ink);
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  /* El mes a la derecha, grande; contadores y botones a la izquierda */
+  .pagina {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 28px;
+    align-items: start;
+  }
+
+  .calendario {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    padding: 14px 18px 20px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .statNum {
+    font-size: 72px;
+  }
+
+  .statTexto {
+    font-size: 15px;
+  }
+
+  .progreso {
+    margin-top: 4px;
+  }
+
+  .grid {
+    gap: 8px;
+  }
+
+  .dia {
+    aspect-ratio: 1.45;
+    font-size: 18px;
+  }
+
+  .dia:not(.entrenado):hover {
+    background: var(--color-surface-2);
+  }
+
+  .tipo {
+    font-size: 13px;
+  }
+
+  .nombreMes {
+    font-size: 34px;
+  }
+}

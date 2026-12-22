@@ -81,3 +81,15 @@
     filter: brightness(0.5);
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .pestanas {
+    padding: 18px var(--borde-pc) 0;
+  }
+
+  .pestana {
+    flex: none;
+    padding: 0 28px;
+  }
+}

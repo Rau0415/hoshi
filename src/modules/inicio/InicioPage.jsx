@@ -7,43 +7,17 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import gym from '../gym/assets/cabecera.jpg';
-import anime from '../anime/assets/lucy-luna.jpg';
-import sistema from '../sistema/assets/jinwoo-dagas.jpg';
-import links from '../links/assets/gon-pescando.jpg';
-import musica from '../musica/assets/reze-lluvia.jpg';
-import economia from '../economia/assets/rimuru-perfil.jpg';
-import calendario from '../calendario/assets/frieren-bosque.jpg';
-import ajustes from '../ajustes/assets/senku-pizarra.jpg';
+import { APARTADOS, ordenar } from './apartados.js';
 import { cargarResumen, cargarDisposicion, guardarDisposicion } from './datos.js';
 import { crearMisionesBase } from '../sistema/data.js';
 import { cargarSuscripcionesIniciales } from '../economia/data.js';
 import IndicadorSync from './IndicadorSync.jsx';
+import usePC from '../../shared/usePC.js';
 import styles from './InicioPage.module.css';
-
-// Para añadir un apartado: se añade aquí (y su ruta en App.jsx).
-// encuadre = qué parte de la foto se ve en la tarjeta; ancha = ocupa las dos columnas
-// de serie (el usuario lo puede cambiar en el modo editar).
-const APARTADOS = [
-  { id: 'sistema', nombre: 'Sistema', foto: sistema, encuadre: '50% 30%', ancha: true },
-  { id: 'gym', nombre: 'Gym', foto: gym, encuadre: '50% 45%' },
-  { id: 'anime', nombre: 'Anime', foto: anime, encuadre: '70% 40%' },
-  { id: 'links', nombre: 'Links', foto: links, encuadre: '50% 40%' },
-  { id: 'musica', nombre: 'Música', foto: musica, encuadre: '50% 25%' },
-  { id: 'economia', nombre: 'Economía', foto: economia, encuadre: '40% 40%' },
-  { id: 'calendario', nombre: 'Calendario', foto: calendario, encuadre: '50% 40%' },
-  { id: 'ajustes', nombre: 'Ajustes', foto: ajustes, encuadre: '30% 75%', ancha: true },
-];
 
 // Memoria de Inicio mientras la app está abierta: al volver de un apartado se vuelve a la
 // misma altura, sin repetir la animación de entrada ni parpadear mientras cargan los datos
 const memoria = { scroll: 0, visto: false, resumen: undefined, disposicion: undefined };
-
-/** Ordena los apartados según el orden guardado (los nuevos, al final). */
-function ordenar(orden) {
-  const pos = new Map(orden.map((id, i) => [id, i]));
-  return [...APARTADOS].sort((a, b) => (pos.get(a.id) ?? 99) - (pos.get(b.id) ?? 99));
-}
 
 export default function InicioPage() {
   // Mientras llegan los datos se usan los de la última vez (así no parpadea al volver)
@@ -54,6 +28,7 @@ export default function InicioPage() {
   // La animación de entrada de las tarjetas, solo la primera vez que se abre Inicio
   const [conEntrada] = useState(() => !memoria.visto);
   const [editando, setEditando] = useState(false);
+  const pc = usePC();
   // Arrastre en curso: qué tarjeta, dónde está el dedo y el orden provisional
   const [arrastre, setArrastre] = useState(null);
   const arrastreRef = useRef(null);
@@ -125,7 +100,10 @@ export default function InicioPage() {
   const visibles = editando ? lista : lista.filter((a) => !ocultos.has(a.id));
   // Si queda un número impar de tarjetas pequeñas, la última se hace ancha para no dejar hueco
   const pequenas = visibles.filter((a) => !anchas.has(a.id));
-  const ultimaAncha = !editando && pequenas.length % 2 === 1 ? pequenas.at(-1).id : null;
+  // (en el PC hay cuatro columnas: se ensanchan las últimas que hagan falta)
+  const columnas = pc ? 4 : 2;
+  const hueco = (columnas - ((visibles.length * 2 - pequenas.length) % columnas)) % columnas;
+  const ensanchadas = new Set(!editando && hueco && hueco <= pequenas.length ? pequenas.slice(-hueco).map((a) => a.id) : []);
 
   /** Empieza a arrastrar una tarjeta (solo en modo editar). */
   function empezar(e, id) {
@@ -206,7 +184,7 @@ export default function InicioPage() {
           );
           const clases = [
             styles.tarjeta,
-            anchas.has(a.id) || a.id === ultimaAncha ? styles.ancha : '',
+            anchas.has(a.id) || ensanchadas.has(a.id) ? styles.ancha : '',
             oculto ? styles.oculta : '',
             arrastre?.id === a.id ? styles.hueco : '',
           ].join(' ');

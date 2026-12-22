@@ -6,10 +6,11 @@ import styles from './EconomiaHeader.module.css';
 export default function EconomiaHeader() {
   return (
     <>
-      <header className={styles.cabecera}>
+      <header className={styles.cabecera} data-cabecera>
+        <img data-fondo src={valle} alt="" />
         <img className={styles.imagen} src={valle} alt="" />
         <div className={styles.fundido} aria-hidden="true" />
-        <div className={styles.contenido}>
+        <div className={styles.contenido} data-titulo>
           <p className={styles.subtitulo}>Tempest · Tesorería</p>
           <h1 className={styles.titulo}>Economía</h1>
         </div>

@@ -32,7 +32,7 @@ export default function ListaPage() {
         </p>
       </AnimeHeader>
 
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina>
         <Link to="buscar" className={`${anime.boton} ${styles.anadir}`}>
           + Añadir anime
         </Link>

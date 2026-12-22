@@ -11,6 +11,7 @@ import GymHeader from '../components/GymHeader.jsx';
 import ui from '../../../shared/ui.module.css';
 import gym from '../gym.module.css';
 import styles from './CalendarPage.module.css';
+import { useFlechas } from '../../../shared/teclado.js';
 
 const DIAS_SEMANA = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const SEMANA = { weekStartsOn: 1 }; // la semana empieza en lunes
@@ -23,6 +24,8 @@ export default function CalendarPage() {
   const mesParam = params.get('mes');
   const mes = mesParam ? startOfMonth(parse(mesParam, 'yyyy-MM', new Date())) : startOfMonth(new Date());
   const cambiarMes = (nuevo) => setParams({ mes: format(nuevo, 'yyyy-MM') }, { replace: true });
+
+  useFlechas((n) => cambiarMes(addMonths(mes, n)));
 
   // Días con entreno (fecha → tipo); se actualiza solo cuando cambian los datos
   const dias = useLiveQuery(cargarDiasEntrenados, [], new Map());
@@ -40,7 +43,7 @@ export default function CalendarPage() {
   return (
     <>
     <GymHeader />
-    <section className={ui.page}>
+    <section className={`${ui.page} ${styles.pagina}`} data-pagina>
       {/* Contadores como viñetas de papel, ligeramente giradas */}
       <div className={styles.stats}>
         <div className={`${gym.papel} ${styles.stat}`}>

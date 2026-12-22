@@ -11,7 +11,8 @@
     "server": "npm --prefix server start",
     "server:dev": "npm --prefix server run dev",
     "server:codigo": "npm --prefix server run codigo",
-    "server:restaurar": "npm --prefix server run restaurar --"
+    "server:restaurar": "npm --prefix server run restaurar --",
+    "server:auto": "powershell -NoProfile -ExecutionPolicy Bypass -File server/arranque.ps1"
   },
   "dependencies": {
     "@fontsource/bebas-neue": "^5.3.1",

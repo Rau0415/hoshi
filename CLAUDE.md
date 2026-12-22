@@ -387,6 +387,7 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - `npm run server`: arranca el servidor (si no hay dispositivos, muestra un código para vincular).
 - `npm run server:codigo`: código para vincular otro dispositivo (un solo uso, 30 minutos).
 - `npm run server:restaurar -- <copia>`: restaura una copia del servidor (con él cerrado). Los dispositivos vuelven a subir lo que tienen, así que no sirve para volver atrás en el tiempo: para eso, importar un JSON.
+- `npm run server:auto`: lo arranca solo y oculto al iniciar sesión en Windows (tarea programada "Hoshi Server", activada el 2026-12-22); con `-- -Quitar` se para y se desactiva. Si el servidor se cae, se vuelve a abrir a los 15 s (`oculto.vbs`). Tras cambiar código de `server/`, repetir `npm run server:auto` para reiniciarlo.
 - La primera vez: `npm install` dentro de `server/` y `tailscale serve --bg 3001`.
 
 ### 15.3 Cómo funciona
@@ -405,3 +406,14 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - CORS solo para la web de Hoshi (`ORIGENES`). `server/.env`, `server/data` y `server/backups` están en `.gitignore`.
 - **Copias** en `server/backups`: una al día y otra antes de migrar; se conservan 7 diarias y 4 semanales.
 - `PROTOCOLO` (en los dos `config.js`): se sube en ambos si cambia algo incompatible; la app deja de sincronizar y avisa, sin tocar datos.
+
+## 16. Hoshi en el PC (construido el 2026-12-22)
+
+La misma app, con otra disposición **a partir de 1000 px de ancho**. Por debajo no cambia nada: **el iPhone manda** y cualquier estilo de PC va dentro de `@media (min-width: 1000px)`.
+
+- **Menú lateral** (`app/MenuLateral.jsx`, solo se descarga en el PC) en lugar de la estrella ☆: los apartados en el orden de Inicio (sin los ocultos), con su foto y su dato vivo. Entre 1000 y 1279 px solo se ven las fotos.
+- **Cabeceras**: la foto va a la derecha, sin estirarla, sobre una copia desenfocada de sí misma. Así las fotos del móvil (unos 736 px) se siguen viendo nítidas y **no hacen falta fotos nuevas**.
+- **Inicio**: cuatro columnas, para ver todos los apartados sin bajar. Las tarjetas ocupan una o dos, como en el iPhone.
+- **Columnas**: Gym (contadores | mes), Progreso (cuerpo | entrenos), Economía (mes y formulario | gráficas y movimientos), Calendario (mes grande con los nombres dentro de cada día | día elegido y listas), Sistema (estado y estadísticas | misiones y retos), Links y Música (formulario | lista), Anime (rejilla) y Ajustes (copia | Hoshi Server). Las fichas y los formularios de editar van centrados y estrechos.
+- **Teclado** (`shared/teclado.js`): **1–9** abren los apartados y **0** Inicio; **← →** cambian de mes en Gym, Economía y Calendario; **Ctrl + V** en Links o Música guarda el link copiado sin tocar nada más. No actúan mientras se escribe ni con una ventana abierta (que se siguen cerrando solo con la X).
+- **Cómo se hace**: lo común está en `styles/pc.css` y se marca en el HTML con `data-cabecera`, `data-titulo`, `data-fondo`, `data-pagina` (`dos`, `ficha`) y `data-columna` (en el móvil es `display: contents`, como si no existiera). Lo propio de cada apartado, al final de su CSS, bajo "PC". `shared/usePC.js` dice si se está en pantalla de PC.

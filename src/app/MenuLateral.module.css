@@ -1,0 +1,177 @@
+/* Menú lateral del PC: una franja de cielo nocturno, como Inicio */
+.menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  /* Por debajo de las ventanas emergentes (z-index 30 o más) */
+  z-index: 20;
+  width: var(--menu-ancho);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background:
+    radial-gradient(1px 1px at 22% 12%, #fff9 50%, transparent),
+    radial-gradient(1.5px 1.5px at 80% 7%, #ffe9a8 50%, transparent),
+    radial-gradient(1px 1px at 88% 78%, #fff7 50%, transparent),
+    radial-gradient(1px 1px at 30% 92%, #fff6 50%, transparent),
+    radial-gradient(ellipse 120% 30% at 20% 0%, #1b2a6077 0%, transparent 70%),
+    #0b0b10;
+  border-right: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: border-color var(--transition);
+}
+
+/* Como la estrella del iPhone: se esconde mientras hay una ventana emergente abierta */
+:global(body:has([role='dialog'], [role='alertdialog'])) .menu {
+  visibility: hidden;
+}
+
+/* ---------- Logo: vuelve a Inicio ---------- */
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: 12px;
+}
+
+.kanji {
+  font-family: serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffe27a;
+  text-shadow: 0 0 10px #ffd84acc, 0 0 24px #ffb84a66;
+  transition: transform var(--transition);
+}
+
+.logo:hover .kanji {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.hoshi {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sync {
+  display: none;
+}
+
+/* ---------- Apartados ---------- */
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.enlace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 7px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.enlace:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.activo {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.foto {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  filter: saturate(0.75) brightness(0.85);
+  transition: filter var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.enlace:hover .foto,
+.activo .foto {
+  filter: none;
+}
+
+.activo .foto {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.texto,
+.tecla {
+  display: none;
+}
+
+/* Con sitio de sobra, el menú se abre y enseña nombres y datos */
+@media (min-width: 1280px) {
+  .menu {
+    padding: 20px 14px;
+  }
+
+  .hoshi {
+    display: block;
+  }
+
+  .sync {
+    display: block;
+  }
+
+  .enlace {
+    justify-content: flex-start;
+    padding: 8px 10px;
+  }
+
+  .texto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nombre {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+  }
+
+  .dato {
+    overflow: hidden;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    /* El acento aclarado, para que se lea también el rojo oscuro del Gym */
+    color: color-mix(in srgb, var(--accent) 50%, #d8d2c4);
+  }
+
+  /* La tecla del atajo solo se enseña al pasar el ratón */
+  .enlace:hover .tecla,
+  .enlace:focus-visible .tecla {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    font: 600 0.7rem var(--font-body);
+    color: var(--color-text-muted);
+    border: 1px solid #ffffff2a;
+    border-radius: 6px;
+  }
+}

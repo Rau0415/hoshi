@@ -143,7 +143,9 @@ export default function EstadoPage() {
     <>
       <SistemaHeader />
 
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina="dos">
+        {/* En el PC son dos columnas; en el iPhone, una sola con el orden de siempre (`order` en el CSS) */}
+        <div data-columna className={styles.columnaEstado}>
         {/* ---------- Estado ---------- */}
         <section className={sistema.ventana}>
           <Rotulo ayuda={AYUDA_ESTADO}>Estado</Rotulo>
@@ -177,6 +179,34 @@ export default function EstadoPage() {
           </dl>
         </section>
 
+        {/* ---------- Estadísticas ---------- */}
+        <section className={sistema.ventana}>
+          <Rotulo ayuda={AYUDA_STATS}>Estadísticas</Rotulo>
+          <ul className={styles.stats}>
+            {estado.stats.map((s) => (
+              <li key={s.id} className={styles.stat}>
+                <span className={`${sistema.brillo} ${styles.statCorto}`}>{s.corto}</span>
+                <span className={styles.statNombre}>{s.nombre}</span>
+                <span className={`${sistema.brillo} ${styles.statValor}`}>{s.valor}</span>
+                {estado.puntosLibres > 0 && (
+                  <button
+                    className={styles.mas}
+                    onClick={() => subirStat(s.id, estado.puntosLibres)}
+                    aria-label={`Subir ${s.nombre}`}
+                  >
+                    +
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className={styles.puntos}>
+            Puntos disponibles: <strong className={sistema.brillo}>{estado.puntosLibres}</strong>
+          </p>
+        </section>
+        </div>
+
+        <div data-columna className={styles.columnaMisiones}>
         {/* ---------- Misión diaria ---------- */}
         <section className={sistema.ventana}>
           <Rotulo ayuda={AYUDA_MISIONES}>Misión diaria</Rotulo>
@@ -297,32 +327,6 @@ export default function EstadoPage() {
           </section>
         )}
 
-        {/* ---------- Estadísticas ---------- */}
-        <section className={sistema.ventana}>
-          <Rotulo ayuda={AYUDA_STATS}>Estadísticas</Rotulo>
-          <ul className={styles.stats}>
-            {estado.stats.map((s) => (
-              <li key={s.id} className={styles.stat}>
-                <span className={`${sistema.brillo} ${styles.statCorto}`}>{s.corto}</span>
-                <span className={styles.statNombre}>{s.nombre}</span>
-                <span className={`${sistema.brillo} ${styles.statValor}`}>{s.valor}</span>
-                {estado.puntosLibres > 0 && (
-                  <button
-                    className={styles.mas}
-                    onClick={() => subirStat(s.id, estado.puntosLibres)}
-                    aria-label={`Subir ${s.nombre}`}
-                  >
-                    +
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className={styles.puntos}>
-            Puntos disponibles: <strong className={sistema.brillo}>{estado.puntosLibres}</strong>
-          </p>
-        </section>
-
         {/* ---------- Retos ---------- */}
         <section className={sistema.ventana}>
           <Rotulo ayuda={AYUDA_RETOS}>Retos</Rotulo>
@@ -345,6 +349,7 @@ export default function EstadoPage() {
           <p className={styles.puntos}>Completados: {completados}</p>
           <Link to="retos" className={sistema.enlace}>Gestionar retos</Link>
         </section>
+        </div>
       </div>
 
       {/* ---------- Ventanas emergentes (de una en una) ---------- */}

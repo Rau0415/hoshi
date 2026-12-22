@@ -155,3 +155,30 @@
     transform: translateY(14px) rotate(-3deg);
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .conLateral {
+    grid-template-columns: 340px minmax(0, 1fr) !important;
+  }
+
+  .filtros {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cartas {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  /* La carta se levanta de la mesa, como al cogerla */
+  .cartas li {
+    transition: transform var(--transition);
+  }
+
+  .cartas li:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}

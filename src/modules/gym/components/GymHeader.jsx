@@ -45,7 +45,8 @@ export default function GymHeader() {
   };
 
   return (
-    <header className={styles.cabecera}>
+    <header className={styles.cabecera} data-cabecera>
+      <img data-fondo src={urlPersonalizada ?? cabeceraOriginal} alt="" />
       <img
         // key: al cambiar de imagen se repite la animación de entrada
         key={urlPersonalizada ?? 'original'}
@@ -56,7 +57,7 @@ export default function GymHeader() {
       {/* Capas encima de la imagen: trama de puntos y fundido hacia el fondo */}
       <div className={styles.trama} aria-hidden="true" />
       <div className={styles.fundido} aria-hidden="true" />
-      <h1 className={`${gym.tinta} ${styles.titulo}`}>Gym</h1>
+      <h1 className={`${gym.tinta} ${styles.titulo}`} data-titulo>Gym</h1>
 
       <div className={styles.acciones}>
         {urlPersonalizada && (

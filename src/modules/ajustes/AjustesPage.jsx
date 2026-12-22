@@ -64,16 +64,18 @@ export default function AjustesPage() {
   return (
     <div className={styles.laboratorio}>
       {/* Cabecera: Senku ante la pizarra llena de fórmulas */}
-      <header className={styles.cabecera}>
+      <header className={styles.cabecera} data-cabecera>
+        <img data-fondo src={senkuPizarra} alt="" />
         <img className={styles.cabeceraImagen} src={senkuPizarra} alt="" />
         <div className={styles.fundido} aria-hidden="true" />
-        <div className={styles.cabeceraTexto}>
+        <div className={styles.cabeceraTexto} data-titulo>
           <h1 className={styles.titulo}>Ajustes</h1>
           <p className={styles.lema}>10 000 millones por ciento</p>
         </div>
       </header>
 
-      <section className={styles.pagina}>
+      <section className={styles.pagina} data-pagina="dos">
+        <div data-columna>
         <h2 className={styles.subtitulo}>Copia de seguridad</h2>
 
         {/* Guardar: la "fórmula" de tus datos apuntada en la pizarra */}
@@ -122,7 +124,11 @@ export default function AjustesPage() {
           </p>
         )}
 
-        <HoshiServer />
+        </div>
+
+        <div data-columna>
+          <HoshiServer />
+        </div>
 
         {/* Selector de archivos oculto */}
         <input ref={inputRef} type="file" accept=".json,application/json" hidden onChange={importar} />

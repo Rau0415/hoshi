@@ -47,7 +47,7 @@ export default function WorkoutPage() {
   };
 
   return (
-    <section className={ui.page}>
+    <section className={ui.page} data-pagina="ficha">
       <header className={ui.header}>
         <BackButton fallback="/gym" />
         <div>

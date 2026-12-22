@@ -83,3 +83,10 @@
     transform: perspective(900px) rotateY(-70deg) scale(0.9);
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .volver {
+    margin-left: 0;
+  }
+}

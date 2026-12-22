@@ -178,3 +178,50 @@
     transform: translateY(10px);
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .anadir {
+    align-self: flex-start;
+    padding: 0 28px;
+  }
+
+  .nuevos,
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+
+  .nuevos {
+    padding: 16px;
+  }
+
+  .nuevosTitulo {
+    grid-column: 1 / -1;
+  }
+
+  .lista > li {
+    display: grid;
+  }
+
+  .filtros {
+    flex-wrap: wrap;
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .tarjeta {
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-3px);
+    border-color: rgb(160 190 255 / 0.45);
+  }
+
+  .portada {
+    width: 84px;
+    height: 120px;
+  }
+}

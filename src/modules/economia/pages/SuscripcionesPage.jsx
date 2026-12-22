@@ -50,7 +50,8 @@ export default function SuscripcionesPage() {
 
   return (
     <>
-      <div className={economia.pagina}>
+      <div className={economia.pagina} data-pagina="dos">
+        <div data-columna>
         {lista.length > 0 && (
           <section className={`${economia.panel} ${styles.totales}`}>
             <div>
@@ -100,6 +101,8 @@ export default function SuscripcionesPage() {
             <p className={styles.pista}>Toca una suscripción para borrarla.</p>
           </section>
         )}
+
+        </div>
 
         {/* ---------- Nueva suscripción ---------- */}
         <form className={economia.panel} onSubmit={anadir}>

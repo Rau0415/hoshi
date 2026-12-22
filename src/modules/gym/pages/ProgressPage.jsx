@@ -36,7 +36,7 @@ export default function ProgressPage() {
     : null;
 
   return (
-    <section className={ui.page}>
+    <section className={`${ui.page} ${styles.pagina}`} data-pagina>
       <header className={ui.header}>
         <BackButton fallback="/gym" />
         <h1 className={`${ui.title} ${gym.tinta} ${styles.titulo}`}>Progreso</h1>

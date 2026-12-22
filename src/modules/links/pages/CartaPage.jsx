@@ -23,7 +23,7 @@ export default function CartaPage() {
   if (link === undefined && !conseguida) return null;
   if (!link && !conseguida) {
     return (
-      <div className={styles.pagina}>
+      <div className={styles.pagina} data-pagina="ficha">
         <p className={links.muted}>Esta carta ya no existe.</p>
         <button className={links.secundario} onClick={() => navigate('/links')}>Volver</button>
       </div>
@@ -57,7 +57,7 @@ export default function CartaPage() {
   };
 
   return (
-    <div className={styles.pagina}>
+    <div className={styles.pagina} data-pagina="ficha">
       <button className={styles.volver} onClick={() => navigate(-1)} aria-label="Volver">
         ‹ {vista ? 'Libro' : 'Cartas'}
       </button>

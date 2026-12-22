@@ -27,3 +27,12 @@
     transform: none;
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  /* Sitio para el menú lateral */
+  .content {
+    margin-left: var(--menu-ancho);
+    padding-bottom: 0;
+  }
+}

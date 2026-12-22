@@ -13,6 +13,7 @@ import musica from '../musica.module.css';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
 import styles from './ListaPage.module.css';
 import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
+import { usePegar } from '../../../shared/teclado.js';
 
 const PESTANAS = [
   { id: 'pendiente', nombre: 'Por escuchar' },
@@ -56,6 +57,9 @@ export default function ListaPage() {
     setAviso({ tipo: 'ok', texto: r.tipo === 'playlist' ? '¡Playlist guardada!' : '¡Canción guardada!' });
   };
 
+  // En el PC: Ctrl + V en cualquier parte de la pantalla
+  usePegar(guardarLink);
+
   const pegar = async () => {
     try {
       const copiado = await navigator.clipboard.readText();
@@ -78,7 +82,8 @@ export default function ListaPage() {
         </p>
       </MusicaHeader>
 
-      <div className={styles.pagina}>
+      <div className={`${styles.pagina} ${styles.conLateral}`} data-pagina="dos">
+        <div data-columna="fija">
         {/* Guardar un link (noValidate: se aceptan links sin "https://") */}
         <form
           noValidate
@@ -128,6 +133,9 @@ export default function ListaPage() {
           )}
         </form>
 
+        </div>
+
+        <div data-columna>
         {/* Pestañas */}
         <div className={styles.pestanas} role="tablist" aria-label="Lista">
           {PESTANAS.map((p) => (
@@ -199,6 +207,7 @@ export default function ListaPage() {
             ))}
           </ul>
         )}
+        </div>
       </div>
     </>
   );

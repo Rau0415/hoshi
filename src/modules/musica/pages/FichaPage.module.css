@@ -113,3 +113,10 @@
   font-weight: 600;
   color: #ff9aa8;
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .volver {
+    margin-left: 0;
+  }
+}

@@ -181,3 +181,19 @@
     transform: translateY(12px);
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .portada {
+    width: 180px;
+    height: 256px;
+  }
+
+  .cabecera {
+    gap: 24px;
+  }
+
+  .titulo {
+    font-size: 32px;
+  }
+}

@@ -95,3 +95,11 @@
 .volver {
   margin-left: 46px;
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  /* Sin la estrella al lado, el botón de volver no necesita el hueco */
+  .volver {
+    margin-left: 0;
+  }
+}

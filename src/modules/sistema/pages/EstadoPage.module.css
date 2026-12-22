@@ -5,6 +5,23 @@
   padding: 14px 16px 28px;
 }
 
+/* Orden en el iPhone: estado, misiones, estadísticas y retos */
+.columnaEstado > :nth-child(1) {
+  order: 1;
+}
+
+.columnaMisiones > * {
+  order: 2;
+}
+
+.columnaEstado > :nth-child(2) {
+  order: 3;
+}
+
+.columnaMisiones > :last-child {
+  order: 4;
+}
+
 /* ---------- Estado ---------- */
 
 .estado {
@@ -315,4 +332,11 @@
 .cuando {
   font-size: 13px;
   color: #8fd3ff;
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .mision:hover {
+    background: rgb(79 179 255 / 0.1);
+  }
 }

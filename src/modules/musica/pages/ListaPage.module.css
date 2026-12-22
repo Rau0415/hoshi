@@ -272,3 +272,25 @@
     transform: scale(1.18);
   }
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .conLateral {
+    grid-template-columns: 360px minmax(0, 1fr) !important;
+  }
+
+  .canciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 10px;
+  }
+
+  .fila:hover {
+    border-color: rgb(155 227 109 / 0.45);
+  }
+
+  .playlists {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 24px 18px;
+  }
+}

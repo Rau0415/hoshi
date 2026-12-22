@@ -60,7 +60,7 @@ export default function RetosPage() {
   );
 
   return (
-    <section className={styles.pagina}>
+    <section className={styles.pagina} data-pagina="ficha">
       <header className={styles.cabecera}>
         <BackButton fallback="/sistema" />
         <h1 className={`${sistema.brillo} ${styles.titulo}`}>Retos</h1>

@@ -95,7 +95,7 @@ export default function MisionesPage() {
   const cantidadEditada = editando?.cantidad ? leerCantidad(editando.cantidad) : null;
 
   return (
-    <section className={styles.pagina}>
+    <section className={styles.pagina} data-pagina="ficha">
       <header className={styles.cabecera}>
         <BackButton fallback="/sistema" />
         <h1 className={`${sistema.brillo} ${styles.titulo}`}>Misiones diarias</h1>

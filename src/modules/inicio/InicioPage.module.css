@@ -459,3 +459,51 @@
 .sinEntrada .brillo {
   display: none;
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .inicio {
+    min-height: 100dvh;
+    padding: 14px max(32px, calc((100% - 1240px) / 2)) 20px;
+  }
+
+  .cabecera {
+    padding-bottom: 26px;
+  }
+
+  .titulo {
+    margin-top: 0;
+  }
+
+  /* Cuatro columnas y filas bajas: los ocho apartados se ven sin bajar */
+  .mosaico {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(160px, 22vh, 270px);
+    gap: 16px;
+  }
+
+  .tarjeta {
+    aspect-ratio: auto;
+  }
+
+  .ancha {
+    grid-column: span 2;
+  }
+
+  .nombre {
+    font-size: 2rem;
+  }
+
+  .dato {
+    font-size: 0.9rem;
+  }
+
+  .tarjeta:hover {
+    filter: none;
+    box-shadow: 0 10px 26px #000a, 0 0 22px -4px var(--accent);
+  }
+
+  .tarjeta:hover .foto {
+    transform: scale(1.05);
+  }
+}
