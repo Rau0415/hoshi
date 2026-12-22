@@ -52,8 +52,15 @@ export function camposDistintos(tabla, antes, despues) {
   );
 }
 
-/** Une un cambio nuevo con lo que ya hubiera en la cola para ese registro. campos: null = entero. */
-export function unirPendiente(previo, { tabla, syncId, borrado, campos }) {
+/** Copia solo unos campos de una fila. */
+export const elegir = (fila, campos) => Object.fromEntries(campos.map((c) => [c, fila[c]]));
+
+/**
+ * Une un cambio nuevo con lo que ya hubiera en la cola para ese registro. campos: null = entero.
+ * `antes` son los valores de esos campos cuando se sincronizaron por última vez: comparándolos con
+ * lo que llega del servidor se sabe si en el otro dispositivo también se tocaron.
+ */
+export function unirPendiente(previo, { tabla, syncId, borrado, campos, antes }) {
   const todos = borrado || !campos || (previo && (previo.borrado || !previo.campos));
   return {
     tabla,
@@ -62,6 +69,9 @@ export function unirPendiente(previo, { tabla, syncId, borrado, campos }) {
     campos: todos ? null : [...new Set([...(previo?.campos ?? []), ...campos])],
     sello: uuid(), // cambia con cada modificación: así se sabe si se tocó mientras se subía
     creado: previo?.creado ?? Date.now(),
+    editado: Date.now(), // la última vez que se tocó: en un choque gana lo más reciente
+    // (una fila de la cola sin `antes`, de una versión anterior de Hoshi, se queda como estaba)
+    ...(!todos && (!previo || previo.antes) && { antes: { ...antes, ...previo?.antes } }),
   };
 }
 
@@ -106,15 +116,15 @@ function escribir(abajo, t, tabla, peticion) {
       t.mutate(valores ? { ...peticion, values: valores } : peticion).then((resultado) => {
         if (remotas.has(trans)) return resultado;
         const cambios = [];
-        const anotar = (syncId, borrado, campos) => {
+        const anotar = (syncId, borrado, campos, previos) => {
           if (!syncId || (tabla === 'settings' && ajusteLocal(syncId))) return;
-          cambios.push({ tabla, syncId, borrado, campos });
+          cambios.push({ tabla, syncId, borrado, campos, antes: previos });
         };
         if (valores) {
           valores.forEach((v, i) => {
             if (resultado.failures?.[i]) return;
             const campos = antes[i] ? camposDistintos(tabla, antes[i], v) : null;
-            if (!campos || campos.length) anotar(syncIdDe(tabla, v), false, campos);
+            if (!campos || campos.length) anotar(syncIdDe(tabla, v), false, campos, campos && elegir(antes[i], campos));
           });
         } else {
           antes.forEach((v) => v && anotar(syncIdDe(tabla, v), true, null));

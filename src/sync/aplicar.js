@@ -3,11 +3,13 @@
 //
 // Cuando el mismo registro ha cambiado en los dos sitios:
 //   - campos distintos → se juntan los dos cambios;
-//   - el mismo campo   → se queda el de este dispositivo (es el último en llegar al servidor) y
-//     la otra versión se guarda en syncConflicts, para poder recuperarla desde Ajustes.
+//   - el mismo campo   → se queda el cambio más reciente, aunque se haya subido antes, y la otra
+//     versión se guarda en syncConflicts, para poder recuperarla desde Ajustes.
+// Las horas se comparan siempre con el reloj del servidor (`desfase`), por si el de algún
+// dispositivo va adelantado o atrasado.
 import { db } from '../db/db.js';
 import { CAMPO_UNICO, TABLAS, ajusteLocal, campoImporta, camposLocales } from './config.js';
-import { camposDistintos, marcarRemota, unirPendiente } from './queue.js';
+import { camposDistintos, elegir, iguales, marcarRemota, unirPendiente } from './queue.js';
 import { deserializarFila } from './serialization.js';
 
 const AJUSTES_RECUPERABLES = new Set(['gym.objetivos', 'gym.cabecera', 'economia.presupuesto']);
@@ -37,9 +39,10 @@ async function recibir(tabla, r, local) {
 
 /**
  * Aplica los registros recibidos y mueve el cursor, todo en una sola transacción.
+ * desfase: lo que adelanta el reloj del servidor al de este dispositivo (en ms)
  * modo: 'normal' | 'reemplazar' (borra antes lo que hubiera en este dispositivo)
  */
-export async function aplicarCambios(registros, { hasta, epoca, dispositivoId, modo = 'normal' }) {
+export async function aplicarCambios(registros, { hasta, epoca, dispositivoId, desfase = 0, modo = 'normal' }) {
   const tablas = TABLAS.map((t) => db[t]);
   await db.transaction('rw', [...tablas, db.syncQueue, db.syncMeta, db.syncConflicts], async (tx) => {
     marcarRemota(tx);
@@ -73,7 +76,7 @@ export async function aplicarCambios(registros, { hasta, epoca, dispositivoId, m
         await resolverChoque(r, choque);
       }
       porVenir.delete(clave);
-      await aplicarUno(r, dispositivoId);
+      await aplicarUno(r, dispositivoId, desfase);
     }
 
     await db.syncMeta.bulkPut([
@@ -83,19 +86,25 @@ export async function aplicarCambios(registros, { hasta, epoca, dispositivoId, m
   });
 }
 
-async function aplicarUno(r, dispositivoId) {
+async function aplicarUno(r, dispositivoId, desfase) {
   const { tabla, syncId } = r;
   const local = await buscarLocal(tabla, syncId);
   const pendiente = await db.syncQueue.get([tabla, syncId]);
   const esMio = r.dispositivo === dispositivoId;
+  // ¿Lo que llega se hizo después que lo pendiente de aquí?
+  const esMasReciente = !esMio && !!pendiente && r.editado > (pendiente.editado ?? pendiente.creado) + desfase;
   const quitarPendiente = () => db.syncQueue.delete([tabla, syncId]);
   const borrarLocal = () => local && db[tabla].delete(tabla === 'settings' ? syncId : local.id);
 
   if (r.borrado) {
-    // Borrado allí y editado aquí: se conserva (y vuelve a subirse entero)
     if (pendiente && !pendiente.borrado && !pendiente.inicial) {
-      await db.syncQueue.put({ ...pendiente, campos: null });
-      return;
+      // Borrado allí y editado aquí después: se conserva (y vuelve a subirse entero)
+      if (!esMasReciente) {
+        await db.syncQueue.put({ ...pendiente, campos: null });
+        return;
+      }
+      // Se borró después de editarlo aquí: se borra, pero se guarda la versión de aquí
+      if (local) await guardarDescartado({ tabla, syncId, datos: await prepararEnvio(tabla, local) });
     }
     await borrarLocal();
     if (pendiente) await quitarPendiente();
@@ -110,7 +119,13 @@ async function aplicarUno(r, dispositivoId) {
     return;
   }
   if (pendiente.borrado) {
-    // Borrado aquí y cambiado allí: sigue borrado, pero se guarda la otra versión
+    // Borrado aquí y cambiado allí después: vuelve
+    if (esMasReciente) {
+      await db[tabla].put(remota);
+      await quitarPendiente();
+      return;
+    }
+    // Si lo último fue borrarlo, sigue borrado, pero se guarda la otra versión
     if (!esMio) await guardarDescartado(r);
     return;
   }
@@ -131,18 +146,28 @@ async function aplicarUno(r, dispositivoId) {
     return;
   }
 
-  // Gana lo cambiado aquí; lo demás se toma del servidor
-  const mios = pendiente.campos ? distintos.filter((c) => pendiente.campos.includes(c)) : distintos;
+  // Se conserva lo cambiado aquí; lo demás se toma del servidor
+  const cambiados = pendiente.campos ? distintos.filter((c) => pendiente.campos.includes(c)) : distintos;
+  // Es un choque de verdad si alguien más cambió algo que aquí también se había tocado
+  const enChoque = esMio
+    ? []
+    : cambiados.filter((c) => !pendiente.antes || !iguales(pendiente.antes[c], remota[c]));
+  // En lo que choca, gana lo más reciente (sin `antes` no se sabe qué tocó cada uno: gana lo de aquí)
+  const ganaRemota = esMasReciente && (!pendiente.campos || !!pendiente.antes);
+  const mios = ganaRemota ? cambiados.filter((c) => !enChoque.includes(c)) : cambiados;
   const mezcla = { ...remota };
   for (const c of mios) {
     if (local[c] === undefined) delete mezcla[c];
     else mezcla[c] = local[c];
   }
   if (tabla === 'animes' && mezcla.portadaUrl === local.portadaUrl) mezcla.portada = local.portada ?? null;
-  // Es un choque de verdad si alguien más cambió algo que aquí también se había tocado
-  if (!esMio && mios.some((c) => campoImporta(c, tabla))) await guardarDescartado(r);
+  if (enChoque.some((c) => campoImporta(c, tabla))) {
+    await guardarDescartado(ganaRemota ? { tabla, syncId, datos: await prepararEnvio(tabla, local) } : r);
+  }
   await db[tabla].put(mezcla);
   if (!mios.length) await quitarPendiente();
+  // Lo que queda pendiente parte ahora de lo que ha llegado
+  else if (pendiente.antes) await db.syncQueue.put({ ...pendiente, campos: mios, antes: elegir(remota, mios) });
 }
 
 /** Guarda la versión que no se ha usado, para poder recuperarla. */
@@ -171,7 +196,11 @@ async function resolverChoque(r, otro) {
     const ultima = await db.links.orderBy('numero').last();
     await db.links.update(otro.id, { numero: Math.max(ultima.numero, r.datos.numero) + 1 });
     await db.syncQueue.put({
-      ...unirPendiente(pendiente, { tabla, syncId: otro.syncId, borrado: false, campos: ['numero'] }),
+      ...unirPendiente(pendiente, {
+        tabla, syncId: otro.syncId, borrado: false, campos: ['numero'], antes: { numero: otro.numero },
+      }),
+      // Cambiar el número no cuenta como edición del usuario
+      ...(pendiente && { editado: pendiente.editado ?? pendiente.creado }),
       ...(pendiente?.inicial && { inicial: true }),
     });
     return;

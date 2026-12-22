@@ -15,6 +15,7 @@ function cambioValido(c) {
     TABLAS.includes(c.tabla) &&
     typeof c.syncId === 'string' && c.syncId.length > 0 && c.syncId.length <= 300 &&
     typeof c.borrado === 'boolean' &&
+    (c.hace === undefined || (Number.isSafeInteger(c.hace) && c.hace >= 0)) &&
     (c.borrado || (c.datos && typeof c.datos === 'object' && !Array.isArray(c.datos)))
   );
 }

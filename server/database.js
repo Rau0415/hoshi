@@ -71,6 +71,12 @@ const MIGRACIONES = [
   -- Códigos de un solo uso para vincular un dispositivo
   CREATE TABLE codigos (codigo_hash TEXT PRIMARY KEY, caduca INTEGER NOT NULL);
   `,
+  `
+  -- Cuándo se hizo el cambio en el dispositivo (con el reloj del servidor); actualizado es cuándo
+  -- llegó. Si algo se toca en dos sitios, gana lo último que se hizo, no lo último en llegar.
+  ALTER TABLE registros ADD COLUMN editado INTEGER;
+  UPDATE registros SET editado = actualizado;
+  `,
 ];
 
 export const leerMeta = (clave) => bd.prepare('SELECT valor FROM meta WHERE clave = ?').get(clave)?.valor ?? null;

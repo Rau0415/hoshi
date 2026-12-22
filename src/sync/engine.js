@@ -7,7 +7,7 @@ import { db } from '../db/db.js';
 import { TABLAS, ajusteLocal } from './config.js';
 import { ErrorServidor, comprobar, llamar } from './client.js';
 import { aplicarCambios, prepararEnvio } from './aplicar.js';
-import { uuid } from './queue.js';
+import { elegir, uuid } from './queue.js';
 import { serializarFila } from './serialization.js';
 
 const CADA = 60_000; // con Hoshi abierta y el PC encendido
@@ -76,7 +76,7 @@ async function descargar(vinculo, modo = 'normal') {
     cursor = pagina.hasta;
   } while (pagina.mas);
   if (registros.length || modo === 'reemplazar' || !epoca) {
-    await aplicarCambios(registros, { hasta: cursor, epoca: pagina.epoca, dispositivoId: vinculo.id, modo });
+    await aplicarCambios(registros, { hasta: cursor, epoca: pagina.epoca, dispositivoId: vinculo.id, desfase: (pagina.ahora ?? Date.now()) - Date.now(), modo });
   }
   return registros.length;
 }
@@ -92,7 +92,7 @@ async function subirLote(vinculo) {
       const fila = p.borrado
         ? null
         : p.tabla === 'settings' ? await db.settings.get(p.syncId) : await db[p.tabla].get({ syncId: p.syncId });
-      listas.push({ p, datos: fila ? await prepararEnvio(p.tabla, fila) : null });
+      listas.push({ p, fila, datos: fila ? await prepararEnvio(p.tabla, fila) : null });
     }
     return { filas: listas, since: await leerMeta('cursor'), epoca: await leerMeta('epoca') };
   });
@@ -101,20 +101,24 @@ async function subirLote(vinculo) {
   const cambios = [];
   const enviados = [];
   let bytes = 0;
-  for (const { p, datos } of filas) {
+  for (const { p, fila, datos } of filas) {
     const listo = datos && (await serializarFila(datos));
     bytes += listo ? JSON.stringify(listo).length : 0;
     if (cambios.length && bytes > MAX_BYTES_LOTE) break;
-    cambios.push({ tabla: p.tabla, syncId: p.syncId, borrado: !listo, datos: listo });
-    enviados.push(p);
+    // `hace`: cuánto hace que se tocó. Así el servidor lo apunta con su propio reloj
+    const hace = Math.max(0, Date.now() - (p.editado ?? p.creado));
+    cambios.push({ tabla: p.tabla, syncId: p.syncId, borrado: !listo, datos: listo, hace });
+    enviados.push({ p, fila });
   }
 
   const { rev } = await llamar(vinculo, '/sync/push', { since, epoca, cambios });
   await db.transaction('rw', db.syncQueue, db.syncMeta, async () => {
-    for (const p of enviados) {
+    for (const { p, fila } of enviados) {
       const ahora = await db.syncQueue.get([p.tabla, p.syncId]);
       // Si se ha vuelto a tocar mientras se subía, sigue pendiente
       if (ahora?.sello === p.sello) await db.syncQueue.delete([p.tabla, p.syncId]);
+      // (y ahora parte de lo que se acaba de subir)
+      else if (ahora?.antes && fila) await db.syncQueue.put({ ...ahora, antes: elegir(fila, ahora.campos) });
     }
     await guardarMeta('cursor', rev);
   });

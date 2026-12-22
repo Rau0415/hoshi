@@ -15,7 +15,7 @@ export function cambiosDesde(desde, limite) {
   let bytes = 0;
   let mas = false;
   const consulta = bd.prepare(
-    'SELECT tabla, sync_id, rev, borrado, datos, dispositivo FROM registros WHERE rev > ? ORDER BY rev LIMIT ?'
+    'SELECT tabla, sync_id, rev, borrado, datos, dispositivo, editado FROM registros WHERE rev > ? ORDER BY rev LIMIT ?'
   );
   for (const f of consulta.all(desde, limite + 1)) {
     if (registros.length >= limite || (registros.length && bytes > MAX_BYTES_PAGINA)) {
@@ -30,9 +30,10 @@ export function cambiosDesde(desde, limite) {
       borrado: !!f.borrado,
       datos: f.datos ? JSON.parse(f.datos) : null,
       dispositivo: f.dispositivo,
+      editado: f.editado,
     });
   }
-  return { registros, mas, hasta: registros.at(-1)?.rev ?? desde, epoca: epoca() };
+  return { registros, mas, hasta: registros.at(-1)?.rev ?? desde, epoca: epoca(), ahora: Date.now() };
 }
 
 /**
@@ -53,9 +54,10 @@ export function guardarLote(dispositivoId, desde, cambios) {
         (SELECT id FROM historial WHERE tabla = ? AND sync_id = ? ORDER BY rev DESC LIMIT ${VERSIONES_GUARDADAS})`
     );
     const escribir = bd.prepare(
-      `INSERT INTO registros (tabla, sync_id, rev, borrado, datos, dispositivo, actualizado) VALUES (?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO registros (tabla, sync_id, rev, borrado, datos, dispositivo, actualizado, editado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (tabla, sync_id) DO UPDATE SET rev = excluded.rev, borrado = excluded.borrado,
-         datos = excluded.datos, dispositivo = excluded.dispositivo, actualizado = excluded.actualizado`
+         datos = excluded.datos, dispositivo = excluded.dispositivo, actualizado = excluded.actualizado,
+         editado = excluded.editado`
     );
     for (const c of cambios) {
       const datos = c.borrado ? null : JSON.stringify(c.datos);
@@ -65,7 +67,10 @@ export function guardarLote(dispositivoId, desde, cambios) {
         archivar.run(c.tabla, c.syncId, previo.rev, previo.borrado, previo.datos, previo.dispositivo, previo.actualizado);
         podar.run(c.tabla, c.syncId, c.tabla, c.syncId);
       }
-      escribir.run(c.tabla, c.syncId, ++rev, c.borrado ? 1 : 0, datos, dispositivoId, Date.now());
+      const ahora = Date.now();
+      // Una app sin actualizar no manda `hace`: cuenta como recién hecho
+      const editado = Math.max(ahora - (c.hace ?? 0), previo?.editado ?? 0);
+      escribir.run(c.tabla, c.syncId, ++rev, c.borrado ? 1 : 0, datos, dispositivoId, ahora, editado);
     }
     guardarMeta('rev', rev);
     return rev;
