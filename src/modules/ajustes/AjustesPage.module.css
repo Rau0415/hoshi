@@ -130,6 +130,11 @@
   composes: tecla from global;
 }
 
+/* Si la pizarra crece para igualar a la de al lado, el botón se queda abajo */
+.pizarra > .principal {
+  margin-top: auto;
+}
+
 .secundario {
   composes: tecla-suave from global;
   background: rgb(22 27 24 / 0.75);
@@ -205,5 +210,42 @@
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .restaurar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* Panorámica: la foto de lado a lado y el texto a la izquierda */
+  .revivir {
+    min-height: 230px;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .revivirImagen {
+    object-position: 50% 41%;
+  }
+
+  .revivirContenido {
+    justify-content: flex-end;
+    width: 460px;
+    padding: 20px;
+    background: none;
+  }
+
+  .revivir::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(22 27 24 / 0.94) 25%, transparent 70%);
+  }
+
+  .revivirContenido {
+    z-index: 1;
   }
 }

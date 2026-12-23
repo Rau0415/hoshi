@@ -1,5 +1,5 @@
-/* Estilos comunes del apartado Ideas: la mesa de recortes de Riyo (Gachiakuta).
-   Papel cortado con tijeras y carpetas de cartulina sobre una mesa oscura */
+/* Estilos comunes del apartado Ideas (Gachiakuta): fondo oscuro rojizo y el amarillo de los
+   ojos de Riyo; el color de cada carpeta acompaña a sus ideas */
 
 .ideas {
   position: relative;
@@ -52,7 +52,7 @@ select.campo option {
   opacity: 1;
 }
 
-/* Título en papel, con la sombra de un recorte */
+/* Título hueso, con sombra */
 .titulo {
   font-family: var(--font-display);
   letter-spacing: 0.04em;
@@ -75,10 +75,8 @@ select.campo option {
 }
 
 .lista {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 4px;
+  display: grid;
+  gap: 12px;
 }
 
 .vacio {
@@ -96,13 +94,21 @@ select.campo option {
   height: 230px;
   object-fit: cover;
   object-position: 50% 35%;
-  border: 7px solid #ece4d2;
-  border-radius: 4px;
-  box-shadow: 0 8px 22px rgb(0 0 0 / 0.45);
+  border-radius: var(--panel-radio);
 }
 
 /* ---------- PC ---------- */
 @media (min-width: 1000px) {
+  .lista {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 16px;
+  }
+
+  .vacio img {
+    width: 420px;
+    height: 260px;
+  }
+
   .volver:first-child {
     margin-left: 0;
   }

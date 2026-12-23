@@ -30,3 +30,25 @@
   text-align: center;
   color: var(--accent);
 }
+
+/* ---------- PC: todo en una línea, con el botón a la altura del texto ---------- */
+@media (min-width: 1000px) {
+  .nueva {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .fila {
+    flex-direction: column;
+  }
+
+  .fila select {
+    flex: none;
+  }
+
+  .aviso {
+    grid-column: 1 / -1;
+  }
+}

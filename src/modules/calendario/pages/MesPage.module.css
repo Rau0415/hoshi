@@ -353,8 +353,18 @@
     font-size: 34px;
   }
 
+  /* El mes llega hasta donde acaban las listas (con un tope, para que no se estire de más) */
+  .panelMes {
+    display: flex;
+    flex-direction: column;
+    max-height: 900px;
+  }
+
   .rejilla {
+    flex: 1;
     gap: 6px;
+    grid-template-rows: auto;
+    grid-auto-rows: 1fr;
   }
 
   .dia {

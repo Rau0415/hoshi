@@ -9,7 +9,7 @@ export default function EconomiaHeader() {
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <FotoCabecera movil={valle} pc={bannerCielo} encuadrePC="50% 72%" className={styles.imagen} />
+        <FotoCabecera movil={valle} pc={bannerCielo} encuadrePC="50% 52%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <p className={styles.subtitulo}>Tempest · Tesorería</p>

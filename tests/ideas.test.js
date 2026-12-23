@@ -7,6 +7,8 @@ import {
 } from '../src/modules/ideas/data.js';
 import { vaciar } from './ayuda.js';
 
+const sueltas = ({ sinClasificar: s }) => [s.pendientes, s.hechas];
+
 afterEach(vaciar);
 
 const carpeta = async (nombre) => db.carpetas.get(await crearCarpeta({ nombre, emoji: '💡', color: 'rojo' }));
@@ -34,7 +36,7 @@ test('borrar una carpeta no borra sus ideas', async () => {
   await crearIdea('Islandia', c.syncId);
   assert.deepEqual((await cargarCarpetas()).carpetas.map((x) => [x.pendientes, x.hechas]), [[1, 1]]);
   await borrarCarpeta(c.id);
-  assert.deepEqual((await cargarCarpetas()).sinClasificar, { pendientes: 1, hechas: 1 });
+  assert.deepEqual(sueltas(await cargarCarpetas()), [1, 1]);
 });
 
 test('una idea cuya carpeta ya no existe sale en Sin clasificar', async () => {

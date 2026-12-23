@@ -39,13 +39,27 @@
   text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
 }
 
-/* ---------- Carpetas de cartulina, con su pestaña ---------- */
+/* ---------- Buscar y crear carpeta, en la misma línea ---------- */
+
+.barra {
+  display: flex;
+  gap: 10px;
+}
+
+.barra input {
+  flex: 1;
+  min-width: 0;
+}
+
+.barra button {
+  flex: none;
+}
+
+/* ---------- Carpetas: el emoji en su color y un vistazo a lo que hay dentro ---------- */
 
 .carpetas {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 26px 14px;
-  padding-top: 14px; /* sitio para las pestañas */
+  gap: 12px;
 }
 
 .carpetas:empty {
@@ -53,81 +67,82 @@
 }
 
 .carpeta {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 128px;
-  padding: 12px 14px;
-  border-radius: 0 16px 16px 16px;
-  border: 1.5px solid color-mix(in srgb, var(--color) 60%, transparent);
-  background: linear-gradient(170deg, color-mix(in srgb, var(--color) 30%, #241b1c), color-mix(in srgb, var(--color) 13%, #1d1516));
-  box-shadow: 0 8px 18px rgb(0 0 0 / 0.32);
-  transition: transform var(--transition-fast);
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 14px;
+  padding: 14px;
+  border-radius: var(--panel-radio);
+  border: 1.5px solid color-mix(in srgb, var(--color) 32%, transparent);
+  background: color-mix(in srgb, var(--color) 9%, #1f1718);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
 }
 
 .carpeta:active {
-  transform: scale(0.98);
-}
-
-/* La pestaña, del color de la carpeta */
-.carpeta::before {
-  content: '';
-  position: absolute;
-  left: -1.5px;
-  top: -14px;
-  width: 44%;
-  height: 14px;
-  border-radius: 9px 9px 0 0;
-  background: var(--color);
-}
-
-/* Si tiene ideas, asoma un papel */
-.llena::after {
-  content: '';
-  position: absolute;
-  right: 14px;
-  bottom: 100%;
-  width: 42%;
-  height: 8px;
-  border-radius: 3px 3px 0 0;
-  background: #ece4d2;
+  transform: scale(0.985);
 }
 
 .emoji {
-  font-size: 28px;
-  line-height: 1.2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color) 26%, #1f1718);
 }
 
 .nombre {
-  margin-top: auto;
-  font: 700 19px/1.25 var(--font-body);
+  align-self: end;
+  font: 700 18px/1.25 var(--font-body);
   color: #f7efdc;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
   overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .cuenta {
-  margin-top: 2px;
   font-size: 14px;
   font-weight: 600;
-  color: color-mix(in srgb, var(--color) 70%, #f7efdc);
+  color: color-mix(in srgb, var(--color) 75%, #f7efdc);
+}
+
+.vistazo {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  padding-top: 11px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--opcion-letra);
+  border-top: 1px solid color-mix(in srgb, var(--color) 20%, transparent);
+}
+
+.vistazo span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* ---------- PC ---------- */
 @media (min-width: 1000px) {
-  .conLateral {
-    grid-template-columns: 380px minmax(0, 1fr) !important;
-  }
-
+  /* auto-fit: si hay pocas, se reparten todo el ancho y no queda un hueco */
   .carpetas {
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 30px 18px;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
   }
 
   .carpeta {
-    min-height: 150px;
+    padding: 18px;
+  }
+
+  .carpeta:hover {
+    border-color: color-mix(in srgb, var(--color) 70%, transparent);
+  }
+
+  .barra button {
+    min-width: 200px;
   }
 }

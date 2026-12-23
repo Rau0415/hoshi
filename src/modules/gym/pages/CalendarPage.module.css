@@ -145,14 +145,13 @@
   .pagina {
     display: grid;
     grid-template-columns: 320px minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: 1fr auto auto;
     column-gap: 28px;
-    align-items: start;
   }
 
   .calendario {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 3;
     padding: 14px 18px 20px;
   }
 
@@ -160,8 +159,17 @@
     grid-template-columns: 1fr;
   }
 
+  .stat {
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  .hoy {
+    margin-bottom: 14px;
+  }
+
   .statNum {
-    font-size: 72px;
+    font-size: 88px;
   }
 
   .statTexto {
@@ -169,7 +177,7 @@
   }
 
   .progreso {
-    margin-top: 4px;
+    margin-top: 0;
   }
 
   .grid {
@@ -177,7 +185,7 @@
   }
 
   .dia {
-    aspect-ratio: 1.45;
+    aspect-ratio: 1.75;
     font-size: 18px;
   }
 

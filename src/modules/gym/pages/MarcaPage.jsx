@@ -60,7 +60,7 @@ export default function MarcaPage() {
 
   return (
     <>
-    <Escena foto={goal} encuadre="50% 20%" encuadrePC="50% 25%" titulo={e.nombre} subtitulo={e.zona} volver="/gym/progreso" />
+    <Escena foto={goal} encuadre="50% 20%" titulo={e.nombre} subtitulo={e.zona} volver="/gym/progreso" />
     <section className={ui.page} data-pagina="ficha">
       {/* Rango y progreso hacia el objetivo */}
       <div className={`${gym.panel} ${styles.resumen}`} style={{ '--rango': rango?.color ?? '#5a5a60' }}>

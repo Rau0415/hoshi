@@ -3,6 +3,7 @@
    Se marca con atributos en el HTML:
    - data-cabecera: la foto de arriba ("baja" en las pantallas interiores); dentro, data-foto
    - data-pagina: contenido a dos columnas ("dos"), a una estrecha ("ficha") o a todo el ancho ("ancha")
+   - data-nivel: las columnas de una página "dos" acaban igual; data-entera, tarjeta de lado a lado
    - data-columna: agrupa tarjetas en una columna */
 
 /* En el móvil los grupos no existen (sus tarjetas van directas en la página) */
@@ -22,19 +23,20 @@
 @media (min-width: 1000px) {
   :root {
     --menu-ancho: 84px;
-    /* Margen a los lados: el contenido no pasa de 1240 px y queda centrado */
-    --borde-pc: max(32px, calc((100% - 1240px) / 2));
+    /* Margen a los lados: el contenido no pasa de 1440 px y queda centrado */
+    --borde-pc: max(32px, calc((100% - 1440px) / 2));
     scrollbar-color: #ffffff30 transparent;
   }
 
   /* ---------- Cabecera: la foto ocupa todo el ancho (shared/FotoCabecera.jsx) ---------- */
 
   main [data-cabecera] {
-    height: clamp(320px, 25vw, 440px);
+    /* También según el alto: a 1920×1080 no se come media pantalla */
+    height: clamp(280px, min(25vw, 35vh), 440px);
   }
 
   main [data-cabecera='baja'] {
-    height: clamp(240px, 19vw, 330px);
+    height: clamp(220px, min(19vw, 28vh), 330px);
   }
 
   main [data-cabecera] [data-foto] {
@@ -76,6 +78,20 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
     gap: 22px;
+  }
+
+  /* Con data-nivel, las columnas acaban a la misma altura: crece la última tarjeta de cada una */
+  main [data-pagina='dos'][data-nivel] {
+    align-items: stretch;
+  }
+
+  main [data-nivel] > [data-columna] > :last-child {
+    flex-grow: 1;
+  }
+
+  /* Una tarjeta que ocupa las dos columnas */
+  main [data-nivel] > [data-entera] {
+    grid-column: 1 / -1;
   }
 
   main [data-pagina='ficha'] {

@@ -326,13 +326,34 @@
     grid-template-columns: 400px minmax(0, 1fr) !important;
   }
 
-  .graficas {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
+  /* Las barras aprovechan el alto que sobre junto al formulario */
+  .meses {
+    display: flex;
+    flex-direction: column;
   }
 
   .historial {
-    height: 200px;
+    flex: 1;
+    height: auto;
+    min-height: 200px;
+  }
+
+  .columna {
+    max-width: 64px;
+  }
+
+  .sinGastos {
+    justify-content: center;
+  }
+
+  /* Los días, en dos columnas y sin partirse */
+  .dias {
+    columns: 2;
+    column-gap: 40px;
+  }
+
+  .dia {
+    break-inside: avoid;
   }
 
   .total {

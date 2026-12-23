@@ -20,11 +20,15 @@ export const colorDe = (carpeta) => COLORES.find((c) => c.id === carpeta?.color)
 
 // ---------- Carpetas ----------
 
-/** Todas las carpetas, por orden de creación, con sus ideas pendientes y hechas. */
+/** Todas las carpetas, por orden de creación, con cuántas ideas tienen y las dos primeras por hacer. */
 export async function cargarCarpetas() {
   const [carpetas, ideas] = await Promise.all([db.carpetas.orderBy('createdAt').toArray(), db.ideas.toArray()]);
-  const cuentas = new Map([[null, { pendientes: 0, hechas: 0 }], ...carpetas.map((c) => [c.syncId, { pendientes: 0, hechas: 0 }])]);
-  for (const i of ideas) (cuentas.get(i.carpeta) ?? cuentas.get(null))[i.hecha ? 'hechas' : 'pendientes']++;
+  const cuentas = new Map([null, ...carpetas.map((c) => c.syncId)].map((id) => [id, { pendientes: 0, hechas: 0, primeras: [] }]));
+  for (const i of ordenar(ideas)) {
+    const c = cuentas.get(i.carpeta) ?? cuentas.get(null);
+    c[i.hecha ? 'hechas' : 'pendientes']++;
+    if (!i.hecha && c.primeras.length < 2) c.primeras.push(i.titulo || 'Sin título');
+  }
   return {
     carpetas: carpetas.map((c) => ({ ...c, ...cuentas.get(c.syncId) })),
     sinClasificar: cuentas.get(null),

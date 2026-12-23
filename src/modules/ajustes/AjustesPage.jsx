@@ -67,7 +67,7 @@ export default function AjustesPage() {
     <div className={styles.laboratorio}>
       {/* Cabecera: Senku ante la pizarra llena de fórmulas */}
       <header className={styles.cabecera} data-cabecera>
-        <FotoCabecera movil={senkuPizarra} pc={bannerSenku} encuadrePC="50% 32%" className={styles.cabeceraImagen} />
+        <FotoCabecera movil={senkuPizarra} pc={bannerSenku} encuadrePC="50% 22%" className={styles.cabeceraImagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.cabeceraTexto} data-titulo>
           <h1 className={styles.titulo}>Ajustes</h1>
@@ -75,7 +75,7 @@ export default function AjustesPage() {
         </div>
       </header>
 
-      <section className={styles.pagina} data-pagina="dos">
+      <section className={styles.pagina} data-pagina="dos" data-nivel>
         <div data-columna>
         <h2 className={styles.subtitulo}>Copia de seguridad</h2>
 
@@ -103,6 +103,10 @@ export default function AjustesPage() {
           </button>
         </div>
 
+        </div>
+
+        {/* En el PC va debajo, a todo el ancho */}
+        <div data-columna className={styles.restaurar}>
         {/* Restaurar = "despetrificar": devolver a la vida los datos guardados */}
         <div className={`${styles.pizarra} ${styles.revivir}`}>
           <img className={styles.revivirImagen} src={senkuPiedra} alt="" />

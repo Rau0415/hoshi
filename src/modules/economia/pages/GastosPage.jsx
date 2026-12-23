@@ -79,7 +79,7 @@ export default function GastosPage() {
 
   return (
     <>
-      <div className={`${economia.pagina} ${styles.conLateral}`} data-pagina="dos">
+      <div className={`${economia.pagina} ${styles.conLateral}`} data-pagina="dos" data-nivel>
         <div data-columna>
         {/* ---------- Mes y total ---------- */}
         <section className={economia.panel}>
@@ -184,9 +184,8 @@ export default function GastosPage() {
 
         </div>
 
-        <div data-columna>
         {movimientos.length === 0 ? (
-          <section className={`${economia.panel} ${economia.vacio}`}>
+          <section className={`${economia.panel} ${economia.vacio} ${styles.sinGastos}`}>
             <img src={mascara} alt="" />
             <p>Sin gastos en {nombreMes}.<br />La tesorería de Tempest está tranquila.</p>
           </section>
@@ -210,7 +209,7 @@ export default function GastosPage() {
             </section>
 
             {/* ---------- Comparación con meses anteriores ---------- */}
-            <section className={economia.panel}>
+            <section className={`${economia.panel} ${styles.meses}`}>
               <h2 className={economia.rotulo}>Últimos meses</h2>
               <ol className={styles.historial}>
                 {historial.map((h) => (
@@ -226,8 +225,9 @@ export default function GastosPage() {
             </div>
 
             {/* ---------- Movimientos ---------- */}
-            <section className={economia.panel}>
+            <section className={economia.panel} data-entera>
               <h2 className={economia.rotulo}>Movimientos</h2>
+              <div className={styles.dias}>
               {porDia.map((d) => (
                 <div key={d.fecha} className={styles.dia}>
                   <h3 className={styles.diaFecha}>{format(parseISO(d.fecha), "EEEE d", { locale: es })}</h3>
@@ -254,11 +254,11 @@ export default function GastosPage() {
                   </ul>
                 </div>
               ))}
+              </div>
               <p className={styles.pista}>Toca un gasto para borrarlo.</p>
             </section>
           </>
         )}
-        </div>
       </div>
     </>
   );

@@ -49,7 +49,7 @@ export default function WorkoutPage() {
 
   return (
     <>
-    <Escena foto={disciplina} encuadre="50% 30%" encuadrePC="50% 45%" titulo={titulo} subtitulo={subtitulo} volver="/gym" />
+    <Escena foto={disciplina} encuadre="50% 30%" titulo={titulo} subtitulo={subtitulo} volver="/gym" />
     <section className={ui.page} data-pagina="ficha">
       {workout !== undefined && (
         <>

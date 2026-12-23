@@ -14,6 +14,7 @@ import {
 import NuevaFecha from '../components/NuevaFecha.jsx';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
 import escribiendo from '../assets/frieren-escribiendo.jpg';
+import bannerGrupo from '../assets/banner-grupo.jpg'; // la del PC
 import FotoCabecera from '../../../shared/FotoCabecera.jsx';
 import atardecer from '../assets/atardecer.jpg';
 import grupo from '../assets/grupo-escaleras.jpg';
@@ -147,7 +148,7 @@ export default function MesPage() {
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <FotoCabecera movil={escribiendo} encuadrePC="50% 38%" className={styles.imagen} />
+        <FotoCabecera movil={escribiendo} pc={bannerGrupo} encuadrePC="50% 14%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <p className={styles.subtitulo}>Que el tiempo no se te escape</p>
@@ -155,9 +156,9 @@ export default function MesPage() {
         </div>
       </header>
 
-      <div className={`${calendario.pagina} ${styles.conLateral}`} data-pagina="dos">
+      <div className={`${calendario.pagina} ${styles.conLateral}`} data-pagina="dos" data-nivel>
         {/* ---------- Mes ---------- */}
-        <section className={calendario.panel}>
+        <section className={`${calendario.panel} ${styles.panelMes}`}>
           <div className={styles.mes}>
             <button className={styles.flecha} onClick={() => cambiarMes(-1)} aria-label="Mes anterior">‹</button>
             <h2 className={styles.nombreMes}>{format(inicioMes, 'MMMM yyyy', { locale: es })}</h2>

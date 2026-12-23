@@ -158,7 +158,7 @@ export default function EstadoPage() {
         </Suspense>
       )}
 
-      <div className={styles.pagina} data-pagina="dos">
+      <div className={styles.pagina} data-pagina="dos" data-nivel>
         {/* En el PC son dos columnas; en el iPhone, una sola con el orden de siempre (`order` en el CSS) */}
         <div data-columna className={styles.columnaEstado}>
         {/* ---------- Estado ---------- */}

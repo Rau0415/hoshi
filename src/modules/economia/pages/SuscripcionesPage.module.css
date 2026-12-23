@@ -110,3 +110,20 @@
   width: 100%;
   margin-top: 12px;
 }
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  /* Si la lista es más alta, el botón se queda abajo, a su nivel */
+  .nueva {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .anadir {
+    margin-top: auto;
+  }
+
+  .campos {
+    margin-bottom: 12px;
+  }
+}

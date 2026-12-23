@@ -50,10 +50,9 @@ export default function SuscripcionesPage() {
 
   return (
     <>
-      <div className={economia.pagina} data-pagina="dos">
-        <div data-columna>
+      <div className={economia.pagina} data-pagina="dos" data-nivel>
         {lista.length > 0 && (
-          <section className={`${economia.panel} ${styles.totales}`}>
+          <section className={`${economia.panel} ${styles.totales}`} data-entera>
             <div>
               <p className={styles.etiqueta}>Al mes</p>
               <p className={`${economia.oro} ${styles.cifra}`}>{formatoEuros(alMes)}</p>
@@ -102,10 +101,8 @@ export default function SuscripcionesPage() {
           </section>
         )}
 
-        </div>
-
         {/* ---------- Nueva suscripción ---------- */}
-        <form className={economia.panel} onSubmit={anadir}>
+        <form className={`${economia.panel} ${styles.nueva}`} onSubmit={anadir}>
           <h2 className={economia.rotulo}>Nueva suscripción</h2>
           <div className={styles.campos}>
             <input className={economia.campo} placeholder="Nombre (p. ej. Netflix)" value={nombre}

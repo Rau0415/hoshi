@@ -54,12 +54,13 @@ export default function CarpetaPage() {
   };
 
   return (
-    <div className={ideas.pagina} data-pagina="ficha" style={{ '--color': color }}>
-      <div className={styles.barra}>
-        {volver}
-        {!suelta && !editando && <button className={ideas.volver} onClick={() => setEditando(true)}>Editar</button>}
-      </div>
-      <h1 className={`${ideas.titulo} ${styles.titulo}`}>{carpeta.emoji && <span className={styles.emoji}>{carpeta.emoji}</span>}{carpeta.nombre}</h1>
+    <div className={ideas.pagina} data-pagina style={{ '--color': color }}>
+      {volver}
+      <header className={styles.portada}>
+        <span className={styles.emoji} aria-hidden="true">{carpeta.emoji || '📥'}</span>
+        <h1 className={`${ideas.titulo} ${styles.titulo}`}>{carpeta.nombre}</h1>
+        {!suelta && !editando && <button className={ideas.secundario} onClick={() => setEditando(true)}>Editar</button>}
+      </header>
 
       {editando ? (
         <FormCarpeta
@@ -97,7 +98,7 @@ export default function CarpetaPage() {
       ) : (
         <div className={ideas.vacio}>
           <img src={pestana === 'hechas' ? rudo : riyo} alt="" />
-          <p>{pestana === 'hechas' ? 'Cuando hagas realidad una idea, márcala y saldrá aquí.' : 'Papel en blanco. Apunta arriba la primera idea.'}</p>
+          <p>{pestana === 'hechas' ? 'Cuando hagas realidad una idea, márcala y saldrá aquí.' : 'Aquí todavía no hay nada. Apunta arriba la primera idea.'}</p>
         </div>
       )}
     </div>

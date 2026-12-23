@@ -5,7 +5,6 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { borrarIdea, cambiarIdea, cargarCarpetas, cargarIdea } from '../data.js';
-import Tijeras from '../components/Tijeras.jsx';
 import ideas from '../ideas.module.css';
 import styles from './IdeaPage.module.css';
 
@@ -121,7 +120,6 @@ function Hoja({ idea }) {
 
   return (
     <div className={styles.hoja}>
-      <div className={styles.corte} aria-hidden="true"><Tijeras /></div>
       <textarea
         ref={areaTitulo}
         className={styles.titulo}

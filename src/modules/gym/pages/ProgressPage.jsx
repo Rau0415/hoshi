@@ -38,7 +38,7 @@ export default function ProgressPage() {
 
   return (
     <>
-    <Escena foto={isagiKaiser} encuadre="50% 30%" encuadrePC="50% 26%" titulo="Progreso" volver="/gym" />
+    <Escena foto={isagiKaiser} encuadre="50% 30%" titulo="Progreso" volver="/gym" />
     <section className={`${ui.page} ${styles.pagina}`} data-pagina>
       {/* Mapa del cuerpo: rango de cada músculo según la marca de su ejercicio clave */}
       <h2 className={`${gym.cartela} ${styles.primeraCartela}`}>Cuerpo</h2>

@@ -169,3 +169,40 @@
   color: var(--color-text-muted);
   white-space: nowrap;
 }
+
+/* ---------- PC: las siluetas a un lado y los ejercicios al otro ---------- */
+@media (min-width: 1000px) {
+  .mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 32px;
+    padding: 20px;
+  }
+
+  /* Que el cuerpo entero quepa en pantalla */
+  .siluetas {
+    width: min(100%, 460px);
+    justify-self: center;
+    align-self: center;
+  }
+
+  .ejercicios {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  .ejercicios li {
+    flex: 1;
+    display: grid;
+  }
+
+  .ejercicio {
+    padding-inline: 16px;
+  }
+
+  .ejercicio:hover {
+    background: rgb(239 230 210 / 0.05);
+  }
+}
