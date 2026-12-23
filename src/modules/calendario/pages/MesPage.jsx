@@ -14,6 +14,7 @@ import {
 import NuevaFecha from '../components/NuevaFecha.jsx';
 import LogoServicio from '../../../shared/LogoServicio.jsx';
 import escribiendo from '../assets/frieren-escribiendo.jpg';
+import FotoCabecera from '../../../shared/FotoCabecera.jsx';
 import atardecer from '../assets/atardecer.jpg';
 import grupo from '../assets/grupo-escaleras.jpg';
 import calendario from '../calendario.module.css';
@@ -146,8 +147,7 @@ export default function MesPage() {
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <img data-fondo src={escribiendo} alt="" />
-        <img className={styles.imagen} src={escribiendo} alt="" />
+        <FotoCabecera movil={escribiendo} encuadrePC="50% 38%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <p className={styles.subtitulo}>Que el tiempo no se te escape</p>

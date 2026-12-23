@@ -249,14 +249,14 @@
   --campo-borde: rgb(168 213 186 / 0.35);
 }
 
-/* Ideas: pintura de spray y óxido */
+/* Ideas: rayado a pluma y el rojo de Riyo */
 [data-module='ideas'] {
   --opcion-letra: #d6c8b0;
   --tecla-canto: #8f7f12;
-  --tecla-textura: radial-gradient(rgb(255 255 255 / 0.34) 0.8px, transparent 1.3px) 0 0 / 7px 9px;
+  --tecla-textura: repeating-linear-gradient(-58deg, rgb(255 255 255 / 0.2) 0 1px, transparent 1px 7px);
   --suave-letra: #f0e8d6;
-  --suave-borde: rgb(232 121 63 / 0.6);
-  --panel-borde: 1.5px solid rgb(232 121 63 / 0.4);
+  --suave-borde: rgb(236 228 210 / 0.45);
+  --panel-borde: 1.5px solid rgb(236 228 210 / 0.22);
   --campo-letra: #f0e8d6;
   --campo-borde: rgb(214 200 176 / 0.4);
 }

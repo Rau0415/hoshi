@@ -39,7 +39,15 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff2}'],
         // icon.png es solo la imagen de origen de los iconos (pesa mucho): no hace falta en caché
         // ni los alfabetos que Hoshi no usa (las letras .woff son solo para navegadores antiguos)
-        globIgnores: ['icon.png', '**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
+        globIgnores: ['icon.png', '**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2',
+          // Las fotos anchas del PC: el iPhone no las usa, así que no las descarga
+          'assets/banner-*.jpg'],
+        // En el PC se guardan la primera vez que se ven
+        runtimeCaching: [{
+          urlPattern: /\/assets\/banner-.*\.jpg$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'banners', expiration: { maxEntries: 20 } },
+        }],
       },
     }),
   ],

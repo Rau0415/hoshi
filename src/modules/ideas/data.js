@@ -5,7 +5,7 @@ import { db } from '../../db/db.js';
 
 export const SIN_CARPETA = 'sin'; // en la ruta: /ideas/carpeta/sin
 
-// Botes de spray para distinguir las carpetas
+// Colores para distinguir las carpetas
 export const COLORES = [
   { id: 'amarillo', nombre: 'Amarillo', valor: '#e6d935' },
   { id: 'oxido', nombre: 'Óxido', valor: '#e8793f' },

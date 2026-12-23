@@ -1,33 +1,40 @@
-/* Papel pegado al muro con un trozo de cinta del color de su carpeta */
+/* Papel con la línea de corte marcada y el canto del color de su carpeta */
 .pegatina {
   position: relative;
   display: flex;
   align-items: flex-start;
   color: #1c1712;
-  background: #ece4d2;
-  border-radius: 6px;
-  box-shadow: 0 5px 14px rgb(0 0 0 / 0.42);
-  transition: opacity var(--transition);
+  background: linear-gradient(to right, var(--color) 7px, #ece4d2 7px);
+  border-radius: 5px;
+  box-shadow: 0 5px 14px rgb(0 0 0 / 0.36);
 }
 
+/* La línea de puntos por donde se corta */
 .pegatina::before {
   content: '';
   position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 74px;
-  height: 17px;
-  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 4px), var(--spray);
-  opacity: 0.92;
-  transform: translateX(-50%) rotate(-2deg);
+  inset: 6px 6px 6px 13px;
+  border: 1.5px dashed rgb(28 23 18 / 0.32);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.tijeras {
+  position: absolute;
+  top: -2px;
+  right: 22px;
+  color: #b3261c; /* el pelo de Riyo */
+  background: #ece4d2;
+  transform: scaleX(-1);
 }
 
 .casilla {
   flex: none;
   display: grid;
   place-items: center;
-  width: 50px;
-  min-height: 56px;
+  width: 54px;
+  min-height: 60px;
+  padding-left: 10px;
   color: transparent;
 }
 
@@ -41,8 +48,8 @@
 .enlace {
   flex: 1;
   min-width: 0;
-  min-height: 56px;
-  padding: 16px 14px 14px 0;
+  min-height: 60px;
+  padding: 19px 18px 17px 0;
 }
 
 .titulo {
@@ -54,7 +61,7 @@
 .chincheta {
   margin-right: 5px;
   vertical-align: -2px;
-  color: #a8451b;
+  color: #b3261c;
 }
 
 .texto {
@@ -74,10 +81,18 @@
   margin-top: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #6a4a2c;
+  color: #6b443c;
 }
 
-/* Hecha: la casilla, sellada */
+/* Hecha: ya recortada (sin línea de puntos y con una esquina cortada) */
+.hecha {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.hecha::before {
+  display: none;
+}
+
 .hecha .casilla {
   color: #ece4d2;
 }

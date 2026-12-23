@@ -6,7 +6,7 @@ import links from '../links/assets/gon-pescando.jpg';
 import musica from '../musica/assets/reze-lluvia.jpg';
 import economia from '../economia/assets/rimuru-perfil.jpg';
 import calendario from '../calendario/assets/frieren-bosque.jpg';
-import ideas from '../ideas/assets/rudo-mirada.jpg';
+import ideas from '../ideas/assets/riyo-tijeras.jpg';
 import ajustes from '../ajustes/assets/senku-pizarra.jpg';
 
 // Para añadir un apartado: se añade aquí (y su ruta en App.jsx).
@@ -20,7 +20,7 @@ export const APARTADOS = [
   { id: 'musica', nombre: 'Música', foto: musica, encuadre: '50% 25%' },
   { id: 'economia', nombre: 'Economía', foto: economia, encuadre: '40% 40%' },
   { id: 'calendario', nombre: 'Calendario', foto: calendario, encuadre: '50% 40%' },
-  { id: 'ideas', nombre: 'Ideas', foto: ideas, encuadre: '50% 58%' },
+  { id: 'ideas', nombre: 'Ideas', foto: ideas, encuadre: '50% 40%' },
   { id: 'ajustes', nombre: 'Ajustes', foto: ajustes, encuadre: '30% 75%', ancha: true },
 ];
 

@@ -6,18 +6,15 @@ import { SIN_CARPETA, buscarIdeas, cargarCarpetas, colorDe, crearCarpeta } from 
 import NuevaIdea from '../components/NuevaIdea.jsx';
 import FormCarpeta from '../components/FormCarpeta.jsx';
 import Pegatina from '../components/Pegatina.jsx';
-import rudo from '../assets/rudo-grafiti.jpg';
-import riyo from '../assets/riyo-tijeras.jpg';
-import muro from '../assets/muro.jpg';
+import FotoCabecera from '../../../shared/FotoCabecera.jsx';
+import riyo from '../assets/riyo-mascara.jpg';
+import enjin from '../assets/enjin-paraguas.jpg';
 import ideas from '../ideas.module.css';
 import styles from './CarpetasPage.module.css';
 
-// Cada carpeta enseña un trozo distinto del mismo muro
-const TROZOS = ['0% 0%', '100% 100%', '0% 100%', '100% 0%', '0% 70%'];
-
-function Carpeta({ a, nombre, emoji, color, pendientes, trozo }) {
+function Carpeta({ a, nombre, emoji, color, pendientes }) {
   return (
-    <Link to={a} className={styles.carpeta} style={{ '--spray': color, '--muro': `url(${muro})`, '--trozo': TROZOS[trozo % TROZOS.length] }}>
+    <Link to={a} className={`${styles.carpeta} ${pendientes ? styles.llena : ''}`} style={{ '--color': color }}>
       {emoji && <span className={styles.emoji} aria-hidden="true">{emoji}</span>}
       <span className={styles.nombre}>{nombre}</span>
       <span className={styles.cuenta}>{pendientes} {pendientes === 1 ? 'idea' : 'ideas'}</span>
@@ -40,8 +37,7 @@ export default function CarpetasPage() {
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <img data-fondo src={rudo} alt="" />
-        <img className={styles.imagen} src={rudo} style={{ objectPosition: '50% 20%' }} alt="" />
+        <FotoCabecera movil={riyo} encuadre="50% 30%" encuadrePC="50% 28%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <h1 className={`${ideas.titulo} ${styles.titulo}`}>Ideas</h1>
@@ -68,7 +64,7 @@ export default function CarpetasPage() {
           {buscando ? (
             resultados?.length === 0 ? (
               <div className={ideas.vacio}>
-                <img src={riyo} alt="" />
+                <img src={enjin} alt="" />
                 <p>Nada con «{consulta.trim()}». Prueba con otra palabra.</p>
               </div>
             ) : (
@@ -87,10 +83,10 @@ export default function CarpetasPage() {
             <>
               <nav className={styles.carpetas} aria-label="Carpetas">
                 {sinClasificar.pendientes + sinClasificar.hechas > 0 && (
-                  <Carpeta a={`carpeta/${SIN_CARPETA}`} nombre="Sin clasificar" color={colorDe(null)} pendientes={sinClasificar.pendientes} trozo={4} />
+                  <Carpeta a={`carpeta/${SIN_CARPETA}`} nombre="Sin clasificar" color={colorDe(null)} pendientes={sinClasificar.pendientes} />
                 )}
-                {carpetas.map((c, i) => (
-                  <Carpeta key={c.id} a={`carpeta/${c.id}`} nombre={c.nombre} emoji={c.emoji} color={colorDe(c)} pendientes={c.pendientes} trozo={i} />
+                {carpetas.map((c) => (
+                  <Carpeta key={c.id} a={`carpeta/${c.id}`} nombre={c.nombre} emoji={c.emoji} color={colorDe(c)} pendientes={c.pendientes} />
                 ))}
               </nav>
               {creando ? (

@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import cabeceraOriginal from '../assets/cabecera.jpg'; // Vite la incluye en el build y devuelve su URL
+import bannerOjos from '../assets/banner-ojos.jpg'; // la del PC
 import { cargarCabecera, guardarCabecera, restaurarCabecera } from '../data.js';
 import { redimensionarImagen } from '../../../shared/imagen.js';
+import FotoCabecera from '../../../shared/FotoCabecera.jsx';
 import gym from '../gym.module.css';
 import styles from './GymHeader.module.css';
 
@@ -46,13 +48,14 @@ export default function GymHeader() {
 
   return (
     <header className={styles.cabecera} data-cabecera>
-      <img data-fondo src={urlPersonalizada ?? cabeceraOriginal} alt="" />
-      <img
+      <FotoCabecera
         // key: al cambiar de imagen se repite la animación de entrada
         key={urlPersonalizada ?? 'original'}
         className={`${styles.imagen} ${urlPersonalizada ? styles.centrada : ''}`}
-        src={urlPersonalizada ?? cabeceraOriginal}
-        alt=""
+        movil={urlPersonalizada ?? cabeceraOriginal}
+        // Si el usuario ha elegido una foto, esa manda también en el PC
+        pc={urlPersonalizada ? undefined : bannerOjos}
+        encuadrePC={urlPersonalizada ? '50% 35%' : '50% 45%'}
       />
       {/* Capas encima de la imagen: trama de puntos y fundido hacia el fondo */}
       <div className={styles.trama} aria-hidden="true" />

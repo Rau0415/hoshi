@@ -21,9 +21,9 @@
   font-size: 22px;
 }
 
-/* Mancha de spray: el centro cubre y el borde se deshace */
+/* Un círculo de cartulina de cada color */
 .color {
-  background: radial-gradient(circle, var(--spray) 32%, color-mix(in srgb, var(--spray) 35%, transparent) 52%, transparent 66%), var(--campo-fondo);
+  background: radial-gradient(circle, var(--color) 13px, transparent 13.5px), var(--campo-fondo);
 }
 
 .elegido {

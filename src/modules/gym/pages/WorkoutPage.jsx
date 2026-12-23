@@ -9,7 +9,8 @@ import {
   TIPOS, cargarDiasEntrenados, cargarEntreno, detectarLogros, esClaveValida,
   fechaDeClave, guardarNotas, guardarTipo,
 } from '../data.js';
-import BackButton from '../../../shared/BackButton.jsx';
+import Escena from '../components/Escena.jsx';
+import disciplina from '../assets/disciplina.jpg';
 import Celebracion from '../components/Celebracion.jsx';
 import ui from '../../../shared/ui.module.css';
 import gym from '../gym.module.css';
@@ -47,15 +48,9 @@ export default function WorkoutPage() {
   };
 
   return (
+    <>
+    <Escena foto={disciplina} encuadre="50% 30%" encuadrePC="50% 45%" titulo={titulo} subtitulo={subtitulo} volver="/gym" />
     <section className={ui.page} data-pagina="ficha">
-      <header className={ui.header}>
-        <BackButton fallback="/gym" />
-        <div>
-          <h1 className={`${ui.title} ${gym.tinta} ${styles.titulo}`}>{titulo}</h1>
-          <p className={ui.muted}>{subtitulo}</p>
-        </div>
-      </header>
-
       {workout !== undefined && (
         <>
           <h2 className={gym.cartela}>Entreno</h2>
@@ -83,6 +78,7 @@ export default function WorkoutPage() {
 
       {logros.length > 0 && <Celebracion logros={logros} onCerrar={cerrarCelebracion} />}
     </section>
+    </>
   );
 }
 

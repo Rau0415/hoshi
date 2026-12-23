@@ -10,6 +10,8 @@ import {
 import { useSync } from '../../sync/useSync.js';
 import HoshiServer from './components/HoshiServer.jsx';
 import senkuPizarra from './assets/senku-pizarra.jpg';
+import bannerSenku from './assets/banner-senku.jpg'; // la del PC
+import FotoCabecera from '../../shared/FotoCabecera.jsx';
 import senkuPiedra from './assets/senku-piedra.jpg';
 import styles from './AjustesPage.module.css';
 
@@ -65,8 +67,7 @@ export default function AjustesPage() {
     <div className={styles.laboratorio}>
       {/* Cabecera: Senku ante la pizarra llena de fórmulas */}
       <header className={styles.cabecera} data-cabecera>
-        <img data-fondo src={senkuPizarra} alt="" />
-        <img className={styles.cabeceraImagen} src={senkuPizarra} alt="" />
+        <FotoCabecera movil={senkuPizarra} pc={bannerSenku} encuadrePC="50% 32%" className={styles.cabeceraImagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.cabeceraTexto} data-titulo>
           <h1 className={styles.titulo}>Ajustes</h1>

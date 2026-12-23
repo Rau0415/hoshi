@@ -4,7 +4,7 @@ import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { normalizarServidor } from '../../../sync/client.js';
 import {
-  cargarDispositivos, copiaEnServidor, decidirInicio, desvincular, pedirCodigo, revocarDispositivo, sincronizar, vincular,
+  cargarDispositivos, copiaEnServidor, decidirInicio, desvincular, pedirCodigo, revocarDispositivo, sincronizarAhora, vincular,
 } from '../../../sync/engine.js';
 import { useSync } from '../../../sync/useSync.js';
 import Descartados from './Descartados.jsx';
@@ -204,7 +204,7 @@ function Panel({ sync }) {
 
       <button
         className={`${ajustes.boton} ${ajustes.principal}`}
-        onClick={() => sincronizar()}
+        onClick={sincronizarAhora}
         disabled={fase === 'sincronizando'}
       >
         Sincronizar ahora

@@ -1,17 +1,18 @@
 /* Hoshi en el PC. Todo va dentro de @media: por debajo de 1000 px (el iPhone) no cambia nada.
    Aquí está lo común a todos los apartados; lo propio de cada uno, al final de su CSS.
    Se marca con atributos en el HTML:
-   - data-cabecera: la foto de arriba; dentro, data-fondo es la copia desenfocada
+   - data-cabecera: la foto de arriba ("baja" en las pantallas interiores); dentro, data-foto
    - data-pagina: contenido a dos columnas ("dos"), a una estrecha ("ficha") o a todo el ancho ("ancha")
    - data-columna: agrupa tarjetas en una columna */
 
-/* En el móvil los grupos no existen (sus tarjetas van directas en la página) y la copia no se ve */
+/* En el móvil los grupos no existen (sus tarjetas van directas en la página) */
 [data-columna] {
   display: contents;
 }
 
-[data-fondo] {
-  display: none;
+/* En el móvil la foto es como si no tuviera envoltorio */
+[data-foto] {
+  display: contents;
 }
 
 :root {
@@ -26,31 +27,32 @@
     scrollbar-color: #ffffff30 transparent;
   }
 
-  /* ---------- Cabecera: la foto a la derecha, sin estirarla, sobre su copia desenfocada ---------- */
+  /* ---------- Cabecera: la foto ocupa todo el ancho (shared/FotoCabecera.jsx) ---------- */
 
   main [data-cabecera] {
-    height: 320px;
+    height: clamp(320px, 25vw, 440px);
   }
 
-  main [data-cabecera] > img {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: min(66%, 860px);
-    height: 100%;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 38%, #000 88%, rgb(0 0 0 / 0.55));
-    mask-image: linear-gradient(to right, transparent, #000 38%, #000 88%, rgb(0 0 0 / 0.55));
+  main [data-cabecera='baja'] {
+    height: clamp(240px, 19vw, 330px);
   }
 
-  main [data-cabecera] > img[data-fondo] {
+  main [data-cabecera] [data-foto] {
     display: block;
-    inset: -40px;
-    width: calc(100% + 80px);
-    height: calc(100% + 80px);
-    object-fit: cover;
-    filter: blur(34px) brightness(0.5) saturate(1.2);
-    animation: none;
-    -webkit-mask-image: none;
-    mask-image: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  main [data-foto] img {
+    object-position: var(--encuadre-pc) !important; /* gana al encuadre del móvil */
+  }
+
+  /* Sombra a la izquierda, para que el título se lea sobre cualquier foto */
+  main [data-foto]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.55), transparent 45%);
   }
 
   main [data-cabecera] [data-titulo] {

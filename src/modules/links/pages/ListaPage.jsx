@@ -6,6 +6,7 @@ import { CATEGORIAS, cargarLinks, contarLinks, guardarLink, normalizarUrl } from
 import LinksHeader from '../components/LinksHeader.jsx';
 import Carta from '../components/Carta.jsx';
 import gonPescando from '../assets/gon-pescando.jpg';
+import bannerGonKillua from '../assets/banner-gon-killua.jpg'; // la del PC
 import killuaLengua from '../assets/killua-lengua.jpg';
 import links from '../links.module.css';
 import styles from './ListaPage.module.css';
@@ -67,7 +68,7 @@ export default function ListaPage() {
 
   return (
     <>
-      <LinksHeader imagen={gonPescando} encuadre="50% 40%" titulo="Links" subtitulo="Greed Island">
+      <LinksHeader imagen={gonPescando} encuadre="50% 40%" imagenPC={bannerGonKillua} encuadrePC="50% 80%" titulo="Links" subtitulo="Greed Island">
         <p className={styles.contador}>
           {cuenta.pendientes} {cuenta.pendientes === 1 ? 'carta' : 'cartas'} por ver ·{' '}
           <Link to="libro" className={styles.enlaceLibro}>Libro: {cuenta.vistas}</Link>

@@ -1,8 +1,3 @@
-.titulo {
-  text-transform: capitalize;
-  font-size: 40px;
-}
-
 /* Rejilla de 2 columnas con los 5 tipos */
 .tipos {
   display: grid;

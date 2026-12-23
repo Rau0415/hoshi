@@ -1,14 +1,15 @@
 // Cabecera de Economía: Rimuru (slime) ante el valle de Tempest, con las dos pestañas
 import { NavLink } from 'react-router-dom';
 import valle from '../assets/tempest-valle.jpg';
+import bannerCielo from '../assets/banner-cielo.jpg'; // la del PC
+import FotoCabecera from '../../../shared/FotoCabecera.jsx';
 import styles from './EconomiaHeader.module.css';
 
 export default function EconomiaHeader() {
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <img data-fondo src={valle} alt="" />
-        <img className={styles.imagen} src={valle} alt="" />
+        <FotoCabecera movil={valle} pc={bannerCielo} encuadrePC="50% 72%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <p className={styles.subtitulo}>Tempest · Tesorería</p>

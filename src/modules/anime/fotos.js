@@ -1,9 +1,10 @@
 // Foto de ambiente del apartado Anime (elegida por el usuario): Lucy en la luna.
 // "encuadre" = qué parte de la foto se ve cuando se recorta (object-position).
 import lucyLuna from './assets/lucy-luna.jpg';
+import bannerLucy from './assets/banner-lucy.jpg';
 
-// Foto de la cabecera
-export const FOTO_CABECERA = { src: lucyLuna, encuadre: 'center 40%' };
+// Fotos de la cabecera: la del móvil y la del PC (Lucy con la Tierra al fondo)
+export const FOTO_CABECERA = { movil: lucyLuna, encuadre: 'center 40%', pc: bannerLucy, encuadrePC: '50% 30%' };
 
 // Foto y texto para cada lista vacía (la misma foto, con distintos encuadres)
 export const VACIOS = {

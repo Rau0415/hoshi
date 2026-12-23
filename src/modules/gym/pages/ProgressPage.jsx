@@ -6,7 +6,8 @@ import { es } from 'date-fns/locale';
 import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { cargarDiasEntrenados, contarPorTipo } from '../data.js';
 import { cargarEjercicios } from '../marcas.js';
-import BackButton from '../../../shared/BackButton.jsx';
+import Escena from '../components/Escena.jsx';
+import isagiKaiser from '../assets/isagi-kaiser.jpg';
 import MapaCuerpo from '../components/MapaCuerpo.jsx';
 import ui from '../../../shared/ui.module.css';
 import gym from '../gym.module.css';
@@ -36,12 +37,9 @@ export default function ProgressPage() {
     : null;
 
   return (
+    <>
+    <Escena foto={isagiKaiser} encuadre="50% 30%" encuadrePC="50% 26%" titulo="Progreso" volver="/gym" />
     <section className={`${ui.page} ${styles.pagina}`} data-pagina>
-      <header className={ui.header}>
-        <BackButton fallback="/gym" />
-        <h1 className={`${ui.title} ${gym.tinta} ${styles.titulo}`}>Progreso</h1>
-      </header>
-
       {/* Mapa del cuerpo: rango de cada músculo según la marca de su ejercicio clave */}
       <h2 className={`${gym.cartela} ${styles.primeraCartela}`}>Cuerpo</h2>
       <div className={gym.panel}>
@@ -136,5 +134,6 @@ export default function ProgressPage() {
         </p>
       )}
     </section>
+    </>
   );
 }

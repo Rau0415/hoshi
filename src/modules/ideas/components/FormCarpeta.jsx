@@ -54,7 +54,7 @@ export default function FormCarpeta({ carpeta, onGuardar, onCancelar, children }
             aria-label={c.nombre}
             title={c.nombre}
             className={`${styles.color} ${color === c.id ? styles.elegido : ''}`}
-            style={{ '--spray': c.valor }}
+            style={{ '--color': c.valor }}
             onClick={() => setColor(c.id)}
           />
         ))}

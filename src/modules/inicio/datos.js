@@ -47,7 +47,7 @@ export async function cargarResumen() {
       const p = [...proximas.pagos, ...proximas.fechas].sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
       return p ? `${cuentaAtras(p.fecha)}: ${p.titulo}` : 'Nada a la vista';
     })(),
-    ideas: ideas ? plural(ideas, 'idea apuntada', 'ideas apuntadas') : 'Muro en blanco',
+    ideas: ideas ? plural(ideas, 'idea apuntada', 'ideas apuntadas') : 'Papel en blanco',
     ajustes: 'Copia de seguridad',
   };
 }

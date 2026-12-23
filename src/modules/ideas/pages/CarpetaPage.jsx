@@ -6,7 +6,8 @@ import { SIN_CARPETA, borrarCarpeta, cambiarCarpeta, cargarCarpeta, cargarIdeas,
 import NuevaIdea from '../components/NuevaIdea.jsx';
 import FormCarpeta from '../components/FormCarpeta.jsx';
 import Pegatina from '../components/Pegatina.jsx';
-import enjin from '../assets/enjin-paraguas.jpg';
+import riyo from '../assets/riyo-tijeras.jpg';
+import rudo from '../assets/rudo-mirada.jpg';
 import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
 import ideas from '../ideas.module.css';
 import styles from './CarpetaPage.module.css';
@@ -53,7 +54,7 @@ export default function CarpetaPage() {
   };
 
   return (
-    <div className={`${ideas.pagina} ${styles.pagina}`} data-pagina="ficha" style={{ '--spray': color }}>
+    <div className={ideas.pagina} data-pagina="ficha" style={{ '--color': color }}>
       <div className={styles.barra}>
         {volver}
         {!suelta && !editando && <button className={ideas.volver} onClick={() => setEditando(true)}>Editar</button>}
@@ -95,8 +96,8 @@ export default function CarpetaPage() {
         </div>
       ) : (
         <div className={ideas.vacio}>
-          <img src={enjin} alt="" />
-          <p>{pestana === 'hechas' ? 'Cuando hagas realidad una idea, márcala y saldrá aquí.' : 'Muro en blanco. Apunta arriba la primera idea.'}</p>
+          <img src={pestana === 'hechas' ? rudo : riyo} alt="" />
+          <p>{pestana === 'hechas' ? 'Cuando hagas realidad una idea, márcala y saldrá aquí.' : 'Papel en blanco. Apunta arriba la primera idea.'}</p>
         </div>
       )}
     </div>

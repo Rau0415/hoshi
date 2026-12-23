@@ -1,12 +1,13 @@
-// Una idea en la lista: una pegatina en el muro, con su casilla para marcarla como hecha
+// Una idea en la lista: un papel por recortar, con su casilla. Al hacerla, queda recortado
 import { Link } from 'react-router-dom';
 import { cambiarIdea } from '../data.js';
+import Tijeras from './Tijeras.jsx';
 import styles from './Pegatina.module.css';
 
 export default function Pegatina({ idea, color, carpeta }) {
   const titulo = idea.titulo || 'Sin título';
   return (
-    <article className={`${styles.pegatina} ${idea.hecha ? styles.hecha : ''}`} style={{ '--spray': color }}>
+    <article className={`${styles.pegatina} ${idea.hecha ? styles.hecha : ''}`} style={{ '--color': color }}>
       <button
         className={styles.casilla}
         role="checkbox"
@@ -19,6 +20,7 @@ export default function Pegatina({ idea, color, carpeta }) {
           <path d="M5 13l4.5 4.5L19 6.5" />
         </svg>
       </button>
+      {!idea.hecha && <Tijeras className={styles.tijeras} />}
       <Link to={`/ideas/idea/${idea.id}`} className={styles.enlace}>
         <h3 className={styles.titulo}>
           {idea.fijada && (

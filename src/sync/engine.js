@@ -32,6 +32,28 @@ function cambiarFase(fase) {
   oyentes.forEach((fn) => fn());
 }
 
+// ---------- Aviso de "sincronizado" ----------
+
+// Solo avisan las sincronizaciones que importan: al abrir la app, al volver a ella, al pulsar
+// "Sincronizar ahora" o cuando llega algo de otro dispositivo. Las automáticas, en silencio.
+const PAUSA_AVISO = 10 * 60_000; // al volver a la app sin novedades, como mucho uno cada 10 minutos
+let avisar = null; // 'siempre' | 'pausado': lo pedido y aún no avisado (con el PC apagado, espera)
+let ultimoAviso = 0;
+const oyentesAviso = new Set();
+/** Llama a fn({ recibidos, enviados }) cuando una sincronización termina bien y toca avisar. */
+export function alSincronizar(fn) {
+  oyentesAviso.add(fn);
+  return () => oyentesAviso.delete(fn);
+}
+function anunciar({ recibidos, enviados }) {
+  const toca = recibidos > 0 || avisar === 'siempre'
+    || (avisar === 'pausado' && (enviados > 0 || Date.now() - ultimoAviso > PAUSA_AVISO));
+  avisar = null;
+  if (!toca) return;
+  ultimoAviso = Date.now();
+  oyentesAviso.forEach((fn) => fn({ recibidos, enviados }));
+}
+
 // ---------- Datos de este dispositivo ----------
 
 const leerMeta = async (key) => (await db.syncMeta.get(key))?.value;
@@ -81,7 +103,7 @@ async function descargar(vinculo, modo = 'normal') {
   return registros.length;
 }
 
-/** Sube un lote de la cola. Devuelve false cuando ya no queda nada. */
+/** Sube un lote de la cola. Devuelve cuántos cambios ha subido (0: ya no queda nada). */
 async function subirLote(vinculo) {
   // Se lee todo en la misma transacción, para subir una foto coherente
   const tablas = [...TABLAS.map((t) => db[t]), db.syncQueue, db.syncMeta];
@@ -96,7 +118,7 @@ async function subirLote(vinculo) {
     }
     return { filas: listas, since: await leerMeta('cursor'), epoca: await leerMeta('epoca') };
   });
-  if (!filas.length) return false;
+  if (!filas.length) return 0;
 
   const cambios = [];
   const enviados = [];
@@ -122,7 +144,7 @@ async function subirLote(vinculo) {
     }
     await guardarMeta('cursor', rev);
   });
-  return true;
+  return enviados.length;
 }
 
 async function pasada(modo) {
@@ -130,19 +152,23 @@ async function pasada(modo) {
   if (!vinculo || (vinculo.sinDecidir && !modo)) return;
   await comprobar(vinculo.servidor);
   cambiarFase('sincronizando');
-  await descargar(vinculo, modo);
+  let recibidos = await descargar(vinculo, modo);
+  let enviados = 0;
   // Si otro dispositivo sube algo entre medias, el servidor pide descargar otra vez (409)
   for (let intentos = 0; ; ) {
     try {
-      if (!(await subirLote(vinculo))) break;
+      const subidos = await subirLote(vinculo);
+      if (!subidos) break;
+      enviados += subidos;
     } catch (e) {
       if (e.tipo !== 'descarga_primero' || ++intentos > 5) throw e;
-      await descargar(vinculo);
+      recibidos += await descargar(vinculo);
     }
   }
   const { ultimaCopia } = await llamar(vinculo, '/sync/status');
   await db.syncMeta.bulkPut([{ key: 'ultimaSync', value: Date.now() }, { key: 'ultimaCopia', value: ultimaCopia }]);
   cambiarFase('conectado');
+  anunciar({ recibidos, enviados });
 }
 
 // ---------- Lanzar pasadas ----------
@@ -193,6 +219,12 @@ function programar(ms = espera) {
   }, ms);
 }
 
+/** La pide el usuario con el botón de Ajustes: al acabar, siempre avisa. */
+export function sincronizarAhora() {
+  avisar = 'siempre';
+  return sincronizar();
+}
+
 let iniciado = false;
 /** Arranca la sincronización automática (una sola vez, desde main.jsx). */
 export function iniciarSync() {
@@ -200,6 +232,7 @@ export function iniciarSync() {
   iniciado = true;
   const ahora = () => {
     espera = CADA;
+    avisar ??= 'pausado';
     sincronizar();
   };
   ahora();
@@ -243,13 +276,14 @@ export async function vincular(servidor, codigo, nombre) {
       { key: 'epoca', value: r.epoca },
     ]);
   });
-  if (!sinDecidir) sincronizar();
+  if (!sinDecidir) sincronizarAhora();
   return sinDecidir;
 }
 
 /** Qué hacer con los datos de un dispositivo recién vinculado: 'reemplazar' o 'fusionar'. */
 export async function decidirInicio(opcion) {
   if (opcion === 'fusionar') await encolarTodo(true);
+  avisar = 'siempre';
   const ok = await sincronizar(opcion);
   // Si ha fallado a medias, se podrá volver a elegir
   if (ok) await guardarMeta('vinculo', { ...(await leerVinculo()), sinDecidir: false });

@@ -32,7 +32,7 @@ colors:
   calendario-oro: "#e8c77a"
   calendario-fondo: "#13231c"
   ideas: "#e6d935"
-  ideas-fondo: "#140f0b"
+  ideas-fondo: "#161011"
   ajustes: "#b6e35a"
   ajustes-pizarra: "#161b18"
   ajustes-tiza: "#eef0e8"
@@ -156,7 +156,7 @@ components:
 
 Hoshi (星) es un cielo nocturno. Inicio es ese cielo: negro, sereno, con estrellas que parpadean y un kanji dorado en el centro. Cada apartado es una estrella a la que se entra, y dentro hay un mundo de anime completo, con su personaje, su paleta, su material y su clima.
 
-Lo que cambia de un mundo a otro es el ambiente: tinta y papel en Gym, cristal en Anime, luz de interfaz en Sistema, cartas en Links, lluvia en Música, slime en Economía, grimorio en Calendario, muro de grafiti en Ideas y tiza en Ajustes. Lo que no cambia es cómo se usa: una cabecera con foto y un título enorme arriba, los controles debajo, la vuelta a Inicio siempre en el mismo sitio y el mismo par de letras. Así cada apartado sorprende, pero ninguno hay que aprenderlo de nuevo.
+Lo que cambia de un mundo a otro es el ambiente: tinta y papel en Gym, cristal en Anime, luz de interfaz en Sistema, cartas en Links, lluvia en Música, slime en Economía, grimorio en Calendario, mesa de recortes en Ideas y tiza en Ajustes. Lo que no cambia es cómo se usa: una cabecera con foto y un título enorme arriba, los controles debajo, la vuelta a Inicio siempre en el mismo sitio y el mismo par de letras. Así cada apartado sorprende, pero ninguno hay que aprenderlo de nuevo.
 
 Hoshi no debe parecer una app genérica (tarjetas grises iguales y un solo color), ni una app de oficina (un panel frío de tablas y formularios), ni algo recargado donde cueste leer o encontrar lo que se busca, ni algo infantil de colores chillones y pegatinas.
 
@@ -199,7 +199,7 @@ Escala de rangos, compartida por Sistema y las marcas de Gym: **E** gris (#b7c3d
 - **Carbón** (#18181b) y **carbón alto** (#232327): tarjetas comunes y elementos elevados.
 - **Filete** (#2e2e33): bordes comunes.
 - **Crema** (#efe6d2): texto general y "papel" de Gym; **crema apagado** (#9a9387) para lo secundario.
-- **Noches propias**: Anime (#070b1c), Sistema (#03070f), Links (#13301d), Música (#120b1c), Economía (#0d2230), Calendario (#13231c), Ideas (#140f0b) y Ajustes (#161b18).
+- **Noches propias**: Anime (#070b1c), Sistema (#03070f), Links (#13301d), Música (#120b1c), Economía (#0d2230), Calendario (#13231c), Ideas (#161011) y Ajustes (#161b18).
 
 ### Named Rules
 **The Una Luz Por Mundo Rule.** Un apartado se ilumina con su acento y, como mucho, un segundo color propio. El acento de otro apartado no entra en él.
@@ -232,7 +232,7 @@ Bebas Neue, alta y estrecha, pone la voz de cartel, de portada y de rótulo; Int
 
 **iPhone primero en el código, los dos igual en la importancia.** La base es una columna con 16px a los lados y tarjetas separadas 14px. Se respetan los márgenes seguros (`--safe-*`) y las cabeceras suben por debajo de la isla dinámica. La cabecera ocupa entre 62vw y 86vw de alto, según el apartado.
 
-**PC, desde 1000px.** Aparece el menú lateral (84px, solo fotos; 244px con nombres desde 1280px). El contenido no pasa de 1240px y se reparte en dos columnas iguales separadas 22px; las fichas y formularios se quedan en 720px. La cabecera mide 320px: la foto va a la derecha, sin estirarse, sobre una copia desenfocada de sí misma.
+**PC, desde 1000px.** Aparece el menú lateral (84px, solo fotos; 244px con nombres desde 1280px). El contenido no pasa de 1240px y se reparte en dos columnas iguales separadas 22px; las fichas y formularios se quedan en 720px. La cabecera mide entre 320 y 440px (240 a 330px en las pantallas interiores) y su foto ocupa todo el ancho, con una sombra a la izquierda para el título.
 
 **Inicio.** Mosaico de 2 columnas con 12px de separación en el iPhone y de 4 con 16px en el PC. Cualquier tarjeta puede ocupar una o dos.
 
@@ -300,7 +300,7 @@ Base común en `src/styles/base.css` (decisión del usuario, 2026-12-23). La opc
 - **Ventana (Sistema):** degradado azul casi negro, borde luminoso y dos esquinas brillantes.
 - **Slime (Economía):** translúcido, con un brillo suave arriba.
 - **Grimorio (Calendario):** papel verde oscuro con filete dorado interior.
-- **Muro (Ideas):** hollín con borde óxido; carpetas de grafiti en gris con spray de su color e ideas en papel pegado con cinta.
+- **Recortes (Ideas):** mesa oscura rojiza; carpetas de cartulina con pestaña de su color e ideas en papel con línea de corte y tijeras.
 - **Pizarra (Ajustes):** casi transparente, con borde de tiza discontinuo.
 - **Carta (Links):** papel claro con doble filete.
 - **Relleno:** 16px en los paneles principales.

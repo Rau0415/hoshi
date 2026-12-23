@@ -5,12 +5,19 @@ const real = Date.now;
 Date.now = () => real() + Number(process.env.DESFASE ?? 0);
 
 const { db } = await import('../src/db/db.js');
-const { decidirInicio, leerEstado, sincronizar, vincular } = await import('../src/sync/engine.js');
+const { alSincronizar, decidirInicio, leerEstado, sincronizar, sincronizarAhora, vincular } = await import('../src/sync/engine.js');
+
+// Avisos de "Sincronizado" que habrían salido en pantalla
+let avisos = [];
+alSincronizar((a) => avisos.push(a));
 
 const ordenes = {
   vincular,
   decidirInicio,
   sincronizar: async () => [await sincronizar(), leerEstado().fase],
+  sincronizarAhora,
+  // Los avisos desde la última vez que se preguntó
+  avisos: () => avisos.splice(0),
   anadir: (tabla, fila) => db[tabla].add(fila),
   // Busca por un campo y cambia o borra lo encontrado
   cambiar: (tabla, campo, valor, cambios) => db[tabla].where(campo).equals(valor).modify(cambios),

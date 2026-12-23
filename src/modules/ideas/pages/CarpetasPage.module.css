@@ -16,7 +16,7 @@
 .fundido {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgb(20 15 11 / 0.3), transparent 25%, transparent 45%, rgb(20 15 11 / 0.65) 76%, var(--ideas-fondo) 100%);
+  background: linear-gradient(to bottom, rgb(22 16 17 / 0.3), transparent 25%, transparent 45%, rgb(22 16 17 / 0.65) 76%, var(--ideas-fondo) 100%);
 }
 
 .contenido {
@@ -39,12 +39,13 @@
   text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
 }
 
-/* ---------- Carpetas: trozos de muro pintados ---------- */
+/* ---------- Carpetas de cartulina, con su pestaña ---------- */
 
 .carpetas {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 26px 14px;
+  padding-top: 14px; /* sitio para las pestañas */
 }
 
 .carpetas:empty {
@@ -55,15 +56,12 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 2px;
-  min-height: 148px;
+  min-height: 128px;
   padding: 12px 14px;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: var(--panel-radio);
-  border: 1.5px solid color-mix(in srgb, var(--spray) 55%, transparent);
-  box-shadow: 0 8px 22px rgb(0 0 0 / 0.35);
+  border-radius: 0 16px 16px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--color) 60%, transparent);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--color) 30%, #241b1c), color-mix(in srgb, var(--color) 13%, #1d1516));
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.32);
   transition: transform var(--transition-fast);
 }
 
@@ -71,41 +69,39 @@
   transform: scale(0.98);
 }
 
-/* El muro en gris, y encima el spray de la carpeta */
-.carpeta::before,
-.carpeta::after {
+/* La pestaña, del color de la carpeta */
+.carpeta::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  left: -1.5px;
+  top: -14px;
+  width: 44%;
+  height: 14px;
+  border-radius: 9px 9px 0 0;
+  background: var(--color);
 }
 
-.carpeta::before {
-  background: var(--muro) var(--trozo) / 260%;
-  filter: grayscale(1) contrast(1.15) brightness(0.62);
-}
-
-.carpeta::after {
-  background:
-    linear-gradient(to top, rgb(16 12 9 / 0.94) 12%, rgb(16 12 9 / 0.5) 58%, transparent),
-    radial-gradient(ellipse at 78% 18%, color-mix(in srgb, var(--spray) 78%, transparent), color-mix(in srgb, var(--spray) 22%, transparent) 48%, transparent 76%);
+/* Si tiene ideas, asoma un papel */
+.llena::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: 100%;
+  width: 42%;
+  height: 8px;
+  border-radius: 3px 3px 0 0;
+  background: #ece4d2;
 }
 
 .emoji {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  font-size: 30px;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+  font-size: 28px;
+  line-height: 1.2;
 }
 
 .nombre {
-  font-family: var(--font-display);
-  font-size: 29px;
-  line-height: 1.05;
-  padding-top: 5px; /* sitio para las tildes */
-  letter-spacing: 0.03em;
-  color: var(--spray);
+  margin-top: auto;
+  font: 700 19px/1.25 var(--font-body);
+  color: #f7efdc;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -114,9 +110,10 @@
 }
 
 .cuenta {
+  margin-top: 2px;
   font-size: 14px;
   font-weight: 600;
-  color: #e2d9c7;
+  color: color-mix(in srgb, var(--color) 70%, #f7efdc);
 }
 
 /* ---------- PC ---------- */
@@ -127,10 +124,10 @@
 
   .carpetas {
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 18px;
+    gap: 30px 18px;
   }
 
   .carpeta {
-    min-height: 180px;
+    min-height: 150px;
   }
 }

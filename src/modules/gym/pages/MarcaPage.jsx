@@ -10,8 +10,9 @@ import {
   RANGOS, borrarMarca, cargarEjercicios, ejercicioPorId, guardarMarca, guardarObjetivo, textoValor,
 } from '../marcas.js';
 import { claveHoy, fechaDeClave } from '../data.js';
-import BackButton from '../../../shared/BackButton.jsx';
 import Celebracion from '../components/Celebracion.jsx';
+import Escena from '../components/Escena.jsx';
+import goal from '../assets/goal.jpg';
 import SelloRango from '../components/SelloRango.jsx';
 import ui from '../../../shared/ui.module.css';
 import gym from '../gym.module.css';
@@ -58,15 +59,9 @@ export default function MarcaPage() {
   };
 
   return (
+    <>
+    <Escena foto={goal} encuadre="50% 20%" encuadrePC="50% 25%" titulo={e.nombre} subtitulo={e.zona} volver="/gym/progreso" />
     <section className={ui.page} data-pagina="ficha">
-      <header className={ui.header}>
-        <BackButton fallback="/gym/progreso" />
-        <div>
-          <h1 className={`${ui.title} ${gym.tinta} ${styles.titulo}`}>{e.nombre}</h1>
-          <p className={ui.muted}>{e.zona}</p>
-        </div>
-      </header>
-
       {/* Rango y progreso hacia el objetivo */}
       <div className={`${gym.panel} ${styles.resumen}`} style={{ '--rango': rango?.color ?? '#5a5a60' }}>
         <span className={styles.placa}>{rango?.nombre ?? '–'}</span>
@@ -148,6 +143,7 @@ export default function MarcaPage() {
         <SelloRango ejercicio={e} rango={sello.rango} record={sello.record} onCerrar={() => setSello(null)} />
       )}
     </section>
+    </>
   );
 }
 

@@ -207,12 +207,3 @@
     transform: translateY(8px);
   }
 }
-
-/* ---------- PC ---------- */
-@media (min-width: 1000px) {
-  /* La foto es vertical: más estrecha, para que se vean la cara de Senku y la fórmula */
-  .cabecera > .cabeceraImagen {
-    width: min(46%, 560px) !important;
-    object-position: center 72%;
-  }
-}

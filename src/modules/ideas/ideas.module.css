@@ -1,14 +1,15 @@
-/* Estilos comunes del apartado Ideas: el muro y el cuaderno de bocetos (Gachiakuta) */
+/* Estilos comunes del apartado Ideas: la mesa de recortes de Riyo (Gachiakuta).
+   Papel cortado con tijeras y carpetas de cartulina sobre una mesa oscura */
 
 .ideas {
   position: relative;
   min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
-  background: linear-gradient(180deg, var(--ideas-fondo) 0%, #21150d 100%);
+  background: linear-gradient(180deg, var(--ideas-fondo) 0%, #1f1617 100%);
 }
 
-/* Bajo la barra de inicio del iPhone también se ve el óxido */
+/* Bajo la barra de inicio del iPhone también se ve la mesa */
 :global(div[data-module='ideas']) {
-  background: #21150d;
+  background: #1f1617;
 }
 
 .pagina {
@@ -20,7 +21,7 @@
 
 .panel {
   composes: lamina from global;
-  background: #2a1e15;
+  background: #271e1f;
 }
 
 .boton {
@@ -43,7 +44,7 @@
 /* El desplegable no se ve blanco en el PC */
 select.campo option {
   color: #f0e8d6;
-  background: #2a1e15;
+  background: #271e1f;
 }
 
 .campo::placeholder {
@@ -51,12 +52,12 @@ select.campo option {
   opacity: 1;
 }
 
-/* Título pintado: amarillo con la pintura roja desplazada por debajo */
+/* Título en papel, con la sombra de un recorte */
 .titulo {
   font-family: var(--font-display);
   letter-spacing: 0.04em;
-  color: var(--accent);
-  text-shadow: 3px 3px 0 #a3271d, 0 2px 14px rgb(0 0 0 / 0.6);
+  color: #f7efdc;
+  text-shadow: 0 3px 0 rgb(0 0 0 / 0.55), 0 2px 14px rgb(0 0 0 / 0.6);
 }
 
 .volver {
@@ -76,8 +77,8 @@ select.campo option {
 .lista {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-top: 8px;
+  gap: 14px;
+  padding-top: 4px;
 }
 
 .vacio {
@@ -96,7 +97,7 @@ select.campo option {
   object-fit: cover;
   object-position: 50% 35%;
   border: 7px solid #ece4d2;
-  border-radius: 6px;
+  border-radius: 4px;
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.45);
 }
 

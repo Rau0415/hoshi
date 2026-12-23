@@ -1,13 +1,28 @@
-/* Hoja del cuaderno de bocetos: papel con cuadrícula suave */
+/* Hoja del cuaderno: papel con cuadrícula suave y la línea de corte arriba */
 .hoja {
   color: #1c1712;
   background:
     linear-gradient(rgb(90 70 45 / 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(90deg, rgb(90 70 45 / 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
     #ece4d2;
-  border-radius: 8px;
+  border-radius: 5px;
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.42);
-  caret-color: #a8451b;
+  caret-color: #b3261c;
+}
+
+.corte {
+  position: relative;
+  height: 30px;
+  margin: 0 16px;
+  color: #b3261c;
+  border-bottom: 1.5px dashed rgb(28 23 18 / 0.35);
+}
+
+.corte svg {
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  background: #ece4d2;
 }
 
 .hoja:focus-within {
@@ -27,7 +42,7 @@
 }
 
 .titulo {
-  padding: 18px 16px 6px;
+  padding: 16px 16px 6px;
   font: 700 22px/1.3 var(--font-body);
 }
 

@@ -4,6 +4,7 @@ import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import BotonInicio from '../shared/BotonInicio.jsx';
 import AvisoPenalizacion from '../modules/sistema/components/AvisoPenalizacion.jsx';
+import AvisoSync from './AvisoSync.jsx';
 import usePC from '../shared/usePC.js';
 import styles from './Layout.module.css';
 
@@ -36,6 +37,8 @@ export default function Layout() {
       {pc ? <Suspense fallback={null}><MenuLateral /></Suspense> : modulo && <BotonInicio />}
       {/* Ventana de penalización del Sistema: sale al abrir la app, en cualquier apartado */}
       <AvisoPenalizacion />
+      {/* "Sincronizado", cuando Hoshi Server termina bien */}
+      <AvisoSync />
     </div>
   );
 }

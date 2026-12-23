@@ -180,3 +180,17 @@ test('con el servidor apagado los cambios esperan y se suben después', async ()
   assert.equal((await gasto(pc, 'd')).importe, 3);
   assert.equal((await movil.leer('syncQueue')).length, 0);
 });
+
+test('"Sincronizado" avisa si llega algo o si se pide, no en cada pasada automática', async () => {
+  await sync(movil, pc, movil);
+  await Promise.all([movil.avisos(), pc.avisos()]);
+  await movil.anadir('gastos', { importe: 9, categoria: 'comida', fecha: '2026-12-22', nota: 'aviso', createdAt: 1 });
+  await sync(movil);
+  assert.deepEqual(await movil.avisos(), []); // subir lo propio, en silencio
+  await sync(pc);
+  assert.deepEqual(await pc.avisos(), [{ recibidos: 1, enviados: 0 }]);
+  await sync(pc);
+  assert.deepEqual(await pc.avisos(), []);
+  await pc.sincronizarAhora(); // con el botón, siempre
+  assert.deepEqual(await pc.avisos(), [{ recibidos: 0, enviados: 0 }]);
+});

@@ -1,0 +1,67 @@
+/* Escena: más baja que la cabecera principal, para llegar antes al contenido */
+.escena {
+  position: relative;
+  /* Sube por debajo del notch: la foto ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(50vw, 30vh) + var(--safe-top));
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+}
+
+.imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Menos color, para que casen con la tinta y el carmesí del apartado */
+  filter: saturate(0.75) contrast(1.08);
+}
+
+.fundido {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(13 13 15 / 0.35), transparent 30%, transparent 45%, rgb(13 13 15 / 0.7) 78%, var(--color-bg) 100%);
+}
+
+.volver {
+  position: absolute;
+  top: calc(var(--safe-top) + 8px);
+  left: 12px;
+}
+
+.volver button {
+  color: var(--paper);
+  background: rgb(10 10 10 / 0.6);
+}
+
+.contenido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+}
+
+.titulo {
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* "miércoles 23" → "Miércoles 23" */
+.titulo::first-letter {
+  text-transform: uppercase;
+}
+
+.subtitulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--paper);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.9);
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .volver {
+    top: 18px;
+    left: var(--borde-pc);
+  }
+}
