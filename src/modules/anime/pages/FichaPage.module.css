@@ -108,6 +108,27 @@
   gap: 12px;
 }
 
+/* ¿Los acabas de ver? (al marcar Terminado o Al día de golpe) */
+.pregunta {
+  font-weight: 600;
+}
+
+.preguntaDetalle {
+  margin-top: -8px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.respuestas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.respuestas button {
+  flex: 1 1 140px;
+}
+
 .progresoFila {
   display: flex;
   align-items: center;

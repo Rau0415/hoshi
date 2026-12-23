@@ -11,6 +11,7 @@ import {
   cambiarEstado,
   cambiarProgreso,
   cargarAnime,
+  contarVistosHoy,
   episodiosEmitidos,
   guardarNota,
 } from '../data.js';
@@ -33,6 +34,10 @@ export default function FichaPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [a?.id]);
 
+  // Episodios saltados al marcar Terminado o Al día: se pregunta si cuentan en el resumen semanal
+  const [saltados, setSaltados] = useState(0);
+  useEffect(() => setSaltados(0), [id]);
+
   if (a === undefined) return null;
   if (a === null) {
     return (
@@ -49,6 +54,11 @@ export default function FichaPage() {
   const escribirNota = (e) => {
     setNota(e.target.value);
     guardarNota(a.id, e.target.value);
+  };
+
+  const responder = (vistosAhora) => {
+    if (vistosAhora) contarVistosHoy(a.id, saltados);
+    setSaltados(0);
   };
 
   const borrar = async () => {
@@ -88,19 +98,35 @@ export default function FichaPage() {
               role="radio"
               aria-checked={a.estado === e.id}
               className={`${styles.estado} ${a.estado === e.id ? styles.estadoActivo : ''}`}
-              onClick={() => cambiarEstado(a.id, e.id)}
+              onClick={async () => setSaltados(await cambiarEstado(a.id, e.id))}
             >
               {e.nombre}
             </button>
           ))}
         </div>
 
+        {saltados > 0 && (
+          <section className={`${anime.vidrio} ${styles.bloque}`} role="status">
+            <p className={styles.pregunta}>
+              {saltados === 1 ? 'Has sumado 1 episodio. ¿Lo acabas de ver?' : `Has sumado ${saltados} episodios. ¿Los acabas de ver?`}
+            </p>
+            <p className={styles.preguntaDetalle}>Si dices que sí, cuentan hoy en el resumen semanal.</p>
+            <div className={styles.respuestas}>
+              <button className={anime.botonVidrio} onClick={() => responder(false)}>No, hace tiempo</button>
+              <button className={anime.boton} onClick={() => responder(true)}>Sí, contarlos</button>
+            </div>
+          </section>
+        )}
+
         {/* Progreso */}
         <section className={`${anime.vidrio} ${styles.bloque}`}>
           <div className={styles.progresoFila}>
             <button
               className={anime.botonVidrio}
-              onClick={() => cambiarProgreso(a.id, a.progreso - 1)}
+              onClick={() => {
+                setSaltados(0);
+                cambiarProgreso(a.id, a.progreso - 1);
+              }}
               disabled={a.progreso === 0}
               aria-label="Restar un episodio"
             >

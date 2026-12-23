@@ -38,9 +38,15 @@ Una app personal con varios apartados (Gym, y más adelante otros como Economía
 | Fechas | **date-fns** (locale `es`) | Calendario y formatos |
 | Estilos | **CSS con variables** (CSS Modules por componente) | Control total del tema, sin dependencias extra |
 | Fuentes | **@fontsource** (auto-alojadas): Bebas Neue 400 e Inter 400, 600 y 700 | Que funcionen sin conexión |
-| Despliegue | **GitHub Pages** mediante **GitHub Actions** | Gratis; se publica solo al hacer push |
+| Despliegue | **GitHub Pages** mediante **GitHub Actions** | Gratis; se publica solo al hacer push, si pasan las pruebas |
+| Pruebas | **node:test** (incluido en Node) + `fake-indexeddb` (solo desarrollo) | Comprueban las cuentas y la sincronización |
 
 - **Carga diferida**: cada apartado se carga con `lazy()` en `App.jsx` (con `Suspense` en `Layout.jsx`), para que la app arranque descargando solo lo necesario.
+
+### Pruebas automáticas (2026-12-23)
+- **`npm test`** (carpeta `tests/`, unos 6 segundos) ejecuta el código real con una base de datos en memoria: `sistema.test.js` (XP, niveles, rachas, penalización, logros), `apartados.test.js` (Gym, cobros, Anime, resumen semanal) y `sync.test.js` (Hoshi Server de verdad, en otro puerto y con datos temporales, y dos dispositivos simulados). **Nunca toca los datos del usuario.** Necesita `npm install` también en `server/`.
+- GitHub Actions las pasa antes de publicar: **si falla una, no se publica** y la web se queda como estaba.
+- Al cambiar una regla (XP, rachas, cobros, sincronización), actualizar su prueba; los números esperados salen de este documento.
 
 ## 4. Requisitos generales
 
@@ -219,6 +225,7 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
   - **Estados**: Viendo, **Al día** (vista hasta lo emitido, esperando capítulos), Pendiente, Terminado, Abandonado (filtro por estado).
   - **Una ficha por serie**, enlazada a su temporada más reciente (aunque aún no se haya estrenado), para que el próximo episodio y Crunchyroll apunten a lo último.
   - Botón **"+1 episodio"** para avanzar el progreso; al llegar al último de una serie finalizada pasa a Terminado, y al alcanzar lo emitido de una en emisión pasa a Al día.
+  - Al marcar **Terminado** o **Al día** de golpe, el progreso salta y la ficha pregunta si los episodios **se acaban de ver**: solo con un sí cuentan hoy en el resumen semanal (`contarVistosHoy`).
   - Las series Al día con un episodio nuevo emitido salen arriba en **"Episodios por ver"**.
   - **Temporada nueva automática**: al actualizar desde AniList, si una serie Terminada o Al día tiene vista entera su temporada (ya emitida) y aparece la siguiente (relación `SEQUEL`, solo formatos de serie; si en medio hay una película o especial se salta), la ficha pasa a esa temporada con progreso 0: **Al día** si está anunciada o en emisión, **Pendiente** si ya terminó de emitirse aunque sea de hace años (p. ej. Naruto → Shippuden; decisión del usuario). Se conservan título, nota y enlace de Crunchyroll si la nueva no lo trae.
   - Nota opcional por anime.

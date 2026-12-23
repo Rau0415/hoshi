@@ -171,7 +171,8 @@ export async function cargarMes(mes) {
   const movimientos = [...gastos, ...cobrosDelMes(suscripciones, mes, hasta)].sort(
     (a, b) => b.fecha.localeCompare(a.fecha) || (b.createdAt ?? 0) - (a.createdAt ?? 0)
   );
-  const total = movimientos.reduce((s, g) => s + g.importe, 0);
+  // A céntimos: al sumar decimales queda un resto minúsculo que ya superaría un presupuesto justo
+  const total = Math.round(movimientos.reduce((s, g) => s + g.importe, 0) * 100) / 100;
 
   // Reparto por categoría, de mayor a menor
   const porCategoria = new Map();

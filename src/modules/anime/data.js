@@ -69,13 +69,28 @@ export async function anadirAnime(media, estado = 'pendiente') {
   return id;
 }
 
+/** Devuelve cuántos episodios ha saltado el progreso, para preguntar si se acaban de ver. */
 export async function cambiarEstado(id, estado) {
   const a = await db.animes.get(id);
   const cambios = { estado, updatedAt: Date.now() };
   // Al marcar Terminado o Al día, el progreso salta a lo emitido
   if (estado === 'terminado' || estado === 'aldia') cambios.progreso = Math.max(a.progreso, episodiosEmitidos(a));
   await db.animes.update(id, cambios);
+  return Math.max(0, (cambios.progreso ?? a.progreso) - a.progreso);
 }
+
+// Episodios vistos cada día ({ 'YYYY-MM-DD': n }), para el resumen semanal
+function sumarVistos(a, n) {
+  const hoy = format(new Date(), 'yyyy-MM-dd');
+  return { ...a.vistos, [hoy]: Math.max(0, (a.vistos?.[hoy] ?? 0) + n) };
+}
+
+/** Cuenta como vistos hoy los episodios que se marcaron de golpe al cambiar el estado. */
+export const contarVistosHoy = (id, n) =>
+  db.transaction('rw', db.animes, async () => {
+    const a = await db.animes.get(id);
+    if (a) await db.animes.update(id, { vistos: sumarVistos(a, n) });
+  });
 
 /**
  * Cambia el progreso y ajusta el estado solo cuando tiene sentido:
@@ -95,10 +110,7 @@ export async function cambiarProgreso(id, nuevo) {
     else if (a.emision !== 'FINISHED' && progreso >= emitidos && emitidos > 0) estado = 'aldia';
     else if (progreso > 0) estado = 'viendo';
   }
-  // Episodios vistos cada día ({ 'YYYY-MM-DD': n }), para el resumen semanal
-  const hoy = format(new Date(), 'yyyy-MM-dd');
-  const vistos = { ...a.vistos, [hoy]: Math.max(0, (a.vistos?.[hoy] ?? 0) + progreso - a.progreso) };
-  await db.animes.update(id, { progreso, estado, vistos, updatedAt: Date.now() });
+  await db.animes.update(id, { progreso, estado, vistos: sumarVistos(a, progreso - a.progreso), updatedAt: Date.now() });
   return estado;
 }
 
