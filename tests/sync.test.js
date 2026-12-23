@@ -73,7 +73,9 @@ let pc;
 async function sync(...lista) {
   for (const d of lista) assert.deepEqual(await d.sincronizar(), [true, 'conectado']);
 }
-const pausa = () => new Promise((ok) => setTimeout(ok, 30)); // para que un cambio sea claramente posterior
+// Para que un cambio sea claramente posterior: el servidor calcula cuándo se hizo con lo que tarda
+// en llegar, y con menos margen (eran 30 ms) la prueba fallaba si el equipo de GitHub iba lento
+const pausa = () => new Promise((ok) => setTimeout(ok, 400));
 const gasto = async (d, nota) => (await d.leer('gastos')).find((g) => g.nota === nota);
 
 before(async () => {
