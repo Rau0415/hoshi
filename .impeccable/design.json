@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T00:39:55.874Z",
+  "title": "Design System: Hoshi",
+  "extensions": {
+    "colorMeta": {
+      "noche": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "canonical": "#0d0d0f",
+        "tonalRamp": [
+          "oklch(15% 0.002 286)",
+          "oklch(27% 0.003 286)",
+          "oklch(38% 0.004 286)",
+          "oklch(50% 0.004 286)",
+          "oklch(61% 0.004 286)",
+          "oklch(73% 0.004 286)",
+          "oklch(84% 0.002 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbón",
+        "canonical": "#18181b",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(27% 0.004 286)",
+          "oklch(38% 0.006 286)",
+          "oklch(50% 0.006 286)",
+          "oklch(61% 0.006 286)",
+          "oklch(73% 0.005 286)",
+          "oklch(84% 0.003 286)",
+          "oklch(95% 0.001 286)"
+        ]
+      },
+      "carbon-alto": {
+        "role": "neutral",
+        "displayName": "Carbón alto",
+        "canonical": "#232327",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.006 286)",
+          "oklch(38% 0.007 286)",
+          "oklch(50% 0.007 286)",
+          "oklch(61% 0.007 286)",
+          "oklch(73% 0.006 286)",
+          "oklch(84% 0.004 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "filete": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#2e2e33",
+        "tonalRamp": [
+          "oklch(15% 0.004 286)",
+          "oklch(27% 0.007 286)",
+          "oklch(38% 0.008 286)",
+          "oklch(50% 0.009 286)",
+          "oklch(61% 0.009 286)",
+          "oklch(73% 0.008 286)",
+          "oklch(84% 0.005 286)",
+          "oklch(95% 0.002 286)"
+        ]
+      },
+      "crema": {
+        "role": "neutral",
+        "displayName": "Crema",
+        "canonical": "#efe6d2",
+        "tonalRamp": [
+          "oklch(15% 0.014 87)",
+          "oklch(27% 0.021 87)",
+          "oklch(38% 0.027 87)",
+          "oklch(50% 0.028 87)",
+          "oklch(61% 0.028 87)",
+          "oklch(73% 0.024 87)",
+          "oklch(84% 0.016 87)",
+          "oklch(95% 0.007 87)"
+        ]
+      },
+      "crema-apagado": {
+        "role": "neutral",
+        "displayName": "Crema apagado",
+        "canonical": "#9a9387",
+        "tonalRamp": [
+          "oklch(15% 0.010 81)",
+          "oklch(27% 0.014 81)",
+          "oklch(38% 0.018 81)",
+          "oklch(50% 0.019 81)",
+          "oklch(61% 0.019 81)",
+          "oklch(73% 0.016 81)",
+          "oklch(84% 0.011 81)",
+          "oklch(95% 0.005 81)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(50% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(73% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "estrella": {
+        "role": "secondary",
+        "displayName": "Dorado de estrella",
+        "canonical": "#ffe27a",
+        "tonalRamp": [
+          "oklch(15% 0.064 94)",
+          "oklch(27% 0.096 94)",
+          "oklch(38% 0.122 94)",
+          "oklch(50% 0.128 94)",
+          "oklch(61% 0.128 94)",
+          "oklch(73% 0.109 94)",
+          "oklch(84% 0.070 94)",
+          "oklch(95% 0.032 94)"
+        ]
+      },
+      "estrella-viva": {
+        "role": "secondary",
+        "displayName": "Dorado vivo",
+        "canonical": "#ffd84a",
+        "tonalRamp": [
+          "oklch(15% 0.079 93)",
+          "oklch(27% 0.119 93)",
+          "oklch(38% 0.151 93)",
+          "oklch(50% 0.159 93)",
+          "oklch(61% 0.159 93)",
+          "oklch(73% 0.135 93)",
+          "oklch(84% 0.087 93)",
+          "oklch(95% 0.040 93)"
+        ]
+      },
+      "gym": {
+        "role": "primary",
+        "displayName": "Rojo de tinta",
+        "canonical": "#a3181f",
+        "tonalRamp": [
+          "oklch(15% 0.086 25)",
+          "oklch(27% 0.129 25)",
+          "oklch(38% 0.164 25)",
+          "oklch(50% 0.172 25)",
+          "oklch(61% 0.172 25)",
+          "oklch(73% 0.146 25)",
+          "oklch(84% 0.095 25)",
+          "oklch(95% 0.043 25)"
+        ]
+      },
+      "gym-carmesi": {
+        "role": "primary",
+        "displayName": "Carmesí",
+        "canonical": "#c21f27",
+        "tonalRamp": [
+          "oklch(15% 0.098 25)",
+          "oklch(27% 0.147 25)",
+          "oklch(38% 0.186 25)",
+          "oklch(50% 0.196 25)",
+          "oklch(61% 0.196 25)",
+          "oklch(73% 0.166 25)",
+          "oklch(84% 0.108 25)",
+          "oklch(95% 0.049 25)"
+        ]
+      },
+      "anime": {
+        "role": "primary",
+        "displayName": "Azul cielo",
+        "canonical": "#8ec5ff",
+        "tonalRamp": [
+          "oklch(15% 0.050 250)",
+          "oklch(27% 0.075 250)",
+          "oklch(38% 0.096 250)",
+          "oklch(50% 0.101 250)",
+          "oklch(61% 0.101 250)",
+          "oklch(73% 0.086 250)",
+          "oklch(84% 0.055 250)",
+          "oklch(95% 0.025 250)"
+        ]
+      },
+      "anime-lavanda": {
+        "role": "secondary",
+        "displayName": "Lavanda",
+        "canonical": "#b9a7ff",
+        "tonalRamp": [
+          "oklch(15% 0.062 293)",
+          "oklch(27% 0.093 293)",
+          "oklch(38% 0.118 293)",
+          "oklch(50% 0.125 293)",
+          "oklch(61% 0.125 293)",
+          "oklch(73% 0.106 293)",
+          "oklch(84% 0.069 293)",
+          "oklch(95% 0.031 293)"
+        ]
+      },
+      "anime-noche": {
+        "role": "neutral",
+        "displayName": "Anime · noche",
+        "canonical": "#070b1c",
+        "tonalRamp": [
+          "oklch(15% 0.018 271)",
+          "oklch(27% 0.028 271)",
+          "oklch(38% 0.035 271)",
+          "oklch(50% 0.037 271)",
+          "oklch(61% 0.037 271)",
+          "oklch(73% 0.031 271)",
+          "oklch(84% 0.020 271)",
+          "oklch(95% 0.009 271)"
+        ]
+      },
+      "sistema": {
+        "role": "primary",
+        "displayName": "Azul eléctrico",
+        "canonical": "#4fb3ff",
+        "tonalRamp": [
+          "oklch(15% 0.072 245)",
+          "oklch(27% 0.108 245)",
+          "oklch(38% 0.137 245)",
+          "oklch(50% 0.144 245)",
+          "oklch(61% 0.144 245)",
+          "oklch(73% 0.123 245)",
+          "oklch(84% 0.079 245)",
+          "oklch(95% 0.036 245)"
+        ]
+      },
+      "sistema-cian": {
+        "role": "secondary",
+        "displayName": "Cian del Sistema",
+        "canonical": "#a8e6ff",
+        "tonalRamp": [
+          "oklch(15% 0.036 225)",
+          "oklch(27% 0.054 225)",
+          "oklch(38% 0.068 225)",
+          "oklch(50% 0.071 225)",
+          "oklch(61% 0.071 225)",
+          "oklch(73% 0.061 225)",
+          "oklch(84% 0.039 225)",
+          "oklch(95% 0.018 225)"
+        ]
+      },
+      "sistema-fondo": {
+        "role": "neutral",
+        "displayName": "Sistema · fondo",
+        "canonical": "#03070f",
+        "tonalRamp": [
+          "oklch(15% 0.011 256)",
+          "oklch(27% 0.016 256)",
+          "oklch(38% 0.020 256)",
+          "oklch(50% 0.021 256)",
+          "oklch(61% 0.021 256)",
+          "oklch(73% 0.018 256)",
+          "oklch(84% 0.012 256)",
+          "oklch(95% 0.005 256)"
+        ]
+      },
+      "sistema-rojo": {
+        "role": "secondary",
+        "displayName": "Rojo de penalización",
+        "canonical": "#ff3b4e",
+        "tonalRamp": [
+          "oklch(15% 0.115 22)",
+          "oklch(27% 0.172 22)",
+          "oklch(38% 0.218 22)",
+          "oklch(50% 0.229 22)",
+          "oklch(61% 0.229 22)",
+          "oklch(73% 0.195 22)",
+          "oklch(84% 0.126 22)",
+          "oklch(95% 0.057 22)"
+        ]
+      },
+      "links": {
+        "role": "primary",
+        "displayName": "Verde de Gon",
+        "canonical": "#5cc46f",
+        "tonalRamp": [
+          "oklch(15% 0.077 148)",
+          "oklch(27% 0.116 148)",
+          "oklch(38% 0.147 148)",
+          "oklch(50% 0.155 148)",
+          "oklch(61% 0.155 148)",
+          "oklch(73% 0.132 148)",
+          "oklch(84% 0.085 148)",
+          "oklch(95% 0.039 148)"
+        ]
+      },
+      "links-bosque": {
+        "role": "neutral",
+        "displayName": "Links · bosque",
+        "canonical": "#13301d",
+        "tonalRamp": [
+          "oklch(15% 0.025 153)",
+          "oklch(27% 0.037 153)",
+          "oklch(38% 0.047 153)",
+          "oklch(50% 0.050 153)",
+          "oklch(61% 0.050 153)",
+          "oklch(73% 0.042 153)",
+          "oklch(84% 0.027 153)",
+          "oklch(95% 0.012 153)"
+        ]
+      },
+      "links-papel": {
+        "role": "neutral",
+        "displayName": "Links · papel",
+        "canonical": "#f1ecdc",
+        "tonalRamp": [
+          "oklch(15% 0.011 93)",
+          "oklch(27% 0.016 93)",
+          "oklch(38% 0.021 93)",
+          "oklch(50% 0.022 93)",
+          "oklch(61% 0.022 93)",
+          "oklch(73% 0.019 93)",
+          "oklch(84% 0.012 93)",
+          "oklch(95% 0.005 93)"
+        ]
+      },
+      "musica": {
+        "role": "primary",
+        "displayName": "Verde de Reze",
+        "canonical": "#9be36d",
+        "tonalRamp": [
+          "oklch(15% 0.084 135)",
+          "oklch(27% 0.126 135)",
+          "oklch(38% 0.159 135)",
+          "oklch(50% 0.168 135)",
+          "oklch(61% 0.168 135)",
+          "oklch(73% 0.143 135)",
+          "oklch(84% 0.092 135)",
+          "oklch(95% 0.042 135)"
+        ]
+      },
+      "musica-fondo": {
+        "role": "neutral",
+        "displayName": "Musica · fondo",
+        "canonical": "#120b1c",
+        "tonalRamp": [
+          "oklch(15% 0.018 302)",
+          "oklch(27% 0.027 302)",
+          "oklch(38% 0.034 302)",
+          "oklch(50% 0.036 302)",
+          "oklch(61% 0.036 302)",
+          "oklch(73% 0.030 302)",
+          "oklch(84% 0.020 302)",
+          "oklch(95% 0.009 302)"
+        ]
+      },
+      "economia": {
+        "role": "primary",
+        "displayName": "Azul Rimuru",
+        "canonical": "#5ec8f0",
+        "tonalRamp": [
+          "oklch(15% 0.056 226)",
+          "oklch(27% 0.084 226)",
+          "oklch(38% 0.107 226)",
+          "oklch(50% 0.113 226)",
+          "oklch(61% 0.113 226)",
+          "oklch(73% 0.096 226)",
+          "oklch(84% 0.062 226)",
+          "oklch(95% 0.028 226)"
+        ]
+      },
+      "economia-oro": {
+        "role": "secondary",
+        "displayName": "Oro de moneda",
+        "canonical": "#f2c14e",
+        "tonalRamp": [
+          "oklch(15% 0.070 85)",
+          "oklch(27% 0.106 85)",
+          "oklch(38% 0.134 85)",
+          "oklch(50% 0.141 85)",
+          "oklch(61% 0.141 85)",
+          "oklch(73% 0.120 85)",
+          "oklch(84% 0.078 85)",
+          "oklch(95% 0.035 85)"
+        ]
+      },
+      "economia-fondo": {
+        "role": "neutral",
+        "displayName": "Economia · fondo",
+        "canonical": "#0d2230",
+        "tonalRamp": [
+          "oklch(15% 0.019 240)",
+          "oklch(27% 0.029 240)",
+          "oklch(38% 0.036 240)",
+          "oklch(50% 0.038 240)",
+          "oklch(61% 0.038 240)",
+          "oklch(73% 0.032 240)",
+          "oklch(84% 0.021 240)",
+          "oklch(95% 0.010 240)"
+        ]
+      },
+      "calendario": {
+        "role": "primary",
+        "displayName": "Verde salvia",
+        "canonical": "#a8d5ba",
+        "tonalRamp": [
+          "oklch(15% 0.030 158)",
+          "oklch(27% 0.045 158)",
+          "oklch(38% 0.057 158)",
+          "oklch(50% 0.060 158)",
+          "oklch(61% 0.060 158)",
+          "oklch(73% 0.051 158)",
+          "oklch(84% 0.033 158)",
+          "oklch(95% 0.015 158)"
+        ]
+      },
+      "calendario-oro": {
+        "role": "secondary",
+        "displayName": "Oro viejo",
+        "canonical": "#e8c77a",
+        "tonalRamp": [
+          "oklch(15% 0.052 87)",
+          "oklch(27% 0.077 87)",
+          "oklch(38% 0.098 87)",
+          "oklch(50% 0.103 87)",
+          "oklch(61% 0.103 87)",
+          "oklch(73% 0.088 87)",
+          "oklch(84% 0.057 87)",
+          "oklch(95% 0.026 87)"
+        ]
+      },
+      "calendario-fondo": {
+        "role": "neutral",
+        "displayName": "Calendario · fondo",
+        "canonical": "#13231c",
+        "tonalRamp": [
+          "oklch(15% 0.013 165)",
+          "oklch(27% 0.019 165)",
+          "oklch(38% 0.024 165)",
+          "oklch(50% 0.026 165)",
+          "oklch(61% 0.026 165)",
+          "oklch(73% 0.022 165)",
+          "oklch(84% 0.014 165)",
+          "oklch(95% 0.006 165)"
+        ]
+      },
+      "ajustes": {
+        "role": "primary",
+        "displayName": "Lima de la petrificación",
+        "canonical": "#b6e35a",
+        "tonalRamp": [
+          "oklch(15% 0.086 125)",
+          "oklch(27% 0.128 125)",
+          "oklch(38% 0.163 125)",
+          "oklch(50% 0.171 125)",
+          "oklch(61% 0.171 125)",
+          "oklch(73% 0.145 125)",
+          "oklch(84% 0.094 125)",
+          "oklch(95% 0.043 125)"
+        ]
+      },
+      "ajustes-pizarra": {
+        "role": "neutral",
+        "displayName": "Ajustes · pizarra",
+        "canonical": "#161b18",
+        "tonalRamp": [
+          "oklch(15% 0.005 159)",
+          "oklch(27% 0.007 159)",
+          "oklch(38% 0.009 159)",
+          "oklch(50% 0.010 159)",
+          "oklch(61% 0.010 159)",
+          "oklch(73% 0.008 159)",
+          "oklch(84% 0.005 159)",
+          "oklch(95% 0.002 159)"
+        ]
+      },
+      "ajustes-tiza": {
+        "role": "neutral",
+        "displayName": "Ajustes · tiza",
+        "canonical": "#eef0e8",
+        "tonalRamp": [
+          "oklch(15% 0.005 118)",
+          "oklch(27% 0.008 118)",
+          "oklch(38% 0.010 118)",
+          "oklch(50% 0.011 118)",
+          "oklch(61% 0.011 118)",
+          "oklch(73% 0.009 118)",
+          "oklch(84% 0.006 118)",
+          "oklch(95% 0.003 118)"
+        ]
+      },
+      "rango-e": {
+        "role": "tertiary",
+        "displayName": "Rango · e",
+        "canonical": "#b7c3d0",
+        "tonalRamp": [
+          "oklch(15% 0.011 250)",
+          "oklch(27% 0.017 250)",
+          "oklch(38% 0.021 250)",
+          "oklch(50% 0.023 250)",
+          "oklch(61% 0.023 250)",
+          "oklch(73% 0.019 250)",
+          "oklch(84% 0.012 250)",
+          "oklch(95% 0.006 250)"
+        ]
+      },
+      "rango-d": {
+        "role": "tertiary",
+        "displayName": "Rango · d",
+        "canonical": "#7fe0a0",
+        "tonalRamp": [
+          "oklch(15% 0.065 154)",
+          "oklch(27% 0.097 154)",
+          "oklch(38% 0.123 154)",
+          "oklch(50% 0.130 154)",
+          "oklch(61% 0.130 154)",
+          "oklch(73% 0.110 154)",
+          "oklch(84% 0.071 154)",
+          "oklch(95% 0.032 154)"
+        ]
+      },
+      "rango-c": {
+        "role": "tertiary",
+        "displayName": "Rango · c",
+        "canonical": "#7fd0ff",
+        "tonalRamp": [
+          "oklch(15% 0.052 235)",
+          "oklch(27% 0.078 235)",
+          "oklch(38% 0.098 235)",
+          "oklch(50% 0.103 235)",
+          "oklch(61% 0.103 235)",
+          "oklch(73% 0.088 235)",
+          "oklch(84% 0.057 235)",
+          "oklch(95% 0.026 235)"
+        ]
+      },
+      "rango-b": {
+        "role": "tertiary",
+        "displayName": "Rango · b",
+        "canonical": "#b59bff",
+        "tonalRamp": [
+          "oklch(15% 0.071 295)",
+          "oklch(27% 0.107 295)",
+          "oklch(38% 0.135 295)",
+          "oklch(50% 0.143 295)",
+          "oklch(61% 0.143 295)",
+          "oklch(73% 0.121 295)",
+          "oklch(84% 0.078 295)",
+          "oklch(95% 0.036 295)"
+        ]
+      },
+      "rango-a": {
+        "role": "tertiary",
+        "displayName": "Rango · a",
+        "canonical": "#ff8a8a",
+        "tonalRamp": [
+          "oklch(15% 0.071 21)",
+          "oklch(27% 0.107 21)",
+          "oklch(38% 0.135 21)",
+          "oklch(50% 0.142 21)",
+          "oklch(61% 0.142 21)",
+          "oklch(73% 0.121 21)",
+          "oklch(84% 0.078 21)",
+          "oklch(95% 0.036 21)"
+        ]
+      },
+      "rango-s": {
+        "role": "tertiary",
+        "displayName": "Rango · s",
+        "canonical": "#ffd66b",
+        "tonalRamp": [
+          "oklch(15% 0.067 89)",
+          "oklch(27% 0.100 89)",
+          "oklch(38% 0.127 89)",
+          "oklch(50% 0.133 89)",
+          "oklch(61% 0.133 89)",
+          "oklch(73% 0.113 89)",
+          "oklch(84% 0.073 89)",
+          "oklch(95% 0.033 89)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nombre del apartado sobre la foto de cabecera."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de pantallas interiores y cifras protagonistas."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subtítulos, nombres de tarjeta y botones de Gym."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto y campos."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Datos de lista, notas y texto secundario."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de panel en mayúsculas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tinta",
+        "value": "4px 4px 0 #0a0a0a",
+        "purpose": "Viñetas de Gym."
+      },
+      {
+        "name": "cristal",
+        "value": "0 10px 30px rgb(0 0 0 / 0.35)",
+        "purpose": "Paneles de Anime."
+      },
+      {
+        "name": "luz-de-ventana",
+        "value": "0 0 14px rgb(60 160 255 / 0.35), inset 0 0 22px rgb(60 160 255 / 0.12)",
+        "purpose": "Ventanas del Sistema."
+      },
+      {
+        "name": "canto",
+        "value": "0 3px 0 #2a7fa3",
+        "purpose": "Botones de Economía; Links y Calendario con su tono."
+      },
+      {
+        "name": "halo",
+        "value": "0 0 18px rgb(142 197 255 / 0.35)",
+        "purpose": "Botón de Anime; Música y Ajustes con su acento."
+      },
+      {
+        "name": "tarjeta-inicio",
+        "value": "0 6px 18px #0008",
+        "purpose": "Tarjetas de Inicio."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-fast",
+        "value": "150ms ease",
+        "purpose": "Toques y estados."
+      },
+      {
+        "name": "transition",
+        "value": "250ms ease",
+        "purpose": "Cambios algo más lentos."
+      },
+      {
+        "name": "entrada-tarjeta",
+        "value": "520ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Entrada de las tarjetas de Inicio."
+      },
+      {
+        "name": "desplegar",
+        "value": "420ms cubic-bezier(0.2, 0.9, 0.3, 1)",
+        "purpose": "Apertura de las ventanas del Sistema."
+      },
+      {
+        "name": "golpe",
+        "value": "cubic-bezier(0.2, 1.4, 0.4, 1)",
+        "purpose": "Celebraciones: se pasa y vuelve."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "pc",
+        "value": "1000px"
+      },
+      {
+        "name": "pc-ancho",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de Gym",
+      "kind": "button",
+      "refersTo": "button-gym",
+      "description": "Acción principal de Gym: se hunde en la página.",
+      "html": "<button class=\"ds-gym\">Entreno de hoy</button>",
+      "css": ".ds-gym{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:56px;padding:0 28px;font:400 26px 'Bebas Neue','Oswald',Impact,sans-serif;letter-spacing:.08em;color:var(--paper);background:var(--crimson);border:2px solid var(--ink);border-radius:3px;box-shadow:4px 4px 0 var(--paper);} .ds-gym:hover{filter:brightness(1.15);} .ds-gym:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-gym:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--paper);}"
+    },
+    {
+      "name": "Botón de Anime",
+      "kind": "button",
+      "refersTo": "button-anime",
+      "description": "Acción principal de Anime: pastilla de cielo a lavanda.",
+      "html": "<button class=\"ds-anime\">+1 episodio</button>",
+      "css": ".ds-anime{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:44px;padding:0 18px;border-radius:999px;color:#0a1030;background:linear-gradient(90deg,var(--accent-anime),var(--anime-lavanda));box-shadow:0 0 18px rgb(142 197 255 / .35);} .ds-anime:hover{filter:brightness(1.15);} .ds-anime:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-anime:active{transform:scale(.96);}"
+    },
+    {
+      "name": "Botón de Economía",
+      "kind": "button",
+      "refersTo": "button-economia",
+      "description": "Color plano con canto; Links y Calendario usan la misma construcción.",
+      "html": "<button class=\"ds-eco\">Apuntar gasto</button>",
+      "css": ".ds-eco{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 18px;font-weight:700;color:#062030;background:var(--accent-economia);border-radius:14px;box-shadow:0 3px 0 #2a7fa3;} .ds-eco:hover{filter:brightness(1.15);} .ds-eco:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-eco:active{transform:translateY(2px);box-shadow:0 1px 0 #2a7fa3;}"
+    },
+    {
+      "name": "Botón del Sistema",
+      "kind": "button",
+      "refersTo": "button-sistema",
+      "description": "Borde luminoso y mayúsculas espaciadas.",
+      "html": "<button class=\"ds-sis\">Aceptar</button>",
+      "css": ".ds-sis{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 24px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#e6f7ff;background:rgb(30 90 180 / .25);border:1px solid rgb(110 195 255 / .7);border-radius:3px;box-shadow:0 0 10px rgb(60 160 255 / .25);} .ds-sis:hover{filter:brightness(1.15);} .ds-sis:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-sis:active{transform:scale(.98);background:rgb(30 90 180 / .45);}"
+    },
+    {
+      "name": "Estrella de Inicio",
+      "kind": "nav",
+      "refersTo": "boton-inicio",
+      "description": "Vuelve a Inicio desde cualquier apartado en el iPhone.",
+      "html": "<button class=\"ds-ini\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-label=\"Inicio\"><path d=\"M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.300l1.2-6.300L3 9.600l6.300-.8z\"/></svg></button>",
+      "css": ".ds-ini{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;width:44px;height:44px;padding:0;border-radius:50%;color:var(--accent-anime);background:rgb(0 0 0 / .45);border:1px solid color-mix(in srgb,var(--accent-anime) 50%,transparent);backdrop-filter:blur(8px);} .ds-ini:hover{filter:brightness(1.15);} .ds-ini:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-ini:active{transform:scale(.9);}"
+    },
+    {
+      "name": "Campo de Economía",
+      "kind": "input",
+      "description": "Campo hundido; al enfocar, borde y anillo del acento.",
+      "html": "<input class=\"ds-campo\" aria-label=\"Importe\" placeholder=\"0,00 €\">",
+      "css": ".ds-campo{min-height:48px;padding:0 14px;font:400 17px 'Inter',system-ui,sans-serif;color:#eaf8ff;background:rgb(0 0 0 / .25);border:1px solid rgb(94 200 240 / .3);border-radius:12px;} .ds-campo:focus{outline:none;border-color:var(--accent-economia);box-shadow:0 0 0 3px rgb(94 200 240 / .2);}"
+    },
+    {
+      "name": "Placa de rango",
+      "kind": "chip",
+      "description": "Rango de la E a la S, igual en Sistema y Gym.",
+      "html": "<span class=\"ds-placa\">S</span>",
+      "css": ".ds-placa{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;font:400 20px/1 'Bebas Neue','Oswald',Impact,sans-serif;color:#ffd66b;border:1px solid currentColor;border-radius:3px;text-shadow:0 0 8px rgb(255 214 107 / .7);}"
+    },
+    {
+      "name": "Viñeta de Gym",
+      "kind": "card",
+      "description": "Panel de manga con rayado, borde crema y sombra dura.",
+      "html": "<div class=\"ds-vineta\">Días este mes</div>",
+      "css": ".ds-vineta{padding:14px;font:400 16px 'Inter',system-ui,sans-serif;color:var(--color-text);background:repeating-linear-gradient(-45deg,rgb(239 230 210 / .025) 0 1px,transparent 1px 7px),var(--color-surface);border:2px solid rgb(239 230 210 / .85);border-radius:3px;box-shadow:4px 4px 0 var(--ink);}"
+    },
+    {
+      "name": "Ventana del Sistema",
+      "kind": "card",
+      "description": "Panel azul con borde luminoso y dos esquinas marcadas.",
+      "html": "<div class=\"ds-ventana\">Misión diaria</div>",
+      "css": ".ds-ventana{position:relative;padding:16px 14px;font:600 15px 'Inter',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sistema-cian);background:linear-gradient(180deg,rgb(8 22 48 / .88),rgb(3 9 22 / .92));border:1px solid rgb(110 195 255 / .65);border-radius:3px;box-shadow:0 0 14px rgb(60 160 255 / .35),inset 0 0 22px rgb(60 160 255 / .12);} .ds-ventana::before,.ds-ventana::after{content:'';position:absolute;width:18px;height:18px;border:0 solid #d6f2ff;} .ds-ventana::before{top:-2px;left:-2px;border-width:2px 0 0 2px;} .ds-ventana::after{bottom:-2px;right:-2px;border-width:0 2px 2px 0;}"
+    },
+    {
+      "name": "Tarjeta de Inicio",
+      "kind": "custom",
+      "refersTo": "tarjeta-inicio",
+      "description": "Un apartado en el mosaico; la foto real ocupa todo el fondo.",
+      "html": "<a class=\"ds-tarjeta\" href=\"#\"><span class=\"ds-nombre\">Anime</span><span class=\"ds-dato\">2 episodios por ver</span></a>",
+      "css": ".ds-tarjeta{display:flex;flex-direction:column;justify-content:flex-end;width:190px;aspect-ratio:1/1.1;padding:12px;box-sizing:border-box;text-decoration:none;color:var(--color-text);background:linear-gradient(to bottom,transparent 35%,#000c 100%),linear-gradient(180deg,#121a3d,var(--anime-noche));border:1px solid color-mix(in srgb,var(--accent-anime) 55%,transparent);border-radius:14px;box-shadow:0 6px 18px #0008;transition:transform 150ms ease,box-shadow 150ms ease;} .ds-nombre{font:400 27px/1 'Bebas Neue','Oswald',Impact,sans-serif;letter-spacing:.04em;} .ds-dato{margin-top:3px;font:600 13px 'Inter',system-ui,sans-serif;color:color-mix(in srgb,var(--accent-anime) 65%,white);} .ds-tarjeta:hover{box-shadow:0 10px 26px #000a,0 0 22px -4px var(--accent-anime);} .ds-tarjeta:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-tarjeta:active{transform:scale(.97);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Un cielo, muchos mundos",
+    "overview": "Hoshi (星) es un cielo nocturno. Inicio es ese cielo: negro, sereno, con estrellas que parpadean y un kanji dorado en el centro. Cada apartado es una estrella a la que se entra, y dentro hay un mundo de anime completo, con su personaje, su paleta, su material y su clima.\n\nLo que cambia de un mundo a otro es el ambiente: tinta y papel en Gym, cristal en Anime, luz de interfaz en Sistema, cartas en Links, lluvia en Música, slime en Economía, grimorio en Calendario y tiza en Ajustes. Lo que no cambia es cómo se usa: una cabecera con foto y un título enorme arriba, los controles debajo, la vuelta a Inicio siempre en el mismo sitio y el mismo par de letras. Así cada apartado sorprende, pero ninguno hay que aprenderlo de nuevo.\n\nHoshi no debe parecer una app genérica (tarjetas grises iguales y un solo color), ni una app de oficina (un panel frío de tablas y formularios), ni algo recargado donde cueste leer o encontrar lo que se busca, ni algo infantil de colores chillones y pegatinas.",
+    "keyCharacteristics": [
+      "Tema oscuro siempre; cada apartado tiene su propia noche, no un negro común.",
+      "Un acento por apartado, que tiñe botones, bordes, foco y su tarjeta en Inicio.",
+      "Títulos muy grandes en Bebas Neue sobre fotos que se funden con el fondo.",
+      "Botones y paneles emparentados, con el toque de su mundo en el color, el borde y la textura (dirección; hoy cada apartado tiene los suyos).",
+      "El movimiento es ambiente en los fondos y espectáculo solo en los logros."
+    ],
+    "rules": [
+      {
+        "name": "The Una Luz Por Mundo Rule",
+        "body": "Un apartado se ilumina con su acento y, como mucho, un segundo color propio. El acento de otro apartado no entra en él.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rango Es Rango Rule",
+        "body": "Los seis colores de rango significan lo mismo en toda la app. No se usan para decorar otras cosas ni se cambian en un solo sitio.",
+        "section": "colors"
+      },
+      {
+        "name": "The Acento Legible Rule",
+        "body": "Sobre fotos o fondos muy oscuros, el texto en color de acento se aclara (`color-mix(in srgb, var(--accent) 65%, white)`), para que también se lea el rojo de Gym.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dos Voces Rule",
+        "body": "Bebas Neue y Inter, nada más. El carácter de cada mundo sale del tratamiento del título (impresión roja, brillo, trazo, tiza), no de otra fuente. Hay dos excepciones: el 星, en serif del sistema, y los números y códigos de las cartas de Greed Island, en Times.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dieciséis Rule",
+        "body": "Ningún campo de texto baja de 16px: con menos, Safari amplía la página al tocarlo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mismo Sitio Rule",
+        "body": "Cabecera, título, pestañas, contenido y vuelta a Inicio están en el mismo lugar en todos los apartados. El mundo cambia; el mapa, no.",
+        "section": "layout"
+      },
+      {
+        "name": "The Un Material Rule",
+        "body": "Un apartado no mezcla sistemas de sombra: donde hay tinta no hay cristal, y donde hay luz de ventana no hay canto.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Misma Familia Rule",
+        "body": "Decisión del usuario (2026-12-23) para futuras mejoras: todos los botones y paneles comparten una base (misma forma, mismo tamaño y misma respuesta al pulsar), y cada apartado pone su toque en el color, el borde y la textura. Los valores de esa base están por decidir con el usuario.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do construir cada apartado nuevo con un anime propio: noche, acento, material, foto de cabecera y lema.",
+      "Do acercar botones y paneles a una base común cuando se rediseñen, dejando el toque de cada apartado en el color, el borde y la textura.",
+      "Do usar `--accent` y `--on-accent` en los componentes comunes, para que cada mundo los tiña.",
+      "Do dar a todo botón 44×44px de zona táctil; si se ve más pequeño, ampliarla con un `::after` invisible.",
+      "Do comprobar cada cambio a 430×932 y por encima de 1000px; los dos importan igual.",
+      "Do apagar las animaciones de ambiente con `prefers-reduced-motion`.",
+      "Do mantener los toques en 150ms (`--transition-fast`) y las aperturas entre 200 y 500ms.",
+      "Do guardar el movimiento espectacular para los logros.",
+      "Do etiquetar en Git la versión anterior antes de rediseñar algo."
+    ],
+    "donts": [
+      "Don't convertirla en una app genérica: nada de tarjetas grises iguales con un solo color para todo.",
+      "Don't convertirla en una app de oficina: los datos se cuentan con cifras grandes, barras y tarjetas, no con tablas frías.",
+      "Don't recargarla: si un efecto dificulta leer o encontrar algo, sobra el efecto.",
+      "Don't hacerla infantil: ni colores chillones ni pegatinas.",
+      "Don't mezclar materiales de dos mundos en una misma pantalla.",
+      "Don't añadir una tercera fuente ni una barra de navegación inferior.",
+      "Don't cerrar sola una ventana de logro o aviso.",
+      "Don't estirar las fotos del móvil a todo el ancho del PC."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "c6e5219ca38d8d083990347f21afbd1c63b31558c0e9e0f5ee120340557b3a52"
+  }
+}
