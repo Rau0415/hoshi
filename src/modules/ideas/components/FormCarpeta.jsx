@@ -1,6 +1,8 @@
-// Crear una carpeta o cambiar su nombre, emoji y color
-import { useState } from 'react';
-import { COLORES, EMOJIS } from '../data.js';
+// Crear una carpeta o cambiar su nombre, dibujo, emoji y color
+import { useEffect, useRef, useState } from 'react';
+import { COLORES, DIBUJOS, EMOJIS, dibujoLibre } from '../data.js';
+import { redimensionarImagen } from '../../../shared/imagen.js';
+import Dibujo from './Dibujo.jsx';
 import ideas from '../ideas.module.css';
 import styles from './FormCarpeta.module.css';
 
@@ -8,13 +10,37 @@ export default function FormCarpeta({ carpeta, onGuardar, onCancelar, children }
   const [nombre, setNombre] = useState(carpeta?.nombre ?? '');
   const [emoji, setEmoji] = useState(carpeta?.emoji ?? EMOJIS[0]);
   const [color, setColor] = useState(carpeta?.color ?? COLORES[1].id);
+  const [dibujo, setDibujo] = useState(carpeta?.dibujo ?? null);
+  const [foto, setFoto] = useState(carpeta?.foto ?? null);
+  const [errorFoto, setErrorFoto] = useState(false);
+  const archivo = useRef(null);
+
+  // Una carpeta nueva empieza con el dibujo que menos se repite
+  useEffect(() => {
+    if (!carpeta) dibujoLibre().then((d) => setDibujo((actual) => actual ?? d));
+  }, [carpeta]);
+
+  async function elegirFoto(e) {
+    const elegida = e.target.files?.[0];
+    e.target.value = ''; // para poder elegir la misma otra vez
+    if (!elegida) return;
+    try {
+      setFoto(await redimensionarImagen(elegida, 1000, 0.82));
+      setErrorFoto(false);
+    } catch {
+      setErrorFoto(true);
+    }
+  }
 
   return (
     <form
       className={`${ideas.panel} ${styles.form}`}
       onSubmit={(e) => {
         e.preventDefault();
-        if (nombre.trim()) onGuardar({ nombre, emoji, color });
+        if (!nombre.trim()) return;
+        const cambios = { nombre, emoji, color, dibujo: dibujo ?? DIBUJOS[0] };
+        if (foto !== (carpeta?.foto ?? null)) cambios.foto = foto;
+        onGuardar(cambios);
       }}
     >
       <input
@@ -26,6 +52,35 @@ export default function FormCarpeta({ carpeta, onGuardar, onCancelar, children }
         maxLength={40}
         autoFocus={!carpeta}
       />
+
+      <div className={styles.dibujos} role="group" aria-label="Dibujo">
+        {DIBUJOS.map((d, i) => (
+          <button
+            key={d}
+            type="button"
+            aria-pressed={!foto && dibujo === d}
+            aria-label={`Dibujo ${i + 1}`}
+            className={`${styles.dibujo} ${!foto && dibujo === d ? styles.elegido : ''}`}
+            onClick={() => {
+              setDibujo(d);
+              setFoto(null);
+            }}
+          >
+            <Dibujo dibujo={d} />
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={!!foto}
+          className={`${styles.dibujo} ${styles.galeria} ${foto ? styles.elegido : ''}`}
+          onClick={() => archivo.current.click()}
+        >
+          {foto && <Dibujo foto={foto} />}
+          <span>{foto ? 'Cambiar' : 'Mi foto'}</span>
+        </button>
+      </div>
+      <input ref={archivo} type="file" accept="image/*" hidden onChange={elegirFoto} />
+      {errorFoto && <p className={styles.error} role="alert">No se ha podido leer esa imagen. Prueba con otra.</p>}
 
       <div className={styles.emojis} role="group" aria-label="Emoji">
         {EMOJIS.map((x) => (

@@ -16,32 +16,50 @@ export const COLORES = [
 ];
 export const EMOJIS = ['💡', '🎮', '⚔️', '🎨', '✍️', '🎬', '🎵', '💻', '🧳', '🏠', '🎁', '📚'];
 
+// Ilustraciones para las carpetas (las imágenes están en dibujos.js)
+export const DIBUJOS = ['riyo', 'rudo', 'paraguas', 'guante', 'ojos', 'enjin', 'tijeras', 'mirada', 'vertedero'];
+
 export const colorDe = (carpeta) => COLORES.find((c) => c.id === carpeta?.color)?.valor ?? '#ddd5c0';
 
 // ---------- Carpetas ----------
 
-/** Todas las carpetas, por orden de creación, con cuántas ideas tienen y las dos primeras por hacer. */
+// Las carpetas de antes de haber dibujos llevan uno según su puesto, igual en todos los dispositivos
+const conDibujo = (carpetas) =>
+  carpetas.map((c, i) => ({ ...c, dibujo: c.dibujo ?? DIBUJOS[i % DIBUJOS.length] }));
+
+/** Todas las carpetas, por orden de creación, con su dibujo y cuántas ideas tienen. */
 export async function cargarCarpetas() {
   const [carpetas, ideas] = await Promise.all([db.carpetas.orderBy('createdAt').toArray(), db.ideas.toArray()]);
-  const cuentas = new Map([null, ...carpetas.map((c) => c.syncId)].map((id) => [id, { pendientes: 0, hechas: 0, primeras: [] }]));
+  const cuentas = new Map([null, ...carpetas.map((c) => c.syncId)].map((id) => [id, { pendientes: 0, hechas: 0 }]));
   for (const i of ordenar(ideas)) {
     const c = cuentas.get(i.carpeta) ?? cuentas.get(null);
     c[i.hecha ? 'hechas' : 'pendientes']++;
-    if (!i.hecha && c.primeras.length < 2) c.primeras.push(i.titulo || 'Sin título');
   }
   return {
-    carpetas: carpetas.map((c) => ({ ...c, ...cuentas.get(c.syncId) })),
+    carpetas: conDibujo(carpetas).map((c) => ({ ...c, ...cuentas.get(c.syncId) })),
     sinClasificar: cuentas.get(null),
   };
 }
 
-export const cargarCarpeta = async (id) => (await db.carpetas.get(id)) ?? null;
+export const cargarCarpeta = async (id) =>
+  conDibujo(await db.carpetas.orderBy('createdAt').toArray()).find((c) => c.id === id) ?? null;
 
-export const crearCarpeta = ({ nombre, emoji, color }) =>
-  db.carpetas.add({ nombre: nombre.trim(), emoji: emoji.trim(), color, createdAt: Date.now() });
+/** El dibujo que menos se repite, para proponerlo al crear una carpeta. */
+export async function dibujoLibre() {
+  const usados = conDibujo(await db.carpetas.orderBy('createdAt').toArray()).filter((c) => !c.foto).map((c) => c.dibujo);
+  const veces = (d) => usados.filter((u) => u === d).length;
+  return DIBUJOS.reduce((mejor, d) => (veces(d) < veces(mejor) ? d : mejor));
+}
 
-export const cambiarCarpeta = (id, { nombre, emoji, color }) =>
-  db.carpetas.update(id, { nombre: nombre.trim(), emoji: emoji.trim(), color });
+// dibujo: id de DIBUJOS; foto: imagen de su galería (Blob), que manda sobre el dibujo, o null
+export const crearCarpeta = async ({ nombre, emoji, color, dibujo, foto = null }) => {
+  dibujo ??= await dibujoLibre();
+  return db.carpetas.add({ nombre: nombre.trim(), emoji: emoji.trim(), color, dibujo, foto, createdAt: Date.now() });
+};
+
+/** La foto solo se toca si viene en los cambios: así no se vuelve a subir al PC cada vez. */
+export const cambiarCarpeta = (id, { nombre, emoji, color, ...dibujo }) =>
+  db.carpetas.update(id, { nombre: nombre.trim(), emoji: emoji.trim(), color, ...dibujo });
 
 /** Borra la carpeta, pero no sus ideas: pasan a "Sin clasificar". */
 export const borrarCarpeta = (id) =>

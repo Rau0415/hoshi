@@ -36,7 +36,7 @@ export default defineConfig({
       },
       workbox: {
         // Archivos que se guardan en caché para funcionar sin conexión (incluye fuentes)
-        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,svg,woff2}'],
         // icon.png es solo la imagen de origen de los iconos (pesa mucho): no hace falta en caché
         // ni los alfabetos que Hoshi no usa (las letras .woff son solo para navegadores antiguos)
         globIgnores: ['icon.png', '**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2',

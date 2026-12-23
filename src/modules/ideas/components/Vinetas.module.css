@@ -1,0 +1,167 @@
+/* Página de manga: cada carpeta es una viñeta con borde de papel */
+.pagina {
+  --corte: 20px;  /* cuánto se inclina cada corte */
+  --hueco: 7px;   /* separación entre viñetas */
+  --borde: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fila {
+  display: contents;
+}
+
+/* El mismo recorte para el papel y para el dibujo de dentro */
+.vineta,
+.dentro {
+  clip-path: polygon(
+    0 calc(var(--ai) * var(--corte)),
+    100% calc(var(--ad) * var(--corte)),
+    100% calc(100% - var(--bd) * var(--corte)),
+    0 calc(100% - var(--bi) * var(--corte))
+  );
+}
+
+.vineta {
+  display: block;
+  height: 156px;
+  padding: var(--borde);
+  background: #f3ead8;
+  transition: background-color var(--transition-fast);
+}
+
+/* Se solapan lo que mide el corte, para que encajen */
+.vineta + .vineta,
+.fila + .fila .vineta:first-child {
+  margin-top: calc(var(--hueco) - var(--corte));
+}
+
+.dentro {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: #10141a;
+}
+
+.dibujo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sombra bajo el texto, con un punto del color de la carpeta */
+.dentro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(8 11 15 / 0.94) 6%, rgb(8 11 15 / 0.62) 38%, transparent 72%),
+    linear-gradient(to top, color-mix(in srgb, var(--color) 45%, transparent), transparent 55%);
+}
+
+.texto {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  right: 16px;
+  /* Si el corte de abajo sube por la izquierda, el texto sube con él */
+  bottom: calc(12px + var(--bi) * var(--corte) + var(--bd) * 4px);
+  display: grid;
+  gap: 3px;
+}
+
+.nombre {
+  font: 400 34px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  color: #fbf5e6;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.8);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cuenta {
+  font-size: 15px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color) 80%, #fff);
+  text-shadow: 0 1px 5px rgb(0 0 0 / 0.9);
+}
+
+.vineta:active .dibujo {
+  transform: scale(1.04);
+}
+
+/* El contorno normal quedaría cortado por la diagonal: se tiñe el papel */
+.vineta:focus-visible {
+  --borde: 6px;
+  outline: none;
+  background: var(--accent);
+}
+
+/* ---------- PC: filas de viñetas cortadas en vertical ---------- */
+@media (min-width: 1000px) {
+  .pagina {
+    --corte: 44px;
+    --hueco: 12px;
+    --borde: 5px;
+    gap: 12px;
+  }
+
+  .fila {
+    display: flex;
+  }
+
+  .vineta,
+  .dentro {
+    clip-path: polygon(
+      calc(var(--ia) * var(--corte)) 0,
+      calc(100% - var(--da) * var(--corte)) 0,
+      calc(100% - var(--db) * var(--corte)) 100%,
+      calc(var(--ib) * var(--corte)) 100%
+    );
+  }
+
+  .vineta {
+    flex: 1;
+    min-width: 0;
+    height: clamp(220px, 29vh, 300px);
+  }
+
+  .vineta + .vineta {
+    margin: 0 0 0 calc(var(--hueco) - var(--corte));
+  }
+
+  .fila + .fila .vineta:first-child {
+    margin-top: 0;
+  }
+
+  .texto {
+    left: calc(20px + var(--ib) * var(--corte) + var(--ia) * 14px);
+    right: calc(16px + var(--db) * var(--corte));
+    bottom: 18px;
+  }
+
+  .nombre {
+    font-size: 42px;
+  }
+
+  .vineta:hover {
+    background: var(--color);
+  }
+
+  .vineta:hover .dibujo {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dibujo {
+    transition: none;
+  }
+}

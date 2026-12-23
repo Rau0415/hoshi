@@ -16,7 +16,7 @@
 .fundido {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgb(22 16 17 / 0.3), transparent 25%, transparent 45%, rgb(22 16 17 / 0.65) 76%, var(--ideas-fondo) 100%);
+  background: linear-gradient(to bottom, rgb(14 17 22 / 0.3), transparent 25%, transparent 45%, rgb(14 17 22 / 0.65) 76%, var(--ideas-fondo) 100%);
 }
 
 .contenido {
@@ -55,93 +55,8 @@
   flex: none;
 }
 
-/* ---------- Carpetas: el emoji en su color y un vistazo a lo que hay dentro ---------- */
-
-.carpetas {
-  display: grid;
-  gap: 12px;
-}
-
-.carpetas:empty {
-  display: none;
-}
-
-.carpeta {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  align-content: start;
-  column-gap: 14px;
-  padding: 14px;
-  border-radius: var(--panel-radio);
-  border: 1.5px solid color-mix(in srgb, var(--color) 32%, transparent);
-  background: color-mix(in srgb, var(--color) 9%, #1f1718);
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
-}
-
-.carpeta:active {
-  transform: scale(0.985);
-}
-
-.emoji {
-  grid-row: 1 / span 2;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  font-size: 26px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--color) 26%, #1f1718);
-}
-
-.nombre {
-  align-self: end;
-  font: 700 18px/1.25 var(--font-body);
-  color: #f7efdc;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.cuenta {
-  font-size: 14px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--color) 75%, #f7efdc);
-}
-
-.vistazo {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: 5px;
-  margin-top: 12px;
-  padding-top: 11px;
-  font-size: 14.5px;
-  line-height: 1.35;
-  color: var(--opcion-letra);
-  border-top: 1px solid color-mix(in srgb, var(--color) 20%, transparent);
-}
-
-.vistazo span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 /* ---------- PC ---------- */
 @media (min-width: 1000px) {
-  /* auto-fit: si hay pocas, se reparten todo el ancho y no queda un hueco */
-  .carpetas {
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 18px;
-  }
-
-  .carpeta {
-    padding: 18px;
-  }
-
-  .carpeta:hover {
-    border-color: color-mix(in srgb, var(--color) 70%, transparent);
-  }
-
   .barra button {
     min-width: 200px;
   }

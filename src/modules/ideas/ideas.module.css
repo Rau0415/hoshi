@@ -1,15 +1,15 @@
-/* Estilos comunes del apartado Ideas (Gachiakuta): fondo oscuro rojizo y el amarillo de los
+/* Estilos comunes del apartado Ideas (Gachiakuta): fondo carbón azulado y el amarillo de los
    ojos de Riyo; el color de cada carpeta acompaña a sus ideas */
 
 .ideas {
   position: relative;
   min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
-  background: linear-gradient(180deg, var(--ideas-fondo) 0%, #1f1617 100%);
+  background: linear-gradient(180deg, var(--ideas-fondo) 0%, #141a22 100%);
 }
 
-/* Bajo la barra de inicio del iPhone también se ve la mesa */
+/* Bajo la barra de inicio del iPhone también se ve el fondo */
 :global(div[data-module='ideas']) {
-  background: #1f1617;
+  background: #141a22;
 }
 
 .pagina {
@@ -21,7 +21,7 @@
 
 .panel {
   composes: lamina from global;
-  background: #271e1f;
+  background: #1a212a;
 }
 
 .boton {
@@ -43,12 +43,12 @@
 
 /* El desplegable no se ve blanco en el PC */
 select.campo option {
-  color: #f0e8d6;
-  background: #271e1f;
+  color: #eef1f4;
+  background: #1a212a;
 }
 
 .campo::placeholder {
-  color: #b3a48f;
+  color: #98a4b3;
   opacity: 1;
 }
 

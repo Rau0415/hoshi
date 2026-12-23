@@ -3,7 +3,7 @@ import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { db } from '../src/db/db.js';
 import {
-  borrarCarpeta, buscarIdeas, cambiarIdea, cargarCarpetaInicial, cargarCarpetas, cargarIdeas, crearCarpeta, crearIdea,
+  DIBUJOS, borrarCarpeta, buscarIdeas, cambiarCarpeta, cambiarIdea, cargarCarpetaInicial, cargarCarpetas, cargarIdeas, crearCarpeta, crearIdea,
 } from '../src/modules/ideas/data.js';
 import { vaciar } from './ayuda.js';
 
@@ -69,4 +69,18 @@ test('al actualizar desde la versión 10 se conservan los datos y se vuelve a de
   assert.equal((await db.gastos.toArray())[0].importe, 5);
   assert.equal((await db.syncMeta.get('cursor')).value, 0);
   assert.equal(await db.ideas.count(), 0);
+});
+
+test('cada carpeta tiene su dibujo y la foto propia solo cambia si se toca', async () => {
+  await db.carpetas.clear();
+  // Una de antes de haber dibujos: le toca uno por su puesto
+  await db.carpetas.add({ nombre: 'Antigua', emoji: '', color: 'rojo', createdAt: 1 });
+  const nueva = await carpeta('Nueva');
+  const { carpetas } = await cargarCarpetas();
+  assert.ok(carpetas.every((c) => DIBUJOS.includes(c.dibujo)));
+  assert.notEqual(carpetas[0].dibujo, carpetas[1].dibujo, 'no se repiten mientras queden libres');
+  await cambiarCarpeta(nueva.id, { nombre: 'Nueva', emoji: '', color: 'rojo', dibujo: 'ojos', foto: 'mi foto' });
+  await cambiarCarpeta(nueva.id, { nombre: 'Otra', emoji: '', color: 'rojo', dibujo: 'ojos' });
+  const c = await db.carpetas.get(nueva.id);
+  assert.deepEqual([c.nombre, c.dibujo, c.foto], ['Otra', 'ojos', 'mi foto']);
 });

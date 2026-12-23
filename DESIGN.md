@@ -32,7 +32,7 @@ colors:
   calendario-oro: "#e8c77a"
   calendario-fondo: "#13231c"
   ideas: "#e6d935"
-  ideas-fondo: "#161011"
+  ideas-fondo: "#0e1116"
   ajustes: "#b6e35a"
   ajustes-pizarra: "#161b18"
   ajustes-tiza: "#eef0e8"
@@ -154,9 +154,9 @@ components:
 
 **Creative North Star: "Un cielo, muchos mundos"**
 
-Hoshi (星) es un cielo nocturno. Inicio es ese cielo: negro, sereno, con estrellas que parpadean y un kanji dorado en el centro. Cada apartado es una estrella a la que se entra, y dentro hay un mundo de anime completo, con su personaje, su paleta, su material y su clima.
+Hoshi (星) es un cielo nocturno. Inicio es ese cielo: negro, sereno, con estrellas que parpadean y el zorro celeste del logo en el centro. Cada apartado es una estrella a la que se entra, y dentro hay un mundo de anime completo, con su personaje, su paleta, su material y su clima.
 
-Lo que cambia de un mundo a otro es el ambiente: tinta y papel en Gym, cristal en Anime, luz de interfaz en Sistema, cartas en Links, lluvia en Música, slime en Economía, grimorio en Calendario, fichas oscuras con el color de cada carpeta en Ideas y tiza en Ajustes. Lo que no cambia es cómo se usa: una cabecera con foto y un título enorme arriba, los controles debajo, la vuelta a Inicio siempre en el mismo sitio y el mismo par de letras. Así cada apartado sorprende, pero ninguno hay que aprenderlo de nuevo.
+Lo que cambia de un mundo a otro es el ambiente: tinta y papel en Gym, cristal en Anime, luz de interfaz en Sistema, cartas en Links, lluvia en Música, slime en Economía, grimorio en Calendario, viñetas de manga en Ideas y tiza en Ajustes. Lo que no cambia es cómo se usa: una cabecera con foto y un título enorme arriba, los controles debajo, la vuelta a Inicio siempre en el mismo sitio y el mismo par de letras. Así cada apartado sorprende, pero ninguno hay que aprenderlo de nuevo.
 
 Hoshi no debe parecer una app genérica (tarjetas grises iguales y un solo color), ni una app de oficina (un panel frío de tablas y formularios), ni algo recargado donde cueste leer o encontrar lo que se busca, ni algo infantil de colores chillones y pegatinas.
 
@@ -184,7 +184,7 @@ Cada apartado redefine `--accent` y `--on-accent` con `[data-module]`; los compo
 - **Lima de la petrificación** (#b6e35a): acento de Ajustes.
 
 ### Secondary
-- **Dorado de estrella** (#ffe27a, y #ffd84a en estados activos): el color propio de Hoshi. Solo en el 星, el degradado del nombre y el modo editar de Inicio.
+- **Dorado de estrella** (#ffe27a, y #ffd84a en estados activos): el color propio de Hoshi. Solo en el modo editar de Inicio y en el aviso de sincronización.
 - **Lavanda** (#b9a7ff): segundo color de Anime; cierra sus degradados y marca los episodios nuevos.
 - **Cian del Sistema** (#a8e6ff): texto de todo el apartado Sistema.
 - **Oro de moneda** (#f2c14e): cantidades de dinero en Economía.
@@ -199,7 +199,7 @@ Escala de rangos, compartida por Sistema y las marcas de Gym: **E** gris (#b7c3d
 - **Carbón** (#18181b) y **carbón alto** (#232327): tarjetas comunes y elementos elevados.
 - **Filete** (#2e2e33): bordes comunes.
 - **Crema** (#efe6d2): texto general y "papel" de Gym; **crema apagado** (#9a9387) para lo secundario.
-- **Noches propias**: Anime (#070b1c), Sistema (#03070f), Links (#13301d), Música (#120b1c), Economía (#0d2230), Calendario (#13231c), Ideas (#161011) y Ajustes (#161b18).
+- **Noches propias**: Anime (#070b1c), Sistema (#03070f), Links (#13301d), Música (#120b1c), Economía (#0d2230), Calendario (#13231c), Ideas (#0e1116) y Ajustes (#161b18).
 
 ### Named Rules
 **The Una Luz Por Mundo Rule.** Un apartado se ilumina con su acento y, como mucho, un segundo color propio. El acento de otro apartado no entra en él.
@@ -224,7 +224,7 @@ Bebas Neue, alta y estrecha, pone la voz de cartel, de portada y de rótulo; Int
 - **Label** (600 o 700, 12 a 13px, espaciado 0.12 a 0.22em, mayúsculas): rótulos de panel en Sistema, Economía y Calendario.
 
 ### Named Rules
-**The Dos Voces Rule.** Bebas Neue y Inter, nada más. El carácter de cada mundo sale del tratamiento del título (impresión roja, brillo, trazo, tiza), no de otra fuente. Hay dos excepciones: el 星, en serif del sistema, y los números y códigos de las cartas de Greed Island, en Times.
+**The Dos Voces Rule.** Bebas Neue y Inter, nada más. El carácter de cada mundo sale del tratamiento del título (impresión roja, brillo, trazo, tiza), no de otra fuente. Hay dos excepciones: las letras HOSHI del logo, que son una imagen, y los números y códigos de las cartas de Greed Island, en Times.
 
 **The Dieciséis Rule.** Ningún campo de texto baja de 16px: con menos, Safari amplía la página al tocarlo.
 
@@ -300,7 +300,7 @@ Base común en `src/styles/base.css` (decisión del usuario, 2026-12-23). La opc
 - **Ventana (Sistema):** degradado azul casi negro, borde luminoso y dos esquinas brillantes.
 - **Slime (Economía):** translúcido, con un brillo suave arriba.
 - **Grimorio (Calendario):** papel verde oscuro con filete dorado interior.
-- **Fichas (Ideas):** oscuras y limpias sobre fondo rojizo; cada carpeta teñida de su color, con su emoji y un vistazo a sus ideas.
+- **Viñetas (Ideas):** carpetas como página de manga, cortadas en diagonal, con borde de papel (#f3ead8) y su dibujo a toda la caja, sobre fondo carbón azulado.
 - **Pizarra (Ajustes):** casi transparente, con borde de tiza discontinuo.
 - **Carta (Links):** papel claro con doble filete.
 - **Relleno:** 16px en los paneles principales.

@@ -5,6 +5,48 @@
   padding: 14px;
 }
 
+/* Los dibujos en miniatura; el último hueco es para una foto de la galería */
+.dibujos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.dibujo {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+  border-radius: var(--tecla-radio);
+  border: 1.5px solid var(--campo-borde);
+  background: var(--campo-fondo);
+}
+
+.dibujo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galeria span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.galeria img + span {
+  background: rgb(8 11 15 / 0.55);
+}
+
+.error {
+  font-size: 14px;
+  color: #ff9d8c;
+}
+
 .emojis,
 .colores {
   display: grid;
@@ -52,4 +94,19 @@
 
 .fila > * {
   flex: 1;
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .dibujos {
+    grid-template-columns: repeat(10, 1fr);
+  }
+
+  .dibujo {
+    height: 84px;
+  }
+
+  .emojis {
+    grid-template-columns: repeat(12, 1fr);
+  }
 }

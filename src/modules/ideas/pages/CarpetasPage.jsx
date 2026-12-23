@@ -1,31 +1,18 @@
 // Pantalla principal de Ideas: apuntar rápido, buscar y las carpetas
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { SIN_CARPETA, buscarIdeas, cargarCarpetas, colorDe, crearCarpeta } from '../data.js';
 import NuevaIdea from '../components/NuevaIdea.jsx';
 import FormCarpeta from '../components/FormCarpeta.jsx';
 import Pegatina from '../components/Pegatina.jsx';
+import Vinetas from '../components/Vinetas.jsx';
 import FotoCabecera from '../../../shared/FotoCabecera.jsx';
 import riyo from '../assets/riyo-mascara.jpg';
-import bannerRiyo from '../assets/banner-riyo.jpg'; // la del PC
+import banner from '../assets/banner-gachiakuta.jpg'; // la del PC
 import enjin from '../assets/enjin-paraguas.jpg';
 import ideas from '../ideas.module.css';
 import styles from './CarpetasPage.module.css';
-
-function Carpeta({ a, nombre, emoji, color, pendientes, primeras }) {
-  return (
-    <Link to={a} className={styles.carpeta} style={{ '--color': color }}>
-      <span className={styles.emoji} aria-hidden="true">{emoji || '📥'}</span>
-      <span className={styles.nombre}>{nombre}</span>
-      <span className={styles.cuenta}>{pendientes} {pendientes === 1 ? 'idea' : 'ideas'}</span>
-      {/* Un vistazo a lo que hay dentro */}
-      <span className={styles.vistazo}>
-        {primeras.length ? primeras.map((t, i) => <span key={i}>{t}</span>) : <span>Vacía por ahora</span>}
-      </span>
-    </Link>
-  );
-}
 
 export default function CarpetasPage() {
   const navigate = useNavigate();
@@ -37,12 +24,16 @@ export default function CarpetasPage() {
 
   if (!datos) return null;
   const { carpetas, sinClasificar } = datos;
+  const vinetas = carpetas.map((c) => ({ ...c, a: `carpeta/${c.id}`, color: colorDe(c) }));
+  if (sinClasificar.pendientes + sinClasificar.hechas > 0) {
+    vinetas.push({ ...sinClasificar, a: `carpeta/${SIN_CARPETA}`, nombre: 'Sin clasificar', emoji: '📥', dibujo: 'vertedero', color: colorDe(null) });
+  }
   const total = carpetas.reduce((n, c) => n + c.pendientes, sinClasificar.pendientes);
 
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <FotoCabecera movil={riyo} encuadre="50% 30%" pc={bannerRiyo} encuadrePC="100% 50%" className={styles.imagen} />
+        <FotoCabecera movil={riyo} encuadre="50% 30%" pc={banner} encuadrePC="50% 46%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <h1 className={`${ideas.titulo} ${styles.titulo}`}>Ideas</h1>
@@ -78,14 +69,7 @@ export default function CarpetasPage() {
         )}
 
         {!buscando ? (
-          <nav className={styles.carpetas} aria-label="Carpetas">
-            {carpetas.map((c) => (
-              <Carpeta key={c.id} a={`carpeta/${c.id}`} nombre={c.nombre} emoji={c.emoji} color={colorDe(c)} pendientes={c.pendientes} primeras={c.primeras} />
-            ))}
-            {sinClasificar.pendientes + sinClasificar.hechas > 0 && (
-              <Carpeta a={`carpeta/${SIN_CARPETA}`} nombre="Sin clasificar" color={colorDe(null)} pendientes={sinClasificar.pendientes} primeras={sinClasificar.primeras} />
-            )}
-          </nav>
+          <Vinetas carpetas={vinetas} />
         ) : resultados?.length === 0 ? (
           <div className={ideas.vacio}>
             <img src={enjin} alt="" />

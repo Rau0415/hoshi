@@ -3,8 +3,8 @@
   display: flex;
   align-items: flex-start;
   border-radius: var(--tecla-radio);
-  border: 1.5px solid rgb(236 228 210 / 0.16);
-  background: #271e1f;
+  border: 1.5px solid rgb(190 208 230 / 0.16);
+  background: #1a212a;
   transition: border-color var(--transition-fast);
 }
 
@@ -67,7 +67,7 @@
 
 /* Hecha: casilla rellena y texto apagado */
 .hecha .casilla {
-  color: #1c1712;
+  color: #12161c;
 }
 
 .hecha .casilla svg {

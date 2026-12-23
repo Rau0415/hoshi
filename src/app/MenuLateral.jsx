@@ -7,6 +7,8 @@ import { APARTADOS, ordenar } from '../modules/inicio/apartados.js';
 import { cargarDisposicion, cargarResumen } from '../modules/inicio/datos.js';
 import IndicadorSync from '../modules/inicio/IndicadorSync.jsx';
 import { teclaOcupada } from '../shared/teclado.js';
+import zorro from '../shared/assets/logo-zorro.webp';
+import letras from '../shared/assets/logo-letras.webp';
 import styles from './MenuLateral.module.css';
 
 export default function MenuLateral() {
@@ -34,8 +36,8 @@ export default function MenuLateral() {
   return (
     <aside className={styles.menu}>
       <NavLink to="/" end className={styles.logo} title="Inicio (tecla 0)">
-        <span className={styles.kanji} aria-hidden="true">星</span>
-        <span className={styles.hoshi}>Hoshi</span>
+        <img className={styles.zorro} src={zorro} alt="" />
+        <img className={styles.hoshi} src={letras} alt="Hoshi" />
         <span className={styles.sync}><IndicadorSync /></span>
       </NavLink>
 

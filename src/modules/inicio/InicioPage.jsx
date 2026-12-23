@@ -13,6 +13,7 @@ import { crearMisionesBase } from '../sistema/data.js';
 import { cargarSuscripcionesIniciales } from '../economia/data.js';
 import Racha from '../sistema/components/Racha.jsx';
 import IndicadorSync from './IndicadorSync.jsx';
+import LogoHoshi, { letras } from '../../shared/LogoHoshi.jsx';
 import usePC from '../../shared/usePC.js';
 import styles from './InicioPage.module.css';
 
@@ -159,11 +160,8 @@ export default function InicioPage() {
           </button>
         </div>
         <h1 className={styles.titulo}>
-          <span className={styles.estrella} aria-hidden="true">
-            <span className={styles.halo} />
-            星
-          </span>
-          <span className={styles.nombreApp}>Hoshi</span>
+          <LogoHoshi className={styles.emblema} />
+          <img className={styles.nombreApp} src={letras} alt="Hoshi" draggable="false" />
         </h1>
       </header>
 

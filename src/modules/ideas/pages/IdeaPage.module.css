@@ -1,8 +1,8 @@
 /* La hoja donde se escribe: del mismo material que las fichas, sin distracciones */
 .hoja {
-  color: #f0e8d6;
-  background: #271e1f;
-  border: 1.5px solid rgb(236 228 210 / 0.22);
+  color: #eef1f4;
+  background: #1a212a;
+  border: 1.5px solid rgb(190 208 230 / 0.22);
   border-radius: var(--panel-radio);
   caret-color: var(--accent);
 }
@@ -36,7 +36,7 @@
 
 .titulo::placeholder,
 .texto::placeholder {
-  color: #b3a48f;
+  color: #98a4b3;
   opacity: 1;
 }
 

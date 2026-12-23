@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { SIN_CARPETA, borrarCarpeta, cambiarCarpeta, cargarCarpeta, cargarIdeas, colorDe } from '../data.js';
 import NuevaIdea from '../components/NuevaIdea.jsx';
 import FormCarpeta from '../components/FormCarpeta.jsx';
+import Dibujo from '../components/Dibujo.jsx';
 import Pegatina from '../components/Pegatina.jsx';
 import riyo from '../assets/riyo-tijeras.jpg';
 import rudo from '../assets/rudo-mirada.jpg';
@@ -22,7 +23,7 @@ export default function CarpetaPage() {
   const suelta = id === SIN_CARPETA;
   // undefined = cargando; carpeta null = no existe
   const datos = useLiveQuery(async () => {
-    const carpeta = suelta ? { nombre: 'Sin clasificar', emoji: '', syncId: null } : await cargarCarpeta(Number(id));
+    const carpeta = suelta ? { nombre: 'Sin clasificar', emoji: '📥', dibujo: 'vertedero', syncId: null } : await cargarCarpeta(Number(id));
     return { carpeta, lista: carpeta ? await cargarIdeas(carpeta.syncId) : [] };
   }, [id]);
 
@@ -57,8 +58,14 @@ export default function CarpetaPage() {
     <div className={ideas.pagina} data-pagina style={{ '--color': color }}>
       {volver}
       <header className={styles.portada}>
-        <span className={styles.emoji} aria-hidden="true">{carpeta.emoji || '📥'}</span>
-        <h1 className={`${ideas.titulo} ${styles.titulo}`}>{carpeta.nombre}</h1>
+        <div className={styles.dentro}>
+          <Dibujo dibujo={carpeta.dibujo} foto={carpeta.foto} className={styles.dibujo} />
+          <h1 className={`${ideas.titulo} ${styles.titulo}`}>{carpeta.nombre}</h1>
+          <p className={styles.cuenta}>
+            {carpeta.emoji && <span aria-hidden="true">{carpeta.emoji} </span>}
+            {cuentas.ideas} {cuentas.ideas === 1 ? 'idea' : 'ideas'}
+          </p>
+        </div>
         {!suelta && !editando && <button className={ideas.secundario} onClick={() => setEditando(true)}>Editar</button>}
       </header>
 

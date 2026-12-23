@@ -35,7 +35,7 @@
   --accent-calendario: #a8d5ba; /* verde salvia (Frieren) */
   --calendario-oro: #e8c77a;    /* oro viejo de los detalles */
   --accent-ideas: #e6d935;      /* amarillo ácido de los ojos de Riyo (Gachiakuta) */
-  --ideas-fondo: #161011;       /* mesa oscura, con un punto rojizo */
+  --ideas-fondo: #0e1116;       /* carbón azulado: hace resaltar el amarillo */
   --accent: var(--color-text);  /* acento por defecto si no hay apartado */
   --on-accent: var(--color-bg); /* color del texto encima del acento (oscuro sobre crema) */
 

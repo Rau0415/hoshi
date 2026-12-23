@@ -1,5 +1,5 @@
 // Configuración para generar los iconos PNG a partir de public/icon.png
-// (recorte de senku-pizarra.jpg, el banner de Ajustes: Senku ante la pizarra con E = mc²).
+// (el zorro del logo sobre el cielo nocturno; antes era Senku ante la pizarra).
 // Uso: npm run icons
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
