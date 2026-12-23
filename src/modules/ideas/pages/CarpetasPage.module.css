@@ -1,0 +1,136 @@
+.cabecera {
+  position: relative;
+  /* Sube por debajo del notch: la foto ocupa también la barra de estado */
+  margin-top: calc(-1 * var(--safe-top));
+  height: calc(min(66vw, 42vh) + var(--safe-top));
+  overflow: hidden;
+}
+
+.imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fundido {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(20 15 11 / 0.3), transparent 25%, transparent 45%, rgb(20 15 11 / 0.65) 76%, var(--ideas-fondo) 100%);
+}
+
+.contenido {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+}
+
+.titulo {
+  font-size: 64px;
+  line-height: 0.95;
+}
+
+.lema {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f0e8d6;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+
+/* ---------- Carpetas: trozos de muro pintados ---------- */
+
+.carpetas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.carpetas:empty {
+  display: none;
+}
+
+.carpeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 148px;
+  padding: 12px 14px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--panel-radio);
+  border: 1.5px solid color-mix(in srgb, var(--spray) 55%, transparent);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.carpeta:active {
+  transform: scale(0.98);
+}
+
+/* El muro en gris, y encima el spray de la carpeta */
+.carpeta::before,
+.carpeta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.carpeta::before {
+  background: var(--muro) var(--trozo) / 260%;
+  filter: grayscale(1) contrast(1.15) brightness(0.62);
+}
+
+.carpeta::after {
+  background:
+    linear-gradient(to top, rgb(16 12 9 / 0.94) 12%, rgb(16 12 9 / 0.5) 58%, transparent),
+    radial-gradient(ellipse at 78% 18%, color-mix(in srgb, var(--spray) 78%, transparent), color-mix(in srgb, var(--spray) 22%, transparent) 48%, transparent 76%);
+}
+
+.emoji {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 30px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+}
+
+.nombre {
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1.05;
+  padding-top: 5px; /* sitio para las tildes */
+  letter-spacing: 0.03em;
+  color: var(--spray);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cuenta {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2d9c7;
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .conLateral {
+    grid-template-columns: 380px minmax(0, 1fr) !important;
+  }
+
+  .carpetas {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+  }
+
+  .carpeta {
+    min-height: 180px;
+  }
+}

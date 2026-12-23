@@ -127,5 +127,19 @@ db.version(10)
     }
   });
 
+// Versión 11: apartado Ideas (Gachiakuta).
+//   carpetas: nombre, emoji, color
+//   ideas: titulo, texto, carpeta (syncId de su carpeta o null), fijada, hecha, updatedAt
+db.version(11)
+  .stores({
+    carpetas: '++id, &syncId, createdAt',
+    ideas: '++id, &syncId, carpeta, createdAt',
+  })
+  .upgrade(async (tx) => {
+    // Si otro dispositivo se actualizó antes, sus ideas ya pasaron por aquí sin poder guardarse:
+    // se vuelve a descargar todo una vez para no perderlas
+    if (await tx.table('syncMeta').get('cursor')) await tx.table('syncMeta').put({ key: 'cursor', value: 0 });
+  });
+
 // Apunta en la cola todo lo que cambia (ver src/sync/queue.js)
 db.use(middlewareCola);

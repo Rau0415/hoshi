@@ -11,7 +11,7 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
 export async function cargarResumen() {
   const mes = format(new Date(), 'yyyy-MM');
-  const [workouts, animes, misiones, hechas, links, canciones, economia, proximas] = await Promise.all([
+  const [workouts, animes, misiones, hechas, links, canciones, economia, proximas, ideas] = await Promise.all([
     db.workouts.where('date').startsWith(mes).toArray(),
     db.animes.toArray(),
     // Solo las diarias (las semanales no cuentan en el "3/5" del día)
@@ -21,6 +21,7 @@ export async function cargarResumen() {
     db.canciones.where('estado').equals('pendiente').count(),
     cargarMes(claveMes(new Date())),
     cargarProximas(1),
+    db.ideas.filter((i) => !i.hecha).count(),
   ]);
 
   const entrenos = workouts.filter((w) => w.type).length;
@@ -46,6 +47,7 @@ export async function cargarResumen() {
       const p = [...proximas.pagos, ...proximas.fechas].sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
       return p ? `${cuentaAtras(p.fecha)}: ${p.titulo}` : 'Nada a la vista';
     })(),
+    ideas: ideas ? plural(ideas, 'idea apuntada', 'ideas apuntadas') : 'Muro en blanco',
     ajustes: 'Copia de seguridad',
   };
 }

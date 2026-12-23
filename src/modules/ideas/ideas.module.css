@@ -1,0 +1,108 @@
+/* Estilos comunes del apartado Ideas: el muro y el cuaderno de bocetos (Gachiakuta) */
+
+.ideas {
+  position: relative;
+  min-height: calc(100dvh - var(--safe-top) - var(--tabbar-height) - var(--safe-bottom));
+  background: linear-gradient(180deg, var(--ideas-fondo) 0%, #21150d 100%);
+}
+
+/* Bajo la barra de inicio del iPhone también se ve el óxido */
+:global(div[data-module='ideas']) {
+  background: #21150d;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 10px 16px 32px;
+}
+
+.panel {
+  composes: lamina from global;
+  background: #2a1e15;
+}
+
+.boton {
+  composes: tecla from global;
+}
+
+.secundario {
+  composes: tecla-suave from global;
+}
+
+.peligro {
+  color: #ff9d8c;
+  border-color: rgb(255 130 110 / 0.45);
+}
+
+.campo {
+  composes: hueco-texto from global;
+}
+
+/* El desplegable no se ve blanco en el PC */
+select.campo option {
+  color: #f0e8d6;
+  background: #2a1e15;
+}
+
+.campo::placeholder {
+  color: #b3a48f;
+  opacity: 1;
+}
+
+/* Título pintado: amarillo con la pintura roja desplazada por debajo */
+.titulo {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 #a3271d, 0 2px 14px rgb(0 0 0 / 0.6);
+}
+
+.volver {
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+  align-self: flex-start;
+}
+
+/* Hueco a la izquierda para la estrella de Inicio (fija arriba a la izquierda) */
+.volver:first-child {
+  margin-left: 46px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  text-align: center;
+  color: var(--opcion-letra);
+}
+
+.vacio img {
+  width: min(100%, 300px);
+  height: 230px;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border: 7px solid #ece4d2;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.45);
+}
+
+/* ---------- PC ---------- */
+@media (min-width: 1000px) {
+  .volver:first-child {
+    margin-left: 0;
+  }
+}

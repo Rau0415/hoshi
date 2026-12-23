@@ -7,7 +7,7 @@ export const PROTOCOLO = 1;
 // porque cada fila de cumplidas apunta a su misión). exercises y sets ya no se usan.
 export const TABLAS = [
   'settings', 'workouts', 'marcas', 'animes', 'misiones', 'cumplidas', 'retos',
-  'links', 'canciones', 'gastos', 'suscripciones', 'fechas',
+  'links', 'canciones', 'gastos', 'suscripciones', 'fechas', 'carpetas', 'ideas',
 ];
 
 // Tablas internas: no se sincronizan ni entran en la copia de seguridad (una guarda el token)

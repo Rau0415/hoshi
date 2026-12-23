@@ -1,0 +1,104 @@
+// Una carpeta por dentro: apuntar en ella y ver sus ideas, por hacer o hechas
+import { useState } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { SIN_CARPETA, borrarCarpeta, cambiarCarpeta, cargarCarpeta, cargarIdeas, colorDe } from '../data.js';
+import NuevaIdea from '../components/NuevaIdea.jsx';
+import FormCarpeta from '../components/FormCarpeta.jsx';
+import Pegatina from '../components/Pegatina.jsx';
+import enjin from '../assets/enjin-paraguas.jpg';
+import useDeslizarPestanas from '../../../shared/useDeslizarPestanas.js';
+import ideas from '../ideas.module.css';
+import styles from './CarpetaPage.module.css';
+
+const PESTANAS = [{ id: 'ideas', nombre: 'Ideas' }, { id: 'hechas', nombre: 'Hechas' }];
+
+export default function CarpetaPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const [editando, setEditando] = useState(false);
+  const suelta = id === SIN_CARPETA;
+  // undefined = cargando; carpeta null = no existe
+  const datos = useLiveQuery(async () => {
+    const carpeta = suelta ? { nombre: 'Sin clasificar', emoji: '', syncId: null } : await cargarCarpeta(Number(id));
+    return { carpeta, lista: carpeta ? await cargarIdeas(carpeta.syncId) : [] };
+  }, [id]);
+
+  const pestana = params.get('ver') === 'hechas' ? 'hechas' : 'ideas';
+  const ir = (p) => setParams(p === 'hechas' ? { ver: 'hechas' } : {}, { replace: true });
+  useDeslizarPestanas(PESTANAS.map((p) => p.id), pestana, ir);
+
+  if (!datos) return null;
+  const { carpeta, lista } = datos;
+  const volver = <button className={ideas.volver} onClick={() => navigate('/ideas')}>‹ Carpetas</button>;
+  if (!carpeta) {
+    return (
+      <div className={ideas.pagina} data-pagina="ficha">
+        {volver}
+        <p>Esta carpeta ya no existe.</p>
+      </div>
+    );
+  }
+
+  const hechas = lista.filter((i) => i.hecha);
+  const cuentas = { ideas: lista.length - hechas.length, hechas: hechas.length };
+  const visibles = pestana === 'hechas' ? hechas : lista.filter((i) => !i.hecha);
+  const color = colorDe(carpeta);
+
+  const borrar = async () => {
+    if (!window.confirm(`¿Borrar la carpeta «${carpeta.nombre}»? Sus ideas no se borran: pasan a «Sin clasificar».`)) return;
+    await borrarCarpeta(carpeta.id);
+    navigate('/ideas', { replace: true });
+  };
+
+  return (
+    <div className={`${ideas.pagina} ${styles.pagina}`} data-pagina="ficha" style={{ '--spray': color }}>
+      <div className={styles.barra}>
+        {volver}
+        {!suelta && !editando && <button className={ideas.volver} onClick={() => setEditando(true)}>Editar</button>}
+      </div>
+      <h1 className={`${ideas.titulo} ${styles.titulo}`}>{carpeta.emoji && <span className={styles.emoji}>{carpeta.emoji}</span>}{carpeta.nombre}</h1>
+
+      {editando ? (
+        <FormCarpeta
+          carpeta={carpeta}
+          onCancelar={() => setEditando(false)}
+          onGuardar={async (cambios) => {
+            await cambiarCarpeta(carpeta.id, cambios);
+            setEditando(false);
+          }}
+        >
+          <button type="button" className={`${ideas.secundario} ${ideas.peligro}`} onClick={borrar}>Borrar carpeta</button>
+        </FormCarpeta>
+      ) : (
+        <NuevaIdea carpeta={carpeta.syncId} />
+      )}
+
+      <div className={styles.pestanas} role="tablist" aria-label="Ideas de la carpeta">
+        {PESTANAS.map((p) => (
+          <button
+            key={p.id}
+            role="tab"
+            aria-selected={pestana === p.id}
+            className={`${styles.pestana} ${pestana === p.id ? styles.activa : ''}`}
+            onClick={() => ir(p.id)}
+          >
+            {p.nombre} · {cuentas[p.id]}
+          </button>
+        ))}
+      </div>
+
+      {visibles.length ? (
+        <div className={ideas.lista}>
+          {visibles.map((i) => <Pegatina key={i.id} idea={i} color={color} />)}
+        </div>
+      ) : (
+        <div className={ideas.vacio}>
+          <img src={enjin} alt="" />
+          <p>{pestana === 'hechas' ? 'Cuando hagas realidad una idea, márcala y saldrá aquí.' : 'Muro en blanco. Apunta arriba la primera idea.'}</p>
+        </div>
+      )}
+    </div>
+  );
+}

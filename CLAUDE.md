@@ -186,7 +186,7 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 - Cabecera con imagen personalizable.
 
 ### Fase 4 — Ajustes y copia de seguridad
-- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones y fechas (`contarDatos` en `backup.js`).
+- Pantalla de Ajustes con exportar e importar en JSON. El resumen cuenta entrenos, marcas, misiones, animes, links, canciones, gastos, suscripciones, fechas e ideas (`contarDatos` en `backup.js`).
 
 ### Fase 5 — Anime (ver sección 8)
 - **Esperar** a que el usuario pase las fotos de ambiente y su lista de animes antes de empezar.
@@ -211,6 +211,9 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 
 ### Fase 11 — Calendario (ver sección 14)
 - Cumpleaños, citas, renovaciones de suscripciones, entrenos y estrenos de anime. Ambiente de Frieren. **Esperar las fotos del usuario.**
+
+### Fase 18 — Ideas (ver sección 17) ✅
+- Construida el 2026-12-23. La versión anterior está en la etiqueta de Git **`antes-ideas`**.
 
 ### Fases 12 a 17 — Hoshi Server (ver sección 15) ✅
 - Construidas de una vez por decisión del usuario (2026-12-22). La versión anterior está en la etiqueta de Git **`antes-hoshi-server`**.
@@ -351,7 +354,7 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 - Fotos del usuario en `src/modules/musica/assets/`: `reze-lluvia.jpg` (cabecera, sus ojos bajo la lluvia), `reze-sonrisa.jpg` (nada por escuchar), `denji-flores.jpg` (sin escuchadas) y `reze-ojos.jpg` (sin playlists).
 
 ### Deslizar entre pestañas
-- `shared/useDeslizarPestanas.js`: deslizar a izquierda o derecha pasa a la pestaña siguiente o anterior en Economía (Gastos / Suscripciones), Música, Anime (estados), Links (categorías) y Progreso del Gym. No actúa si el gesto empieza en un campo o en algo que ya se desplaza en horizontal.
+- `shared/useDeslizarPestanas.js`: deslizar a izquierda o derecha pasa a la pestaña siguiente o anterior en Economía (Gastos / Suscripciones), Música, Anime (estados), Links (categorías), las carpetas de Ideas (Ideas / Hechas) y Progreso del Gym. No actúa si el gesto empieza en un campo o en algo que ya se desplaza en horizontal.
 - En los movimientos de Economía, los cobros de suscripciones llevan el logo del servicio (o su inicial, p. ej. la G del Gym); la categoría "Suscripciones" queda solo para el reparto global.
 
 ### Logos de servicios
@@ -407,7 +410,7 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 
 ### 15.3 Cómo funciona
 - Cada registro tiene un **`syncId`** global además del `id` local (`db.version(10)`). Donde solo puede haber uno se saca de sus datos (`dia:2026-12-22`, misión + día, misión + semana, misiones base, playlists y suscripciones iniciales), para que no se duplique entre dispositivos.
-- El **middleware** apunta cada escritura en `syncQueue` dentro de la misma transacción: una fila por registro, con los campos cambiados. **No hace falta tocar los apartados**, pero una tabla nueva hay que añadirla a `TABLAS` en `src/sync/config.js` y en `server/config.js`, con `&syncId` en su esquema.
+- El **middleware** apunta cada escritura en `syncQueue` dentro de la misma transacción: una fila por registro, con los campos cambiados. **No hace falta tocar los apartados**, pero una tabla nueva hay que añadirla a `TABLAS` en `src/sync/config.js` y en `server/config.js`, con `&syncId` en su esquema. Además, su `upgrade` debe poner el `cursor` a 0 (como la versión 11), porque un dispositivo sin actualizar se salta los registros de tablas que no conoce, y hay que reiniciar el servidor (`npm run server:auto`) **antes** de publicar la app.
 - El servidor da a cada cambio una **revisión** que siempre crece (no se fía de los relojes). Solo acepta cambios de un dispositivo que ya ha descargado todo lo anterior; si no, responde 409 y el dispositivo descarga primero. Los borrados dejan una **lápida** para que nada reaparezca.
 - **Choques**: campos distintos se juntan; si es el mismo campo **gana el cambio más reciente** (decisión del usuario, 2026-12-22), aunque se suba antes, y la otra versión se guarda en `syncConflicts` y se puede recuperar en Ajustes ("Cambios en dos sitios"). Entre borrar y editar, también manda lo último que se hizo.
 - Para saberlo, cada fila de la cola guarda **cuándo** se editó (`editado`) y **cómo estaba** cada campo antes (`antes`: así se distingue si el otro dispositivo también lo tocó). Al subir se manda cuánto hace del cambio (`hace`) y el servidor lo apunta con su propio reloj, para no depender de la hora de cada dispositivo.
@@ -430,6 +433,15 @@ La misma app, con otra disposición **a partir de 1000 px de ancho**. Por debajo
 - **Menú lateral** (`app/MenuLateral.jsx`, solo se descarga en el PC) en lugar de la estrella ☆: los apartados en el orden de Inicio (sin los ocultos), con su foto y su dato vivo. Entre 1000 y 1279 px solo se ven las fotos.
 - **Cabeceras**: la foto va a la derecha, sin estirarla, sobre una copia desenfocada de sí misma. Así las fotos del móvil (unos 736 px) se siguen viendo nítidas y **no hacen falta fotos nuevas**.
 - **Inicio**: cuatro columnas, para ver todos los apartados sin bajar. Las tarjetas ocupan una o dos, como en el iPhone.
-- **Columnas**: Gym (contadores | mes), Progreso (cuerpo | entrenos), Economía (mes y formulario | gráficas y movimientos), Calendario (mes grande con los nombres dentro de cada día | día elegido y listas), Sistema (estado y estadísticas | misiones y retos), Links y Música (formulario | lista), Anime (rejilla) y Ajustes (copia | Hoshi Server). Las fichas y los formularios de editar van centrados y estrechos.
+- **Columnas**: Gym (contadores | mes), Progreso (cuerpo | entrenos), Economía (mes y formulario | gráficas y movimientos), Calendario (mes grande con los nombres dentro de cada día | día elegido y listas), Sistema (estado y estadísticas | misiones y retos), Links, Música e Ideas (formulario | lista), Anime (rejilla) y Ajustes (copia | Hoshi Server). Las fichas y los formularios de editar van centrados y estrechos.
 - **Teclado** (`shared/teclado.js`): **1–9** abren los apartados y **0** Inicio; **← →** cambian de mes en Gym, Economía y Calendario; **Ctrl + V** en Links o Música guarda el link copiado sin tocar nada más. No actúan mientras se escribe ni con una ventana abierta (que se siguen cerrando solo con la X).
 - **Cómo se hace**: lo común está en `styles/pc.css` y se marca en el HTML con `data-cabecera`, `data-titulo`, `data-fondo`, `data-pagina` (`dos`, `ficha`) y `data-columna` (en el móvil es `display: contents`, como si no existiera). Lo propio de cada apartado, al final de su CSS, bajo "PC". `shared/usePC.js` dice si se está en pantalla de PC.
+
+## 17. Apartado Ideas (definido y construido el 2026-12-23, Fase 18; Gachiakuta)
+- **Carpetas** (`src/modules/ideas/`): las crea el usuario con nombre, emoji y color; se editan o borran desde dentro. **Borrar una carpeta no borra sus ideas**: pasan a "Sin clasificar". La carpeta **Aeternus** (su juego) se crea sola la primera vez (marca `ideas.carpetaInicial`, syncId fijo `carpeta:aeternus`).
+- **Apuntar rápido**: un campo arriba; la primera línea es el título y el resto, el texto. Desde la pantalla principal se elige carpeta o queda en "Sin clasificar" (solo sale si tiene algo). En el PC, Ctrl + Intro la guarda.
+- **Idea**: título y texto que **se guardan solos** mientras se escribe (y al salir), cambiar de carpeta, fijar arriba, marcar como hecha y borrar. Dentro de una carpeta, pestañas Ideas / Hechas.
+- **Buscador** en todas las ideas (título, texto y carpeta), sin distinguir tildes ni mayúsculas.
+- **Modelo de datos** (`db.version(11)`): `carpetas: ++id, &syncId, createdAt` (nombre, emoji, color) e `ideas: ++id, &syncId, carpeta, createdAt` (titulo, texto, fijada, hecha, updatedAt). `ideas.carpeta` guarda el **syncId** de la carpeta (o null), no su id local; si esa carpeta ya no existe, la idea sale en "Sin clasificar".
+- **Estilo**: muro de grafiti. Carpetas como trozos de muro en gris con spray de su color, ideas como papeles pegados con cinta y la idea abierta como hoja de cuaderno. Fondo hollín y óxido (`--ideas-fondo`), acento **amarillo ácido** (`--accent-ideas`). Lema: **"Aquí no se tira nada"**.
+- Fotos del usuario en `src/modules/ideas/assets/`: `rudo-grafiti.jpg` (cabecera), `rudo-mirada.jpg` (tarjeta de Inicio), `enjin-paraguas.jpg` (carpeta vacía), `riyo-tijeras.jpg` (buscador sin resultados) y `muro.jpg` (textura de las carpetas).

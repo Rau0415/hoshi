@@ -34,6 +34,8 @@
   --economia-oro: #f2c14e;      /* oro de las monedas */
   --accent-calendario: #a8d5ba; /* verde salvia (Frieren) */
   --calendario-oro: #e8c77a;    /* oro viejo de los detalles */
+  --accent-ideas: #e6d935;      /* amarillo ácido de los ojos de Riyo (Gachiakuta) */
+  --ideas-fondo: #140f0b;       /* hollín del vertedero */
   --accent: var(--color-text);  /* acento por defecto si no hay apartado */
   --on-accent: var(--color-bg); /* color del texto encima del acento (oscuro sobre crema) */
 
@@ -96,4 +98,9 @@
 [data-module='calendario'] {
   --accent: var(--accent-calendario);
   --on-accent: #0f1d16; /* casi negro sobre verde salvia */
+}
+
+[data-module='ideas'] {
+  --accent: var(--accent-ideas);
+  --on-accent: #1c1712; /* tinta sobre amarillo */
 }

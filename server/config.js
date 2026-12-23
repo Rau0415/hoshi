@@ -19,7 +19,7 @@ export const ARCHIVO_BD = path.join(CARPETA_DATOS, 'hoshi.sqlite');
 // Tablas de Hoshi que se sincronizan (cualquier otra se rechaza)
 export const TABLAS = [
   'settings', 'workouts', 'marcas', 'animes', 'misiones', 'cumplidas', 'retos',
-  'links', 'canciones', 'gastos', 'suscripciones', 'fechas',
+  'links', 'canciones', 'gastos', 'suscripciones', 'fechas', 'carpetas', 'ideas',
 ];
 
 export const MAX_PETICION = '25mb'; // tamaño máximo de una petición

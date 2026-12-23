@@ -1,0 +1,72 @@
+/* Hoja del cuaderno de bocetos: papel con cuadrícula suave */
+.hoja {
+  color: #1c1712;
+  background:
+    linear-gradient(rgb(90 70 45 / 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(90 70 45 / 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    #ece4d2;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.42);
+  caret-color: #a8451b;
+}
+
+.hoja:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.titulo,
+.texto {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+}
+
+.titulo {
+  padding: 18px 16px 6px;
+  font: 700 22px/1.3 var(--font-body);
+}
+
+.texto {
+  min-height: 34vh;
+  padding: 6px 16px 20px;
+  font: 400 16.5px/1.5 var(--font-body);
+}
+
+.titulo::placeholder,
+.texto::placeholder {
+  color: #75685a;
+  opacity: 1;
+}
+
+.carpeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: var(--opcion-letra);
+}
+
+.carpeta select {
+  flex: 1;
+  min-width: 0;
+}
+
+.fila {
+  display: flex;
+  gap: 10px;
+}
+
+.fila > * {
+  flex: 1;
+}
+
+.fecha {
+  font-size: 14px;
+  text-align: center;
+  color: var(--opcion-letra);
+}

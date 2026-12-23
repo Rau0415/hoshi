@@ -160,6 +160,16 @@ test('el mismo entreno marcado en los dos sitios no se duplica', async () => {
   for (const d of [movil, pc]) assert.deepEqual((await d.leer('workouts')).map((w) => w.type), ['legs']);
 });
 
+test('las ideas llegan al otro dentro de su carpeta', async () => {
+  await movil.anadir('carpetas', { syncId: 'carpeta:aeternus', nombre: 'Aeternus', emoji: '', color: 'amarillo', createdAt: 1 });
+  await movil.anadir('ideas', { titulo: 'Jefe', texto: '', carpeta: 'carpeta:aeternus', fijada: false, hecha: false, createdAt: 1, updatedAt: 1 });
+  // El otro también creó la carpeta inicial por su cuenta: no se duplica
+  await pc.anadir('carpetas', { syncId: 'carpeta:aeternus', nombre: 'Aeternus', emoji: '', color: 'amarillo', createdAt: 2 });
+  await sync(movil, pc, movil);
+  assert.equal((await pc.leer('carpetas')).length, 1);
+  assert.equal((await pc.leer('ideas'))[0].carpeta, 'carpeta:aeternus');
+});
+
 test('con el servidor apagado los cambios esperan y se suben después', async () => {
   await parar();
   await movil.anadir('gastos', { importe: 3, categoria: 'otros', fecha: '2026-12-03', nota: 'd', createdAt: 1 });

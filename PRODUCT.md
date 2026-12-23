@@ -36,7 +36,7 @@ Una app personal en la que cada apartado vive en el mundo de un anime que le gus
 
 ## Capabilities and Constraints
 
-- **Apartados:** Gym, Anime, Sistema, Links, Música, Economía, Calendario y Ajustes.
+- **Apartados:** Gym, Anime, Sistema, Links, Música, Economía, Calendario, Ideas y Ajustes.
 - **Local primero:** los datos se guardan en cada dispositivo y ninguna acción espera al servidor. Hoshi Server (en el PC, por Tailscale) solo sincroniza, y es opcional.
 - **Sin coste:** GitHub Pages y herramientas gratuitas. Sin servicios de pago ni almacenamiento de datos en servicios ajenos.
 - **Sin notificaciones push** y sin sincronizar con la app cerrada (límite de iOS).

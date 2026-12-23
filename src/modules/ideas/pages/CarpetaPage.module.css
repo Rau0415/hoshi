@@ -1,0 +1,34 @@
+/* Una nube de spray del color de la carpeta detrás del título */
+.pagina {
+  background: radial-gradient(ellipse 90% 260px at 70% 40px, color-mix(in srgb, var(--spray) 24%, transparent), transparent);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+}
+
+.titulo {
+  font-size: 46px;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.pestanas {
+  composes: carril from global;
+}
+
+.pestana {
+  composes: carril-opcion from global;
+}
+
+.activa {
+  composes: opcion-elegida from global;
+}
+
+/* El emoji, sin la pintura del título */
+.emoji {
+  margin-right: 10px;
+  font-size: 0.8em;
+  text-shadow: none;
+}

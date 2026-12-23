@@ -9,6 +9,7 @@ import styles from './HoshiServer.module.css';
 const TIPOS = {
   settings: 'Ajuste', workouts: 'Entreno', marcas: 'Marca', animes: 'Anime', misiones: 'Misión', cumplidas: 'Misión hecha',
   retos: 'Reto', links: 'Link', canciones: 'Música', gastos: 'Gasto', suscripciones: 'Suscripción', fechas: 'Fecha',
+  carpetas: 'Carpeta de ideas', ideas: 'Idea',
 };
 const AJUSTES = {
   'gym.objetivos': 'Objetivos del Gym', 'gym.cabecera': 'Cabecera del Gym', 'economia.presupuesto': 'Presupuesto',
@@ -28,6 +29,7 @@ function describir({ tabla, syncId, datos: d }) {
     case 'suscripciones': return [d.nombre, euros(d.importe)];
     case 'misiones': return [d.nombre, d.objetivo];
     case 'canciones': return [d.titulo, d.artista];
+    case 'ideas': return [d.titulo, d.texto.length > 120 ? `${d.texto.slice(0, 120)}…` : d.texto];
     default: return [d.titulo ?? d.nombre, d.fecha];
   }
 }
