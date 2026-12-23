@@ -50,10 +50,12 @@
 
 /* Tarjeta de cristal */
 .vidrio {
-  background: rgb(20 28 62 / 0.55);
-  border: 1px solid rgb(160 190 255 / 0.16);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  composes: lamina from global;
+  /* Unas pocas estrellas en las esquinas del cristal */
+  background:
+  radial-gradient(1.2px 1.2px at 97% 12%, rgb(255 255 255 / 0.7), transparent),
+  radial-gradient(1.4px 1.4px at 90% 5%, var(--anime-lavanda), transparent),
+  rgb(20 28 62 / 0.6);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -70,43 +72,12 @@
 
 /* Botón principal con degradado cielo → lavanda */
 .boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: var(--tap-min);
-  padding: 0 18px;
-  border-radius: 999px;
-  font-weight: 600;
-  color: #0a1030;
-  background: linear-gradient(90deg, var(--accent-anime), var(--anime-lavanda));
-  box-shadow: 0 0 18px rgb(142 197 255 / 0.35);
-  transition: transform var(--transition-fast);
-}
-
-.boton:active {
-  transform: scale(0.96);
+  composes: tecla from global;
 }
 
 /* Botón secundario de cristal */
 .botonVidrio {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: var(--tap-min);
-  padding: 0 16px;
-  border-radius: 999px;
-  font-weight: 600;
-  color: var(--color-text);
-  background: rgb(255 255 255 / 0.07);
-  border: 1px solid rgb(160 190 255 / 0.2);
-  transition: transform var(--transition-fast), background var(--transition-fast);
-}
-
-.botonVidrio:active {
-  transform: scale(0.96);
-  background: rgb(255 255 255 / 0.12);
+  composes: tecla-suave from global;
 }
 
 /* Barra de progreso con degradado y brillo */
@@ -141,19 +112,7 @@
 }
 
 .campo {
-  width: 100%;
-  min-height: var(--tap-min);
-  padding: 10px 14px;
-  border-radius: 14px;
-  color: var(--color-text);
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(160 190 255 / 0.2);
-  outline: none;
-}
-
-.campo:focus {
-  border-color: var(--accent-anime);
-  box-shadow: 0 0 0 3px rgb(142 197 255 / 0.15);
+  composes: hueco-texto from global;
 }
 
 @keyframes parpadeo {

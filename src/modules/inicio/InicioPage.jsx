@@ -8,22 +8,25 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { APARTADOS, ordenar } from './apartados.js';
-import { cargarResumen, cargarDisposicion, guardarDisposicion } from './datos.js';
+import { cargarCazador, cargarResumen, cargarDisposicion, guardarDisposicion } from './datos.js';
 import { crearMisionesBase } from '../sistema/data.js';
 import { cargarSuscripcionesIniciales } from '../economia/data.js';
+import Racha from '../sistema/components/Racha.jsx';
 import IndicadorSync from './IndicadorSync.jsx';
 import usePC from '../../shared/usePC.js';
 import styles from './InicioPage.module.css';
 
 // Memoria de Inicio mientras la app está abierta: al volver de un apartado se vuelve a la
 // misma altura, sin repetir la animación de entrada ni parpadear mientras cargan los datos
-const memoria = { scroll: 0, visto: false, resumen: undefined, disposicion: undefined };
+const memoria = { scroll: 0, visto: false, resumen: undefined, disposicion: undefined, cazador: undefined };
 
 export default function InicioPage() {
   // Mientras llegan los datos se usan los de la última vez (así no parpadea al volver)
   const resumen = useLiveQuery(cargarResumen, [], memoria.resumen);
   const disposicion = useLiveQuery(cargarDisposicion, [], memoria.disposicion);
+  const cazador = useLiveQuery(cargarCazador, [], memoria.cazador);
   memoria.resumen = resumen;
+  memoria.cazador = cazador;
   memoria.disposicion = disposicion;
   // La animación de entrada de las tarjetas, solo la primera vez que se abre Inicio
   const [conEntrada] = useState(() => !memoria.visto);
@@ -180,6 +183,12 @@ export default function InicioPage() {
                 <span className={styles.nombre}>{a.nombre}</span>
                 <span className={styles.dato}>{oculto ? 'Oculto' : (resumen?.[a.id] ?? '\u00a0')}</span>
               </span>
+              {a.id === 'sistema' && cazador && !editando && (
+                <span className={styles.cazador}>
+                  <span className={styles.nivel}>Nv. {cazador.nivel}</span>
+                  <Racha dias={cazador.racha} />
+                </span>
+              )}
             </>
           );
           const clases = [

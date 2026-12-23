@@ -5,6 +5,7 @@ import { crearMisionesBase } from './data.js';
 import EstadoPage from './pages/EstadoPage.jsx';
 import MisionesPage from './pages/MisionesPage.jsx';
 import RetosPage from './pages/RetosPage.jsx';
+import LogrosPage from './pages/LogrosPage.jsx';
 import sistema from './sistema.module.css';
 
 export default function SistemaPage() {
@@ -20,6 +21,7 @@ export default function SistemaPage() {
         <Route index element={<EstadoPage />} />
         <Route path="misiones" element={<MisionesPage />} />
         <Route path="retos" element={<RetosPage />} />
+        <Route path="logros" element={<LogrosPage />} />
         <Route path="*" element={<Navigate to="/sistema" replace />} />
       </Routes>
     </div>

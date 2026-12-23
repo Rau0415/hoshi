@@ -19,7 +19,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px;
+  padding: 16px;
 }
 
 .pegar {
@@ -70,31 +70,19 @@
 /* ---------- Pestañas ---------- */
 
 .pestanas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  background: rgb(0 0 0 / 0.3);
-  border: 1px solid rgb(200 185 255 / 0.15);
-  border-radius: 24px;
+  composes: carril from global;
 }
 
 .pestana {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 40px;
+  composes: carril-opcion from global;
+  /* Tres pestañas con su número: así caben en una línea */
+  padding: 0 4px;
   font-size: 14px;
-  font-weight: 600;
-  color: #b7a8d6;
-  border-radius: 20px;
-  transition: background var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
 }
 
 .pestanaActiva {
-  color: #0f1a08;
-  background: var(--accent-musica);
+  composes: opcion-elegida from global;
 }
 
 .numero {

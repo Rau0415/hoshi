@@ -51,26 +51,11 @@
 }
 
 .filtro {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--color-text-muted);
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(160 190 255 / 0.15);
-  transition: all var(--transition-fast);
+  composes: filtro-ficha from global;
 }
 
 .activo {
-  color: #0a1030;
-  background: linear-gradient(90deg, var(--accent-anime), var(--anime-lavanda));
-  border-color: transparent;
-  box-shadow: 0 0 14px rgb(142 197 255 / 0.4);
+  composes: opcion-elegida from global;
 }
 
 .contador {

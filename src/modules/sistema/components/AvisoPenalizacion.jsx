@@ -6,12 +6,13 @@ import { aceptarPenalizacion, diasFallados } from '../data.js';
 import { esperarSync } from '../../../sync/engine.js';
 import { useSync } from '../../../sync/useSync.js';
 import estatua from '../assets/estatua.jpg';
+import AvisoResumen from './AvisoResumen.jsx';
 import VentanaSistema from './VentanaSistema.jsx';
 import sistema from '../sistema.module.css';
 import styles from './Avisos.module.css';
 
 export default function AvisoPenalizacion() {
-  const [fallados, setFallados] = useState([]);
+  const [fallados, setFallados] = useState(null); // null: todavía no se ha mirado
 
   const comprobar = useCallback(() => {
     // Primero se sincroniza: quizá las misiones se marcaron en otro dispositivo
@@ -32,7 +33,9 @@ export default function AvisoPenalizacion() {
     if (ultimaSync) comprobar();
   }, [ultimaSync, comprobar]);
 
-  if (!fallados.length) return null;
+  if (!fallados) return null;
+  // Sin penalización (o ya cerrada), puede salir el resumen semanal
+  if (!fallados.length) return <AvisoResumen />;
 
   const cerrar = async () => {
     await aceptarPenalizacion();

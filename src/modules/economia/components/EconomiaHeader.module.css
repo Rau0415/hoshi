@@ -51,28 +51,16 @@
 
 /* Pestañas Gastos / Suscripciones, como gotas de slime */
 .pestanas {
-  display: flex;
-  gap: 8px;
-  padding: 10px 16px 4px;
+  composes: carril from global;
+  margin: 12px 16px 4px;
 }
 
 .pestana {
-  flex: 1;
-  min-height: 44px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  color: #9fc3d6;
-  border: 1px solid rgb(94 200 240 / 0.3);
-  border-radius: 999px;
-  background: rgb(94 200 240 / 0.06);
+  composes: carril-opcion from global;
 }
 
 .activa {
-  color: #062030;
-  background: var(--accent-economia);
-  border-color: var(--accent-economia);
-  box-shadow: 0 0 14px rgb(94 200 240 / 0.45);
+  composes: opcion-elegida from global;
 }
 
 @keyframes entrar {
@@ -85,11 +73,11 @@
 /* ---------- PC ---------- */
 @media (min-width: 1000px) {
   .pestanas {
-    padding: 18px var(--borde-pc) 0;
+    width: max-content;
+    margin: 18px var(--borde-pc) 0;
   }
 
   .pestana {
-    flex: none;
     padding: 0 28px;
   }
 }

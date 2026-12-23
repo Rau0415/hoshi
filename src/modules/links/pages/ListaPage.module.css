@@ -17,6 +17,14 @@
   color: var(--accent-links);
   text-decoration: underline;
   text-underline-offset: 3px;
+  position: relative;
+}
+
+/* Zona táctil de 44 px alrededor del texto */
+.enlaceLibro::after {
+  content: '';
+  position: absolute;
+  inset: -14px -10px;
 }
 
 /* ---------- Nueva carta ---------- */
@@ -25,7 +33,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px 14px 14px;
+  padding: 16px;
 }
 
 .nuevoTitulo {
@@ -50,16 +58,6 @@
   min-width: 0;
 }
 
-.manual button {
-  color: #1a1a1a;
-  border-color: #7a7465;
-  background: transparent;
-}
-
-.manual button:disabled {
-  opacity: 0.4;
-}
-
 .aviso {
   font-size: 14px;
   font-weight: 600;
@@ -80,7 +78,7 @@
   overflow-x: auto;
   scrollbar-width: none;
   margin: 0 -16px;
-  padding: 0 16px;
+  padding: 2px 16px 6px;
 }
 
 .filtros::-webkit-scrollbar {
@@ -88,20 +86,17 @@
 }
 
 .filtro {
-  flex-shrink: 0;
-  min-height: 38px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #e9f3e6;
-  border: 1.5px solid color-mix(in srgb, var(--color) 70%, transparent);
-  border-radius: 20px;
+  composes: filtro-ficha from global;
+  border-color: color-mix(in srgb, var(--color) 70%, transparent);
 }
 
 .filtroActivo {
-  color: #0c1a14;
-  background: var(--color);
-  border-color: var(--color);
+  composes: opcion-elegida from global;
+  /* Cada categoría conserva su color */
+  --tecla-letra: #0c1a14;
+  --tecla-color: color-mix(in srgb, var(--color) 70%, #fff);
+  --tecla-canto: color-mix(in srgb, var(--color) 55%, #000);
+  border-color: transparent;
 }
 
 /* ---------- Cartas ---------- */

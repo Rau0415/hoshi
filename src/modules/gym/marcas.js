@@ -120,11 +120,12 @@ function contarRecords(marcas) {
 /**
  * Estado de cada ejercicio clave: objetivo, marca actual (la última), mejor marca,
  * porcentaje y rango (de la actual), récords batidos e historial (de más reciente a más antigua).
+ * Con `hasta` ('YYYY-MM-DD') se ignoran las marcas posteriores a ese día.
  */
-export async function cargarEjercicios() {
+export async function cargarEjercicios(hasta) {
   const [marcas, objetivos] = await Promise.all([db.marcas.toArray(), cargarObjetivosGuardados()]);
   return EJERCICIOS.map((e) => {
-    const propias = marcas.filter((m) => m.ejercicio === e.id);
+    const propias = marcas.filter((m) => m.ejercicio === e.id && (!hasta || m.fecha <= hasta));
     const objetivo = objetivos[e.id] ?? e.objetivo;
     const historial = [...propias].sort(cronologico).reverse();
     const actual = historial.length ? historial[0].valor : null;
@@ -166,8 +167,8 @@ export const borrarMarca = (id) => db.marcas.delete(id);
 export const XP_RECORD = 25; // cada vez que se bate una marca
 export const XP_RANGO = 100; // por cada rango actual de un músculo (D = 100 … S = 500)
 
-/** XP que dan las marcas: récords batidos y rango actual de cada músculo (si baja, resta). */
-export async function xpMarcas() {
-  const ejercicios = await cargarEjercicios();
+/** XP que dan las marcas: récords batidos y rango actual de cada músculo (si baja, resta). `hasta`: las que daban ese día. */
+export async function xpMarcas(hasta) {
+  const ejercicios = await cargarEjercicios(hasta);
   return ejercicios.reduce((s, e) => s + e.records * XP_RECORD + Math.max(0, e.rango) * XP_RANGO, 0);
 }

@@ -1,5 +1,6 @@
 /* Reset mínimo y estilos base */
 @import './variables.css';
+@import './base.css';
 @import './pc.css';
 
 *,
@@ -62,6 +63,28 @@ select {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Botones y enlaces como en una app: responden al primer toque (sin esperar al doble toque
+   del zoom) y mantenerlos pulsados no selecciona su texto ni abre el menú de Safari */
+button,
+a {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Con una ventana abierta, lo de detrás no se mueve */
+[role='dialog'],
+[role='alertdialog'] {
+  overscroll-behavior: contain;
+}
+
+@media (hover: none) {
+  body:has([role='dialog'], [role='alertdialog']) {
+    overflow: hidden;
+  }
 }
 
 /* Respeta a quien prefiere menos movimiento */

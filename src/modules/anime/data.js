@@ -1,5 +1,6 @@
 // Lógica de datos del apartado Anime: lista, estados, progreso,
 // actualización desde AniList y portadas guardadas en el dispositivo.
+import { format } from 'date-fns';
 import { db } from '../../db/db.js';
 import { actualizarVarios, aFicha, buscarSecuelas } from './anilist.js';
 import listaInicial from './listaInicial.json';
@@ -94,7 +95,10 @@ export async function cambiarProgreso(id, nuevo) {
     else if (a.emision !== 'FINISHED' && progreso >= emitidos && emitidos > 0) estado = 'aldia';
     else if (progreso > 0) estado = 'viendo';
   }
-  await db.animes.update(id, { progreso, estado, updatedAt: Date.now() });
+  // Episodios vistos cada día ({ 'YYYY-MM-DD': n }), para el resumen semanal
+  const hoy = format(new Date(), 'yyyy-MM-dd');
+  const vistos = { ...a.vistos, [hoy]: Math.max(0, (a.vistos?.[hoy] ?? 0) + progreso - a.progreso) };
+  await db.animes.update(id, { progreso, estado, vistos, updatedAt: Date.now() });
   return estado;
 }
 

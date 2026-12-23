@@ -259,6 +259,24 @@
   text-shadow: 0 1px 4px #000;
 }
 
+/* Nivel y racha en la tarjeta de Sistema */
+.cazador {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-shadow: 0 1px 4px #000;
+}
+
+.nivel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #e6f7ff;
+}
+
 /* ---------- Modo editar ---------- */
 
 /* Las tarjetas tiemblan un poco, como al editar la pantalla de inicio del iPhone */

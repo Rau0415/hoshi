@@ -31,7 +31,8 @@ export default function useDeslizarPestanas(ids, actual, ir) {
     let inicio = null;
     const alTocar = (e) => {
       const x = e.touches[0]?.clientX ?? 0;
-      if (e.touches.length !== 1 || x < BORDE || x > window.innerWidth - BORDE || zonaPropia(e.target)) {
+      // (con una ventana abierta, el gesto no es para las pestañas de detrás)
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]') || e.touches.length !== 1 || x < BORDE || x > window.innerWidth - BORDE || zonaPropia(e.target)) {
         inicio = null;
         return;
       }

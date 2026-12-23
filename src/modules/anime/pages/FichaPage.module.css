@@ -94,26 +94,15 @@
 }
 
 .estado {
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(160 190 255 / 0.15);
-  transition: all var(--transition-fast);
+  composes: filtro-ficha from global;
 }
 
 .estadoActivo {
-  color: #0a1030;
-  background: linear-gradient(90deg, var(--accent-anime), var(--anime-lavanda));
-  border-color: transparent;
-  box-shadow: 0 0 14px rgb(142 197 255 / 0.4);
+  composes: opcion-elegida from global;
 }
 
 .bloque {
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -151,9 +140,8 @@
 
 .crunchy {
   align-self: stretch;
-  /* Naranja de Crunchyroll mezclado con el degradado del apartado */
-  background: linear-gradient(90deg, #ff8a3d, #ffb36b);
-  box-shadow: 0 0 18px rgb(255 138 61 / 0.35);
+  --tecla-textura: linear-gradient(90deg, #ff8a3d, #ffb36b);
+  --tecla-canto: #a8501a;
 }
 
 .etiqueta {

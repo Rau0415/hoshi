@@ -88,14 +88,12 @@
 
 /* Tarjeta de pizarra: borde de tiza discontinuo */
 .pizarra {
-  position: relative;
+  composes: lamina from global;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border-radius: 14px;
   background: rgb(255 255 255 / 0.03);
-  border: 1.5px dashed rgb(238 240 232 / 0.3);
   animation: aparecer 500ms ease-out both;
 }
 
@@ -125,35 +123,16 @@
 /* ---------- Botones ---------- */
 
 .boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  min-height: 50px;
-  padding: 0 16px;
-  border-radius: 12px;
-  font-weight: 600;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.boton:active {
-  transform: scale(0.97);
-}
-
-.boton:disabled {
-  opacity: 0.5;
 }
 
 .principal {
-  color: var(--on-accent);
-  background: var(--accent-ajustes);
-  box-shadow: 0 0 18px rgb(182 227 90 / 0.3);
+  composes: tecla from global;
 }
 
 .secundario {
-  color: var(--tiza);
+  composes: tecla-suave from global;
   background: rgb(22 27 24 / 0.75);
-  border: 1.5px solid rgb(182 227 90 / 0.6);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }

@@ -33,59 +33,22 @@
 
 /* Panel de cristal mojado */
 .panel {
-  background: rgb(40 26 60 / 0.55);
-  border: 1px solid rgb(200 185 255 / 0.18);
-  border-radius: 16px;
+  composes: lamina from global;
+  background:
+  linear-gradient(100deg, transparent 49.5%, rgb(200 185 255 / 0.11) 50%, transparent 50.5%) 0 0 / 29px 80px,
+  rgb(40 26 60 / 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
 /* Botón principal: verde Reze */
 .boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 18px;
-  font-weight: 700;
-  color: #0f1a08;
-  background: var(--accent-musica);
-  border-radius: 24px;
-  box-shadow: 0 0 18px rgb(155 227 109 / 0.35);
-  transition: transform var(--transition-fast);
-}
-
-.boton:active {
-  transform: scale(0.97);
-}
-
-.boton:disabled {
-  opacity: 0.45;
+  composes: tecla from global;
 }
 
 /* Botón secundario */
 .secundario {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 16px;
-  font-weight: 600;
-  color: #ece4ff;
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(200 185 255 / 0.25);
-  border-radius: 24px;
-}
-
-.secundario:active {
-  background: rgb(255 255 255 / 0.12);
-}
-
-.secundario:disabled {
-  opacity: 0.4;
+  composes: tecla-suave from global;
 }
 
 .peligro {
@@ -94,22 +57,11 @@
 }
 
 .campo {
-  width: 100%;
-  min-height: 48px;
-  padding: 8px 14px;
-  color: #ece4ff;
-  background: rgb(0 0 0 / 0.3);
-  border: 1px solid rgb(200 185 255 / 0.25);
-  border-radius: 24px;
-  outline: none;
+  composes: hueco-texto from global;
 }
 
 .campo::placeholder {
   color: #8f80ad;
-}
-
-.campo:focus {
-  border-color: var(--accent-musica);
 }
 
 /* Título tipo cartel de cine */

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T00:39:55.874Z",
+  "generatedAt": "2026-12-23T01:04:10.673Z",
   "title": "Design System: Hoshi",
   "extensions": {
     "colorMeta": {
@@ -676,33 +676,33 @@
       "name": "Botón de Gym",
       "kind": "button",
       "refersTo": "button-gym",
-      "description": "Acción principal de Gym: se hunde en la página.",
+      "description": "Tecla carmesí con trama de puntos.",
       "html": "<button class=\"ds-gym\">Entreno de hoy</button>",
-      "css": ".ds-gym{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:56px;padding:0 28px;font:400 26px 'Bebas Neue','Oswald',Impact,sans-serif;letter-spacing:.08em;color:var(--paper);background:var(--crimson);border:2px solid var(--ink);border-radius:3px;box-shadow:4px 4px 0 var(--paper);} .ds-gym:hover{filter:brightness(1.15);} .ds-gym:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-gym:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--paper);}"
+      "css": ".ds-gym{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 18px;border-radius:14px;color:var(--paper);background:radial-gradient(rgb(0 0 0 / .22) 1px,transparent 1.4px) 0 0/6px 6px,var(--crimson);box-shadow:0 4px 0 #7d141b;} .ds-gym:hover{filter:brightness(1.15);} .ds-gym:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-gym:active{transform:translateY(3px);box-shadow:0 1px 0 #7d141b;}"
     },
     {
       "name": "Botón de Anime",
       "kind": "button",
       "refersTo": "button-anime",
-      "description": "Acción principal de Anime: pastilla de cielo a lavanda.",
+      "description": "Tecla de azul cielo a lavanda.",
       "html": "<button class=\"ds-anime\">+1 episodio</button>",
-      "css": ".ds-anime{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:44px;padding:0 18px;border-radius:999px;color:#0a1030;background:linear-gradient(90deg,var(--accent-anime),var(--anime-lavanda));box-shadow:0 0 18px rgb(142 197 255 / .35);} .ds-anime:hover{filter:brightness(1.15);} .ds-anime:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-anime:active{transform:scale(.96);}"
+      "css": ".ds-anime{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 18px;border-radius:14px;color:#0a1030;background:linear-gradient(90deg,var(--accent-anime),var(--anime-lavanda));box-shadow:0 4px 0 #5868b8;} .ds-anime:hover{filter:brightness(1.15);} .ds-anime:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-anime:active{transform:translateY(3px);box-shadow:0 1px 0 #5868b8;}"
     },
     {
       "name": "Botón de Economía",
       "kind": "button",
       "refersTo": "button-economia",
-      "description": "Color plano con canto; Links y Calendario usan la misma construcción.",
+      "description": "Tecla con el brillo de un slime.",
       "html": "<button class=\"ds-eco\">Apuntar gasto</button>",
-      "css": ".ds-eco{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 18px;font-weight:700;color:#062030;background:var(--accent-economia);border-radius:14px;box-shadow:0 3px 0 #2a7fa3;} .ds-eco:hover{filter:brightness(1.15);} .ds-eco:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-eco:active{transform:translateY(2px);box-shadow:0 1px 0 #2a7fa3;}"
+      "css": ".ds-eco{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 18px;border-radius:14px;color:#062030;background:radial-gradient(ellipse at 25% 0%,rgb(255 255 255 / .5),transparent 50%),var(--accent-economia);box-shadow:0 4px 0 #2a7fa3;} .ds-eco:hover{filter:brightness(1.15);} .ds-eco:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-eco:active{transform:translateY(3px);box-shadow:0 1px 0 #2a7fa3;}"
     },
     {
       "name": "Botón del Sistema",
       "kind": "button",
       "refersTo": "button-sistema",
-      "description": "Borde luminoso y mayúsculas espaciadas.",
-      "html": "<button class=\"ds-sis\">Aceptar</button>",
-      "css": ".ds-sis{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 24px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#e6f7ff;background:rgb(30 90 180 / .25);border:1px solid rgb(110 195 255 / .7);border-radius:3px;box-shadow:0 0 10px rgb(60 160 255 / .25);} .ds-sis:hover{filter:brightness(1.15);} .ds-sis:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-sis:active{transform:scale(.98);background:rgb(30 90 180 / .45);}"
+      "description": "Tecla azul eléctrico con rayas.",
+      "html": "<button class=\"ds-sis\">Añadir</button>",
+      "css": ".ds-sis{display:inline-flex;align-items:center;justify-content:center;min-width:44px;cursor:pointer;border:none;font:600 16px 'Inter',system-ui,sans-serif;transition:transform 150ms ease,box-shadow 150ms ease,filter 150ms ease;min-height:48px;padding:0 18px;border-radius:14px;color:#021022;background:repeating-linear-gradient(62deg,rgb(255 255 255 / .16) 0 1px,transparent 1px 12px),var(--accent-sistema);box-shadow:0 4px 0 #17568f;} .ds-sis:hover{filter:brightness(1.15);} .ds-sis:focus-visible{outline:2px solid #fff;outline-offset:2px;} .ds-sis:active{transform:translateY(3px);box-shadow:0 1px 0 #17568f;}"
     },
     {
       "name": "Estrella de Inicio",
@@ -717,7 +717,7 @@
       "kind": "input",
       "description": "Campo hundido; al enfocar, borde y anillo del acento.",
       "html": "<input class=\"ds-campo\" aria-label=\"Importe\" placeholder=\"0,00 €\">",
-      "css": ".ds-campo{min-height:48px;padding:0 14px;font:400 17px 'Inter',system-ui,sans-serif;color:#eaf8ff;background:rgb(0 0 0 / .25);border:1px solid rgb(94 200 240 / .3);border-radius:12px;} .ds-campo:focus{outline:none;border-color:var(--accent-economia);box-shadow:0 0 0 3px rgb(94 200 240 / .2);}"
+      "css": ".ds-campo{min-height:48px;padding:0 14px;font:400 17px 'Inter',system-ui,sans-serif;color:#eaf8ff;background:rgb(0 0 0 / .25);border:1.5px solid rgb(94 200 240 / .35);border-radius:14px;} .ds-campo:focus{outline:none;border-color:var(--accent-economia);box-shadow:0 0 0 3px rgb(94 200 240 / .2);}"
     },
     {
       "name": "Placa de rango",
@@ -729,16 +729,16 @@
     {
       "name": "Viñeta de Gym",
       "kind": "card",
-      "description": "Panel de manga con rayado, borde crema y sombra dura.",
+      "description": "Panel de manga con rayado y borde crema.",
       "html": "<div class=\"ds-vineta\">Días este mes</div>",
-      "css": ".ds-vineta{padding:14px;font:400 16px 'Inter',system-ui,sans-serif;color:var(--color-text);background:repeating-linear-gradient(-45deg,rgb(239 230 210 / .025) 0 1px,transparent 1px 7px),var(--color-surface);border:2px solid rgb(239 230 210 / .85);border-radius:3px;box-shadow:4px 4px 0 var(--ink);}"
+      "css": ".ds-vineta{padding:14px;font:400 16px 'Inter',system-ui,sans-serif;color:var(--color-text);background:repeating-linear-gradient(-45deg,rgb(239 230 210 / .025) 0 1px,transparent 1px 7px),var(--color-surface);border:2px solid rgb(239 230 210 / .85);border-radius:18px;box-shadow:0 8px 22px rgb(0 0 0 / .3);}"
     },
     {
       "name": "Ventana del Sistema",
       "kind": "card",
       "description": "Panel azul con borde luminoso y dos esquinas marcadas.",
       "html": "<div class=\"ds-ventana\">Misión diaria</div>",
-      "css": ".ds-ventana{position:relative;padding:16px 14px;font:600 15px 'Inter',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sistema-cian);background:linear-gradient(180deg,rgb(8 22 48 / .88),rgb(3 9 22 / .92));border:1px solid rgb(110 195 255 / .65);border-radius:3px;box-shadow:0 0 14px rgb(60 160 255 / .35),inset 0 0 22px rgb(60 160 255 / .12);} .ds-ventana::before,.ds-ventana::after{content:'';position:absolute;width:18px;height:18px;border:0 solid #d6f2ff;} .ds-ventana::before{top:-2px;left:-2px;border-width:2px 0 0 2px;} .ds-ventana::after{bottom:-2px;right:-2px;border-width:0 2px 2px 0;}"
+      "css": ".ds-ventana{position:relative;padding:16px 14px;font:600 15px 'Inter',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sistema-cian);background:linear-gradient(180deg,rgb(8 22 48 / .88),rgb(3 9 22 / .92));border:1.5px solid rgb(110 195 255 / .65);border-radius:18px;box-shadow:0 0 14px rgb(60 160 255 / .35),inset 0 0 22px rgb(60 160 255 / .12);} .ds-ventana::before,.ds-ventana::after{content:'';position:absolute;width:28px;height:28px;border:0 solid #d6f2ff;} .ds-ventana::before{top:-2px;left:-2px;border-width:2px 0 0 2px;border-top-left-radius:18px;} .ds-ventana::after{bottom:-2px;right:-2px;border-width:0 2px 2px 0;border-bottom-right-radius:18px;}"
     },
     {
       "name": "Tarjeta de Inicio",
@@ -756,7 +756,7 @@
       "Tema oscuro siempre; cada apartado tiene su propia noche, no un negro común.",
       "Un acento por apartado, que tiñe botones, bordes, foco y su tarjeta en Inicio.",
       "Títulos muy grandes en Bebas Neue sobre fotos que se funden con el fondo.",
-      "Botones y paneles emparentados, con el toque de su mundo en el color, el borde y la textura (dirección; hoy cada apartado tiene los suyos).",
+      "Botones y paneles emparentados, con el toque de su mundo en el color, el borde y la textura.",
       "El movimiento es ambiente en los fondos y espectáculo solo en los logros."
     ],
     "rules": [
@@ -792,12 +792,12 @@
       },
       {
         "name": "The Un Material Rule",
-        "body": "Un apartado no mezcla sistemas de sombra: donde hay tinta no hay cristal, y donde hay luz de ventana no hay canto.",
+        "body": "El canto es de todos; el resto de efectos no se mezcla: donde hay tinta no hay cristal, y donde hay cristal no hay luz de ventana.",
         "section": "elevation"
       },
       {
         "name": "The Misma Familia Rule",
-        "body": "Decisión del usuario (2026-12-23) para futuras mejoras: todos los botones y paneles comparten una base (misma forma, mismo tamaño y misma respuesta al pulsar), y cada apartado pone su toque en el color, el borde y la textura. Los valores de esa base están por decidir con el usuario.",
+        "body": "Decisión del usuario (2026-12-23): todos los botones y paneles comparten una base (misma forma, mismo tamaño y misma respuesta al pulsar), y cada apartado pone su toque en el color, el borde y la textura. La base se llama **Tecla** y está en `src/styles/base.css` (`tecla`, `tecla-suave`, `lamina` y `hueco-texto`); cada apartado la usa con `composes` y solo cambia sus variables:",
         "section": "components"
       }
     ],
@@ -826,6 +826,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "c6e5219ca38d8d083990347f21afbd1c63b31558c0e9e0f5ee120340557b3a52"
+    "digest": "a4d6f1180a7a787629370978cc85e6618bbc7d0bd11afacc5c416dcc25bd4645"
   }
 }

@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px;
+  padding: 16px;
 }
 
 .placa {
@@ -23,8 +23,7 @@
   line-height: 1;
   color: var(--rango);
   border: 3px solid var(--rango);
-  border-radius: 3px;
-  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 14px;
 }
 
 .datos {
@@ -67,7 +66,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 14px;
+  padding: 16px;
 }
 
 .etiqueta {
@@ -82,30 +81,21 @@
 }
 
 .campo {
-  width: 100%;
-  min-height: var(--tap-min);
-  padding: 8px 12px;
+  composes: hueco-texto from global;
   font-family: var(--font-body);
   color: var(--ink);
   background: #fff8ea;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  outline: none;
+  border-color: var(--ink);
 }
 
 .campo:focus {
-  box-shadow: 3px 3px 0 var(--crimson);
+  border-color: var(--crimson);
 }
 
 .formulario button,
 .objetivoForm button {
   position: relative;
   z-index: 1;
-}
-
-.formulario button:disabled,
-.objetivoForm button:disabled {
-  opacity: 0.45;
 }
 
 .objetivoForm {

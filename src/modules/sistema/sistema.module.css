@@ -44,6 +44,31 @@
     inset 0 0 22px rgb(60 160 255 / 0.12);
 }
 
+/* Panel de las pantallas: la misma ventana con la forma común de toda la app */
+.panel {
+  composes: ventana;
+  composes: lamina from global;
+  padding: 16px;
+  border: var(--panel-borde);
+  border-radius: var(--panel-radio);
+  box-shadow: var(--panel-luz);
+}
+
+/* Las esquinas luminosas siguen la curva */
+.panel::before,
+.panel::after {
+  width: 28px;
+  height: 28px;
+}
+
+.panel::before {
+  border-top-left-radius: var(--panel-radio);
+}
+
+.panel::after {
+  border-bottom-right-radius: var(--panel-radio);
+}
+
 /* Esquinas más brillantes (arriba a la izquierda y abajo a la derecha) */
 .ventana::before,
 .ventana::after {
@@ -166,6 +191,17 @@
   font-weight: 600;
 }
 
+/* La "!" se ve de 31 px de alto; el dedo tiene 44 */
+.rotuloBoton {
+  position: relative;
+}
+
+.rotuloBoton::after {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+}
+
 @keyframes llamar {
   50% {
     text-shadow: 0 0 10px #4fb3ff, 0 0 20px #4fb3ff;
@@ -203,30 +239,17 @@
   border-bottom: 3px double rgb(168 230 255 / 0.8);
 }
 
-/* Botón del Sistema: borde luminoso y texto en mayúsculas */
+/* Botón del Sistema: azul eléctrico con rayas */
 .boton {
+  composes: tecla from global;
   width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #e6f7ff;
-  background: rgb(30 90 180 / 0.25);
-  border: 1px solid rgb(110 195 255 / 0.7);
-  border-radius: 3px;
-  box-shadow: 0 0 10px rgb(60 160 255 / 0.25);
-  transition: transform var(--transition-fast), background var(--transition-fast);
-}
-
-.boton:active {
-  transform: scale(0.98);
-  background: rgb(30 90 180 / 0.45);
 }
 
 /* Botón discreto (texto) */
 .enlace {
+  /* También en los enlaces <a>: con display inline no tendrían los 44 px de alto */
+  display: inline-flex;
+  align-items: center;
   min-height: var(--tap-min);
   padding: 0 6px;
   font-size: 13px;
@@ -238,18 +261,7 @@
 
 /* Campo de texto del Sistema */
 .campo {
-  width: 100%;
-  min-height: var(--tap-min);
-  padding: 8px 12px;
-  background: rgb(3 9 22 / 0.8);
-  border: 1px solid rgb(110 195 255 / 0.4);
-  border-radius: 3px;
-  outline: none;
-}
-
-.campo:focus {
-  border-color: var(--accent-sistema);
-  box-shadow: 0 0 8px rgb(60 160 255 / 0.4);
+  composes: hueco-texto from global;
 }
 
 .campo::placeholder {

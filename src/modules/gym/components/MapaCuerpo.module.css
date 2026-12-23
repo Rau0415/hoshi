@@ -64,7 +64,7 @@
   min-height: 60px;
   padding: 8px 10px;
   border: 1.5px solid rgb(239 230 210 / 0.35);
-  border-radius: 2px;
+  border-radius: 12px;
   transition: transform var(--transition-fast);
 }
 
@@ -108,8 +108,7 @@
   line-height: 1;
   color: var(--rango);
   border: 2px solid var(--rango);
-  border-radius: 2px;
-  box-shadow: 2px 2px 0 var(--ink);
+  border-radius: 10px;
 }
 
 .info {

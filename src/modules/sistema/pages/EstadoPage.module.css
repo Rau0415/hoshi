@@ -227,9 +227,7 @@
 }
 
 .botonEnlace {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-decoration: none;
 }
 
 /* ---------- Estadísticas ---------- */
@@ -272,8 +270,19 @@
   line-height: 1;
   color: #e6f7ff;
   border: 1px solid var(--accent-sistema);
-  border-radius: 3px;
+  border-radius: 10px;
   box-shadow: 0 0 8px rgb(60 160 255 / 0.4);
+}
+
+/* Zona táctil de 44 px aunque se vea más pequeño */
+.mas {
+  position: relative;
+}
+
+.mas::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
 }
 
 .mas:active {
@@ -290,6 +299,31 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 400;
+}
+
+/* Resumen semanal y logros, al pie de Estado */
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.enlaces a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nuevos {
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #1a1400;
+  background: #ffd84a;
+  border-radius: 999px;
 }
 
 /* ---------- Retos ---------- */

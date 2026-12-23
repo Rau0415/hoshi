@@ -9,19 +9,20 @@
 }
 
 .campo input {
-  min-height: 46px;
-  padding: 0 12px;
-  border-radius: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--tecla-radio);
   /* 16px: con menos, el iPhone hace zoom al escribir */
   font-size: 16px;
-  color: var(--tiza);
-  background: rgb(0 0 0 / 0.25);
-  border: 1.5px solid rgb(238 240 232 / 0.25);
+  color: var(--campo-letra);
+  background: var(--campo-fondo);
+  border: 1.5px solid var(--campo-borde);
 }
 
 .campo input:focus-visible {
   outline: none;
-  border-color: var(--accent-ajustes);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .codigoCampo {
@@ -69,7 +70,7 @@
 .dispositivos button {
   min-height: 44px;
   padding: 4px 10px;
-  border-radius: 10px;
+  border-radius: var(--tecla-radio);
   font-size: 14px;
   color: var(--tiza);
   border: 1.5px dashed rgb(238 240 232 / 0.3);

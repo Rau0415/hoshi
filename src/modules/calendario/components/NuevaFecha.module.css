@@ -5,23 +5,15 @@
 }
 
 .tipos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  composes: carril from global;
 }
 
 .tipo {
-  min-height: 44px;
-  font-weight: 600;
-  color: #dfe9e2;
-  border: 1px solid rgb(168 213 186 / 0.3);
-  border-radius: 12px;
+  composes: carril-opcion from global;
 }
 
 .elegido {
-  color: #0f1d16;
-  background: var(--accent-calendario);
-  border-color: var(--accent-calendario);
+  composes: opcion-elegida from global;
 }
 
 .fila {
@@ -79,7 +71,7 @@
   font-size: 22px;
   line-height: 1;
   border: 1px solid rgb(168 213 186 / 0.25);
-  border-radius: 12px;
+  border-radius: var(--tecla-radio);
   background: rgb(0 0 0 / 0.2);
 }
 

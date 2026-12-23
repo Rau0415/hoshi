@@ -1,0 +1,260 @@
+/* Base común "Tecla": la misma forma, tamaño y respuesta para los botones, paneles y campos
+   de todos los apartados. Cada uno pone su toque (color, borde y textura) con las variables
+   de abajo, y usa estas clases desde su CSS con: composes: tecla from global; */
+
+/* También en [data-module]: --accent cambia ahí, y aquí se resolvería con el de :root */
+:root,
+[data-module] {
+  --tecla-radio: 14px;
+  --panel-radio: 18px;
+  --tecla-color: var(--accent);
+  --tecla-letra: var(--on-accent);
+  --tecla-canto: #0008;              /* el borde de abajo, que se aplasta al pulsar */
+  --tecla-textura: none;
+  --suave-letra: var(--color-text);
+  --suave-borde: var(--color-border);
+  --suave-fondo: rgb(255 255 255 / 0.06);
+  --opcion-letra: rgb(240 240 245 / 0.78);   /* opciones sin elegir */
+  --panel-borde: 1.5px solid var(--color-border);
+  --panel-luz: 0 0 #0000;            /* detalle interior del borde, si lo hay */
+  --campo-letra: var(--color-text);
+  --campo-borde: var(--color-border);
+  --campo-fondo: rgb(0 0 0 / 0.25);
+}
+
+/* ---------- Botones ---------- */
+
+.tecla,
+.tecla-suave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  font: 600 16px/1.25 var(--font-body);
+  text-align: center;
+  border-radius: var(--tecla-radio);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Principal: el color del apartado con su canto */
+.tecla {
+  color: var(--tecla-letra);
+  background: var(--tecla-textura), var(--tecla-color);
+  box-shadow: 0 4px 0 var(--tecla-canto);
+}
+
+/* Secundario: la misma tecla, casi transparente */
+.tecla-suave {
+  color: var(--suave-letra);
+  background: var(--suave-fondo);
+  border: 1.5px solid var(--suave-borde);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tecla-canto) 65%, transparent);
+}
+
+/* Al pulsar se hunde */
+.tecla:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--tecla-canto);
+}
+
+.tecla-suave:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--tecla-canto) 65%, transparent);
+}
+
+.tecla:disabled,
+.tecla-suave:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Paneles (el fondo lo pone cada apartado) ---------- */
+
+.lamina {
+  position: relative;
+  border: var(--panel-borde);
+  border-radius: var(--panel-radio);
+  box-shadow: var(--panel-luz), 0 8px 22px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Campos de texto ---------- */
+
+.hueco-texto {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  color: var(--campo-letra);
+  background: var(--campo-fondo);
+  border: 1.5px solid var(--campo-borde);
+  border-radius: var(--tecla-radio);
+  outline: none;
+}
+
+.hueco-texto:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ---------- Pestañas y selectores ---------- */
+
+/* Carril: dos o tres opciones que se excluyen, en un hueco hundido */
+.carril {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px 4px 6px;
+  background: var(--campo-fondo);
+  border: 1.5px solid var(--campo-borde);
+  border-radius: var(--panel-radio);
+}
+
+.carril-opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  font: 600 15px/1.25 var(--font-body);
+  text-align: center;
+  color: var(--opcion-letra);
+  border-radius: var(--tecla-radio);
+  transition: color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Filtro: fichas sueltas, cuando hay muchas opciones */
+.filtro-ficha {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: 600 14px/1.25 var(--font-body);
+  color: var(--opcion-letra);
+  background: var(--suave-fondo);
+  border: 1.5px solid var(--campo-borde);
+  border-radius: var(--tecla-radio);
+  transition: color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* La elegida es una tecla levantada, con el color y la textura del apartado */
+.opcion-elegida {
+  color: var(--tecla-letra);
+  background: var(--tecla-textura), var(--tecla-color);
+  border-color: transparent;
+  background-origin: border-box;
+  box-shadow: 0 2px 0 var(--tecla-canto);
+}
+
+.carril-opcion:active,
+.filtro-ficha:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ---------- El toque de cada apartado ---------- */
+
+/* Gym: tinta, papel y trama de puntos */
+[data-module='gym'] {
+  --opcion-letra: rgb(239 230 210 / 0.78);
+  --tecla-color: var(--crimson);
+  --tecla-canto: #7d141b;
+  --tecla-textura: radial-gradient(rgb(0 0 0 / 0.22) 1px, transparent 1.4px) 0 0 / 6px 6px;
+  --suave-letra: var(--paper);
+  --suave-borde: rgb(239 230 210 / 0.6);
+  --panel-borde: 2px solid rgb(239 230 210 / 0.85);
+  --campo-borde: rgb(239 230 210 / 0.5);
+  --campo-fondo: var(--color-bg);
+}
+
+/* Anime: del cielo a la lavanda */
+[data-module='anime'] {
+  --opcion-letra: #b9c6ec;
+  --tecla-canto: #5868b8;
+  --tecla-textura: linear-gradient(90deg, var(--accent-anime), var(--anime-lavanda));
+  --suave-borde: rgb(142 197 255 / 0.5);
+  --panel-borde: 1.5px solid rgb(160 190 255 / 0.28);
+  --campo-borde: rgb(160 190 255 / 0.3);
+  --campo-fondo: rgb(255 255 255 / 0.06);
+}
+
+/* Sistema: luz de interfaz y rayas */
+[data-module='sistema'] {
+  --opcion-letra: #a9cfe6;
+  --tecla-canto: #17568f;
+  --tecla-textura: repeating-linear-gradient(62deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 12px);
+  --suave-letra: #e6f7ff;
+  --suave-borde: rgb(110 195 255 / 0.7);
+  --suave-fondo: rgb(30 90 180 / 0.25);
+  --panel-borde: 1.5px solid rgb(110 195 255 / 0.65);
+  --panel-luz: 0 0 14px rgb(60 160 255 / 0.35), inset 0 0 22px rgb(60 160 255 / 0.12);
+  --campo-letra: var(--sistema-cian);
+  --campo-borde: rgb(110 195 255 / 0.45);
+  --campo-fondo: rgb(3 9 22 / 0.8);
+}
+
+/* Links: carta de papel con doble filete */
+[data-module='links'] {
+  --opcion-letra: #dbe8d8;
+  --tecla-canto: #1d5e30;
+  --tecla-textura: linear-gradient(rgb(255 255 255 / 0.18), transparent 50%);
+  --suave-letra: #e9f3e6;
+  --suave-borde: rgb(233 243 230 / 0.4);
+  --panel-borde: 1.5px solid #7a7465;
+  --panel-luz: inset 0 0 0 4px #f1ecdc, inset 0 0 0 5px rgb(122 116 101 / 0.55);
+  --campo-letra: #1a1a1a;
+  --campo-borde: #7a7465;
+  --campo-fondo: #fbfaf6;
+}
+
+/* Música: gotas de lluvia */
+[data-module='musica'] {
+  --opcion-letra: #c9bce4;
+  --tecla-canto: #4c8030;
+  --tecla-textura: linear-gradient(100deg, transparent 48%, rgb(255 255 255 / 0.3) 50%, transparent 52%) 0 0 / 23px 60px;
+  --suave-letra: #ece4ff;
+  --suave-borde: rgb(200 185 255 / 0.4);
+  --panel-borde: 1.5px solid rgb(200 185 255 / 0.3);
+  --campo-letra: #ece4ff;
+  --campo-borde: rgb(200 185 255 / 0.35);
+  --campo-fondo: rgb(0 0 0 / 0.3);
+}
+
+/* Economía: el brillo de un slime */
+[data-module='economia'] {
+  --opcion-letra: #a9cbdc;
+  --tecla-canto: #2a7fa3;
+  --tecla-textura: radial-gradient(ellipse at 25% 0%, rgb(255 255 255 / 0.5), transparent 50%);
+  --suave-letra: #cdeffc;
+  --suave-borde: rgb(94 200 240 / 0.45);
+  --panel-borde: 1.5px solid rgb(94 200 240 / 0.3);
+  --campo-letra: #eaf8ff;
+  --campo-borde: rgb(94 200 240 / 0.35);
+}
+
+/* Calendario: filete de grimorio */
+[data-module='calendario'] {
+  --opcion-letra: #c3d3c9;
+  --tecla-canto: #5f8e72;
+  --suave-letra: #dfe9e2;
+  --suave-borde: rgb(168 213 186 / 0.45);
+  --panel-borde: 1.5px solid rgb(232 199 122 / 0.4);
+  --panel-luz: inset 0 0 0 4px rgb(14 23 19 / 0.6), inset 0 0 0 5px rgb(232 199 122 / 0.16);
+  --campo-letra: #eef4ef;
+  --campo-borde: rgb(168 213 186 / 0.35);
+}
+
+/* Ajustes: tiza sobre pizarra */
+[data-module='ajustes'] {
+  --tecla-canto: #66852a;
+  --suave-letra: var(--tiza);
+  --suave-borde: rgb(182 227 90 / 0.6);
+  --panel-borde: 1.5px dashed rgb(238 240 232 / 0.4);
+  --campo-letra: var(--tiza);
+  --campo-borde: rgb(238 240 232 / 0.35);
+}

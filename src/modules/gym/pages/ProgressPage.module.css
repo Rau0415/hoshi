@@ -7,32 +7,17 @@
   margin-top: 4px;
 }
 
-/* Selector Mes / Total: dos viñetas unidas */
+/* Selector Mes / Total: carril común (styles/base.css) */
 .periodo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 2px solid rgb(239 230 210 / 0.85);
-  border-radius: 3px;
-  box-shadow: 4px 4px 0 var(--ink);
-  overflow: hidden;
+  composes: carril from global;
 }
 
 .opcion {
-  min-height: var(--tap-min);
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--color-text-muted);
-  background: var(--color-surface);
-  transition: background var(--transition-fast), color var(--transition-fast);
-}
-
-.opcion:first-child {
-  border-right: 2px solid rgb(239 230 210 / 0.85);
+  composes: carril-opcion from global;
 }
 
 .activa {
-  background: var(--crimson);
-  color: var(--paper);
+  composes: opcion-elegida from global;
 }
 
 .grafica {

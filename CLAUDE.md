@@ -37,7 +37,7 @@ Una app personal con varios apartados (Gym, y más adelante otros como Economía
 | Gráficas | **Recharts** | Gráficas de progreso |
 | Fechas | **date-fns** (locale `es`) | Calendario y formatos |
 | Estilos | **CSS con variables** (CSS Modules por componente) | Control total del tema, sin dependencias extra |
-| Fuentes | **@fontsource** (auto-alojadas) | Que funcionen sin conexión |
+| Fuentes | **@fontsource** (auto-alojadas): Bebas Neue 400 e Inter 400, 600 y 700 | Que funcionen sin conexión |
 | Despliegue | **GitHub Pages** mediante **GitHub Actions** | Gratis; se publica solo al hacer push |
 
 - **Carga diferida**: cada apartado se carga con `lazy()` en `App.jsx` (con `Suspense` en `Layout.jsx`), para que la app arranque descargando solo lo necesario.
@@ -48,7 +48,8 @@ Una app personal con varios apartados (Gym, y más adelante otros como Economía
 - **Mobile-first**, pensado para iPhone:
   - `viewport-fit=cover` y márgenes con `env(safe-area-inset-*)` (notch y barra inferior).
   - Metas de iOS: `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style`, `apple-touch-icon`.
-  - Botones grandes y fáciles de pulsar (mínimo 44×44 px).
+  - Botones grandes y fáciles de pulsar (mínimo 44×44 px). Si uno se ve más pequeño, su zona táctil se amplía con `::after`.
+  - Botones y enlaces sin espera de doble toque ni selección de texto al mantenerlos pulsados, y la página no se mueve con una ventana abierta (`global.css`).
 - **Navegación** (cambiada en la Fase 9, decisión del usuario): **sin barra inferior**. La app abre en **Inicio**, un mosaico con una tarjeta por apartado; cada apartado tiene arriba a la izquierda un **botón de estrella (☆)** para volver a Inicio (sección 12).
 - **Persistencia**: pedir `navigator.storage.persist()` al iniciar para que iOS no borre los datos.
 - **Arquitectura modular**: cada apartado en su carpeta, independiente de los demás.
@@ -133,13 +134,15 @@ Imagen: `src/modules/gym/assets/cabecera.jpg`. **Es una imagen creada por el pro
 - **Paleta de la referencia**: blanco hueso/crema como "papel", negro tinta y **rojo carmesí** (pelo y ojos del personaje). Encaja con la paleta de arriba; el rojo puede ser algo más vivo en los detalles.
 - **Estilo del personaje**: mirada intensa, gesto de "uno", actitud seria y desafiante. Además de mostrar la imagen, se puede reforzar con elementos gráficos (p. ej. un "1" grande, una lente o burbuja de cristal).
 - **Lema**: **"LUCK: 1%"** (le gusta al usuario). Ya aparece en la propia imagen de cabecera (dentro de la lente), así que la cabecera se encuadra para que se vea.
-- **Aplicado** (adelantado de la Fase 3): cabecera con la imagen, fondo con trama de puntos, viñetas con borde de tinta y sombra dura, contadores en "papel" crema, cartelas de narración para los subtítulos y efecto de "sello" con destello al marcar el tipo del día. Este estilo manga sustituye al concepto "grimorio". La cabecera se puede cambiar desde la galería (botón arriba a la derecha) y restaurar a la original.
+- **Aplicado** (adelantado de la Fase 3): cabecera con la imagen, fondo con trama de puntos, viñetas con borde de tinta, contadores en "papel" crema, cartelas de narración para los subtítulos y efecto de "sello" con destello al marcar el tipo del día. Este estilo manga sustituye al concepto "grimorio". La cabecera se puede cambiar desde la galería (botón arriba a la derecha) y restaurar a la original.
 
 ### 5.4 Estilo general de la app
 
 - Tema oscuro por defecto, moderno y limpio.
 - Cada apartado tiene su propio color de acento (el de Gym es el rojo oscuro).
 - Transiciones suaves entre pantallas. Nada recargado.
+- **Base común "Tecla"** (decisión del usuario, 2026-12-23): los botones, paneles y campos de todos los apartados comparten forma, tamaño, letra y respuesta al pulsar, y cada uno pone su toque (color, borde y textura). Está en `src/styles/base.css`: las clases `tecla`, `tecla-suave`, `lamina` y `hueco-texto` se usan desde el CSS de cada apartado con `composes: … from global`, y el toque son variables por `data-module`. No incluye las cartas de Links, las celebraciones, las ventanas emergentes, las cabeceras ni las tarjetas de Inicio. La versión anterior está en la etiqueta de Git **`antes-base-comun`**. El detalle del diseño, en `DESIGN.md`.
+- **Pestañas y filtros** (2026-12-23): misma base, también en `base.css`. `carril` + `carril-opcion` para dos o tres opciones que se excluyen, `filtro-ficha` cuando hay muchas, y `opcion-elegida` para la activa. La versión anterior, ya con Tecla, está en la etiqueta **`antes-pestanas`**.
 
 ## 6. Copia de seguridad
 
@@ -236,7 +239,8 @@ Como los datos viven solo en el iPhone, la app tendrá una pantalla de **Ajustes
 animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 // estado: viendo|aldia|pendiente|terminado|abandonado
 // además: titulo, temporada, episodios, progreso, emision (RELEASING|FINISHED|…),
-//         proximo { episodio, fecha }, crunchyrollUrl, portadaUrl, portada (Blob), nota, createdAt
+//         proximo { episodio, fecha }, crunchyrollUrl, portadaUrl, portada (Blob), nota, createdAt,
+//         vistos { 'YYYY-MM-DD': n } (episodios vistos cada día, para el resumen semanal; desde el 2026-12-23)
 ```
 - Incluirlo en la copia de seguridad (sale solo, porque `backup.js` exporta todas las tablas).
 
@@ -265,6 +269,8 @@ animes: ++id, &anilistId, estado, updatedAt          // db.version(3)
 - **Misiones semanales** (`periodo: 'semana'`): al crear una misión se elige **Diaria** o **Semanal**. La semanal se marca una vez, el día que se quiera, de lunes a domingo (se guarda en `cumplidas` con la fecha de ese día), da **30 XP** (`XP_MISION_SEMANAL`, con el multiplicador de la racha de ese día) y cuenta para la racha **el domingo**: si al acabar la semana queda alguna sin hacer, ese domingo no es completo (se rompe la racha y salta la penalización). Salen en su propia ventana, "Misión semanal", con los días que quedan.
 - **Misiones con cantidad** (`tipo: 'cantidad'`): el usuario las crea como la de sueño, con **mínimo** (desde ahí cuenta como hecha), **ampliación** opcional (desde ahí da la misma XP extra que dormir 8 h), unidad y cuánto suma cada − / +. Se apuntan con botones − y + pequeños. El valor del día se guarda en `cumplidas.valor` (la de sueño antigua usaba `horas`).
 - **Agua y sueño** (Fase 9): se crean solas una vez (marca `sistema.misionesBase`). **"Beber 2 L"** es una misión normal. **"Dormir"** (`tipo: 'sueno'`) no se marca con un toque: se apuntan las **horas dormidas**; con **6,5 h** o más cuenta como hecha (no rompe la racha) y con **8 h** o más da XP extra.
+- **Resumen semanal** (2026-12-23; `resumen.js`, `ResumenSemanal.jsx`): ventana con la XP de la semana (lunes a domingo), los siete días (misiones completas y entreno) y la comparación con la anterior: entrenos, misiones, racha, episodios y gasto (con las suscripciones). Sale sola el **domingo desde las 18:00** o, si no se abre Hoshi, la próxima vez; una vez por semana entre todos los dispositivos ('sistema.resumenVisto'), nunca si la semana está vacía, y después de la penalización si la hay (`AvisoResumen.jsx`). También se abre con el enlace "Resumen semanal" de Estado, con flechas para ver otras semanas; la que está en curso se compara con los mismos días de la anterior. El gasto se compara, pero no cuenta como mejora. La versión anterior está en la etiqueta **`antes-resumen-semanal`**.
+- **Logros** (2026-12-23; `logros.js`, pantalla `/sistema/logros`): 12 series con niveles (58 medallas) de Sistema, Gym, Anime, Links, Música y Economía, con el progreso hasta el siguiente nivel y el más cercano. **No dan XP** y, como ella, se calculan con los registros: si se borra lo que dio uno, deja de contar. Se entra desde Estado, donde se ve cuántos hay y si hay nuevos ('sistema.logrosVistos'). No tienen ventana propia: las celebraciones siguen siendo las de siempre. Para añadir una serie, basta con ponerla en `cargarSeries`. La versión anterior está en la etiqueta **`antes-logros`**.
 
 ### 9.2 Números (valores iniciales, ajustables)
 - Sueño: cuenta como hecha desde **6,5 h**; **+10 XP** extra si se llega a **8 h** (también se multiplica por la racha).
@@ -283,7 +289,8 @@ misiones:   ++id, createdAt                  // plantillas: nombre, objetivo, de
 cumplidas:  ++id, &[misionId+fecha], fecha    // misión diaria hecha un día ('YYYY-MM-DD'); la de sueño guarda además `horas`
 retos:      ++id, completado, createdAt       // nombre, rango (e|d|c|b|a|s), completado, completadoEn
 // settings: 'sistema.stats' (puntos asignados), 'sistema.statsOrden' (orden en que se repartieron),
-//           'sistema.nivelVisto', 'sistema.ultimaPenalizacion'
+//           'sistema.nivelVisto', 'sistema.ultimaPenalizacion', 'sistema.resumenVisto' (lunes),
+//           'sistema.logrosVistos' (ids 'serie:nivel')
 ```
 
 ### 9.4 Estilo
@@ -346,6 +353,7 @@ canciones: ++id, tipo, estado, createdAt   // tipo: cancion|playlist; estado: pe
 
 ## 12. Inicio (definido el 2026-12-18, Fase 9)
 - Pantalla de entrada de la app (ruta `/`): **mosaico de tarjetas**, una por apartado, con la foto de su cabecera, su nombre y un **dato vivo** (p. ej. "3/5 misiones", "2 episodios por ver", "3 cartas pendientes").
+- La tarjeta de **Sistema** enseña además el **nivel** y la **racha** con su llama azul (`cargarCazador`).
 - Sustituye a la tab bar: **no hay barra inferior**. Cada apartado lleva arriba a la izquierda un botón **☆** (`shared/BotonInicio.jsx`, puesto en `Layout.jsx`) que vuelve a Inicio. La pantalla está en `src/modules/inicio/`. Los botones de volver que quedan arriba del todo llevan un margen izquierdo de 46 px para no quedar debajo de la estrella.
 - Estilo propio de Hoshi (星): cielo nocturno con estrellas, tarjetas con el color de acento de cada apartado.
 - **Cabecera** (rediseño del 2026-12-18): fecha y botón Editar arriba; en el centro, el kanji 星 dorado con un halo que late y "HOSHI" debajo en degradado blanco-dorado (sin saludo: decisión del usuario). Estrellas que parpadean y una estrella fugaz de vez en cuando. Las tarjetas entran escalonadas y les cruza un destello del color del apartado. Todo respeta `prefers-reduced-motion`.

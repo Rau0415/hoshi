@@ -23,8 +23,8 @@
 
 /* Al pulsar, la viñeta "se hunde" en la página */
 .tipo:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--ink);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
 }
 
 /* El quinto ocupa todo el ancho para que la rejilla quede cuadrada */
@@ -55,7 +55,7 @@
     transparent 4deg 12deg
   );
   border-color: var(--ink);
-  box-shadow: 4px 4px 0 var(--paper);
+  box-shadow: 0 4px 0 var(--paper);
   /* Efecto de "sello": entra grande y golpea la página */
   animation: sello 380ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
@@ -106,6 +106,5 @@
 
 .notas {
   resize: vertical;
-  border: 2px solid rgb(239 230 210 / 0.6);
-  border-radius: 3px;
 }
+

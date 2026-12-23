@@ -101,7 +101,7 @@ export default function MisionesPage() {
         <h1 className={`${sistema.brillo} ${styles.titulo}`}>Misiones diarias</h1>
       </header>
 
-      <form className={sistema.ventana} onSubmit={crear}>
+      <form className={sistema.panel} onSubmit={crear}>
         <Rotulo ayuda={AYUDA_NUEVA_MISION}>Nueva misión</Rotulo>
         <label className={styles.campoEtiqueta} htmlFor="mision-nombre">Nombre</label>
         <input
@@ -162,7 +162,7 @@ export default function MisionesPage() {
         <button className={`${sistema.boton} ${styles.enviar}`} disabled={!puedeCrear}>Añadir</button>
       </form>
 
-      <div className={sistema.ventana}>
+      <div className={sistema.panel}>
         <Rotulo ayuda={AYUDA_MISIONES}>Misiones</Rotulo>
         {misiones?.length === 0 && <p className={sistema.vacio}>[Aún no tienes misiones diarias.]</p>}
         <ul className={styles.lista}>

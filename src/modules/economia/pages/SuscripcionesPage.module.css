@@ -89,23 +89,15 @@
 }
 
 .periodo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  composes: carril from global;
 }
 
 .opcion {
-  min-height: 44px;
-  font-weight: 600;
-  color: #cdeffc;
-  border: 1px solid rgb(94 200 240 / 0.3);
-  border-radius: 12px;
+  composes: carril-opcion from global;
 }
 
 .elegida {
-  color: #062030;
-  background: var(--accent-economia);
-  border-color: var(--accent-economia);
+  composes: opcion-elegida from global;
 }
 
 .etiquetaCampo {

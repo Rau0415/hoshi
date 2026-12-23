@@ -49,13 +49,11 @@
   padding: 10px 16px 24px;
 }
 
-/* Panel como una página de grimorio: papel oscuro con filete dorado */
+/* (La base común está en styles/base.css.) Panel como una página de grimorio: papel oscuro con filete dorado */
 .panel {
+  composes: lamina from global;
   padding: 16px;
-  border-radius: 16px;
   background: rgb(24 40 33 / 0.78);
-  border: 1px solid rgb(232 199 122 / 0.28);
-  box-shadow: inset 0 0 0 4px rgb(14 23 19 / 0.6), inset 0 0 0 5px rgb(232 199 122 / 0.12), 0 8px 22px rgb(0 0 0 / 0.3);
 }
 
 .rotulo {
@@ -68,53 +66,15 @@
 }
 
 .boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 18px;
-  font-weight: 700;
-  color: #0f1d16;
-  background: var(--accent-calendario);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 #5f8e72;
-}
-
-.boton:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #5f8e72;
-}
-
-.boton:disabled {
-  opacity: 0.45;
+  composes: tecla from global;
 }
 
 .secundario {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 14px;
-  font-weight: 600;
-  color: #dfe9e2;
-  border: 1px solid rgb(168 213 186 / 0.35);
-  border-radius: 12px;
+  composes: tecla-suave from global;
 }
 
 .campo {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  font-size: 17px;
-  color: #eef4ef;
-  background: rgb(0 0 0 / 0.25);
-  border: 1px solid rgb(168 213 186 / 0.3);
-  border-radius: 12px;
-}
-
-.campo:focus {
-  outline: none;
-  border-color: var(--accent-calendario);
+  composes: hueco-texto from global;
 }
 
 .vacio {

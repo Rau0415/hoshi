@@ -66,7 +66,7 @@ export default function RetosPage() {
         <h1 className={`${sistema.brillo} ${styles.titulo}`}>Retos</h1>
       </header>
 
-      <form className={sistema.ventana} onSubmit={crear}>
+      <form className={sistema.panel} onSubmit={crear}>
         <Rotulo ayuda={AYUDA_NUEVO_RETO}>Nuevo reto</Rotulo>
         <label className={styles.campoEtiqueta} htmlFor="reto-nombre">Reto</label>
         <input
@@ -96,14 +96,14 @@ export default function RetosPage() {
         <button className={`${sistema.boton} ${styles.enviar}`} disabled={!nombre.trim()}>Añadir</button>
       </form>
 
-      <div className={sistema.ventana}>
+      <div className={sistema.panel}>
         <Rotulo ayuda={AYUDA_RETOS}>Activos</Rotulo>
         {pendientes.length === 0 && <p className={sistema.vacio}>[No tienes retos activos.]</p>}
         <ul className={styles.lista}>{pendientes.map(fila)}</ul>
       </div>
 
       {completados.length > 0 && (
-        <div className={sistema.ventana}>
+        <div className={sistema.panel}>
           <Rotulo icono="✓">Completados</Rotulo>
           <ul className={styles.lista}>{completados.map(fila)}</ul>
         </div>

@@ -76,3 +76,11 @@ export const AYUDA_NUEVO_RETO = (
     <p>XP por dificultad: {retos}.</p>
   </>
 );
+
+export const AYUDA_LOGROS = (
+  <>
+    <p>Cada medalla es un nivel. Se consiguen solas al usar Hoshi y <strong>no dan XP</strong>: son tu colección.</p>
+    <p>Se calculan con tus datos: si borras lo que dio un logro, deja de contar.</p>
+    <p><strong>Músculos en rango S</strong> usa tu récord, y <strong>Rango de cazador</strong>, tu nivel actual.</p>
+  </>
+);

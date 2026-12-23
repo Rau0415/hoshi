@@ -27,7 +27,7 @@ export const CAMPO_UNICO = { animes: 'anilistId', links: 'numero' };
 
 // Datos automáticos: si solo difieren en esto, no se considera un choque que haya que enseñar
 const SIN_IMPORTANCIA = new Set([
-  'createdAt', 'updatedAt', 'desde', 'proximo', 'emision', 'episodios', 'portadaUrl', 'crunchyrollUrl', 'temporada',
+  'createdAt', 'updatedAt', 'desde', 'proximo', 'emision', 'episodios', 'portadaUrl', 'crunchyrollUrl', 'temporada', 'vistos',
 ]);
 // (en cumplidas, la fecha solo puede variar en las semanales: hecha el martes o el miércoles, da igual)
 export const campoImporta = (campo, tabla) =>

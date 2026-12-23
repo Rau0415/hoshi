@@ -1,7 +1,7 @@
 // Pantalla principal del Sistema: estado del cazador, misión diaria, misiones semanales,
 // estadísticas y retos. Aquí también salen las ventanas de LEVEL UP / LEVEL DOWN,
 // de rango y de misión diaria completada.
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
@@ -30,6 +30,7 @@ import {
   subirStat,
   xpReto,
 } from '../data.js';
+import { cargarLogros, cargarLogrosVistos } from '../logros.js';
 import Racha from '../components/Racha.jsx';
 import MisionCompletada from '../components/MisionCompletada.jsx';
 import { AYUDA_ESTADO, AYUDA_MISIONES, AYUDA_RETOS, AYUDA_SEMANALES, AYUDA_STATS } from '../ayudas.jsx';
@@ -44,6 +45,8 @@ import sistema from '../sistema.module.css';
 import avisos from '../components/Avisos.module.css';
 import styles from './EstadoPage.module.css';
 
+const ResumenSemanal = lazy(() => import('../components/ResumenSemanal.jsx'));
+
 export default function EstadoPage() {
   const hoy = claveHoy();
   const estado = useLiveQuery(cargarEstado);
@@ -54,6 +57,10 @@ export default function EstadoPage() {
   const semanaHechas = useLiveQuery(() => cargarSemanalesHechas(hoy), [hoy]);
   const hechas = useLiveQuery(() => cargarCumplidas(hoy), [hoy]);
   const retos = useLiveQuery(cargarRetos);
+  const logros = useLiveQuery(async () => {
+    const [l, vistos] = await Promise.all([cargarLogros(), cargarLogrosVistos()]);
+    return { hechos: l.conseguidos.length, total: l.total, nuevos: vistos ? l.conseguidos.filter((id) => !vistos.includes(id)).length : 0 };
+  });
   // Cantidades apuntadas hoy en las misiones con cantidad (sueño y las del usuario)
   const cantidades = useLiveQuery(() => cargarCantidades(hoy), [hoy]);
 
@@ -63,6 +70,8 @@ export default function EstadoPage() {
   const [bajada, setBajada] = useState(null);
   // Misión diaria recién completada: { xp, mult, racha }
   const [completada, setCompletada] = useState(null);
+  // Resumen semanal abierto a mano (los domingos sale solo: ver AvisoResumen)
+  const [verResumen, setVerResumen] = useState(false);
   // Mientras hay una ventana de nivel abierta no se vuelve a comprobar
   const avisando = useRef(false);
 
@@ -143,11 +152,17 @@ export default function EstadoPage() {
     <>
       <SistemaHeader />
 
+      {verResumen && (
+        <Suspense fallback={null}>
+          <ResumenSemanal inicial={semanaDe(hoy).lunes} onCerrar={() => setVerResumen(false)} />
+        </Suspense>
+      )}
+
       <div className={styles.pagina} data-pagina="dos">
         {/* En el PC son dos columnas; en el iPhone, una sola con el orden de siempre (`order` en el CSS) */}
         <div data-columna className={styles.columnaEstado}>
         {/* ---------- Estado ---------- */}
-        <section className={sistema.ventana}>
+        <section className={sistema.panel}>
           <Rotulo ayuda={AYUDA_ESTADO}>Estado</Rotulo>
           <div className={styles.estado}>
             <div>
@@ -177,10 +192,17 @@ export default function EstadoPage() {
             <div><dt>Retos</dt><dd>{estado.desglose.retos}</dd></div>
             <div><dt>Racha</dt><dd><Racha dias={estado.racha} /></dd></div>
           </dl>
+          <div className={styles.enlaces}>
+            <button className={sistema.enlace} onClick={() => setVerResumen(true)}>Resumen semanal</button>
+            <Link to="logros" className={sistema.enlace}>
+              Logros{logros && ` ${logros.hechos}/${logros.total}`}
+              {logros?.nuevos > 0 && <span className={styles.nuevos}>{logros.nuevos} {logros.nuevos === 1 ? 'nuevo' : 'nuevos'}</span>}
+            </Link>
+          </div>
         </section>
 
         {/* ---------- Estadísticas ---------- */}
-        <section className={sistema.ventana}>
+        <section className={sistema.panel}>
           <Rotulo ayuda={AYUDA_STATS}>Estadísticas</Rotulo>
           <ul className={styles.stats}>
             {estado.stats.map((s) => (
@@ -208,7 +230,7 @@ export default function EstadoPage() {
 
         <div data-columna className={styles.columnaMisiones}>
         {/* ---------- Misión diaria ---------- */}
-        <section className={sistema.ventana}>
+        <section className={sistema.panel}>
           <Rotulo ayuda={AYUDA_MISIONES}>Misión diaria</Rotulo>
           {misiones.length === 0 ? (
             <>
@@ -286,7 +308,7 @@ export default function EstadoPage() {
 
         {/* ---------- Misiones semanales ---------- */}
         {semanales.length > 0 && (
-          <section className={sistema.ventana}>
+          <section className={sistema.panel}>
             <Rotulo ayuda={AYUDA_SEMANALES}>Misión semanal</Rotulo>
             <p className={styles.llegada}>
               {(() => {
@@ -328,7 +350,7 @@ export default function EstadoPage() {
         )}
 
         {/* ---------- Retos ---------- */}
-        <section className={sistema.ventana}>
+        <section className={sistema.panel}>
           <Rotulo ayuda={AYUDA_RETOS}>Retos</Rotulo>
           {pendientes.length === 0 ? (
             <p className={sistema.vacio}>[No tienes retos activos.]</p>

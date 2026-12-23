@@ -16,58 +16,23 @@
 
 /* Caja color papel de carta, con doble borde */
 .papel {
-  position: relative;
+  composes: lamina from global;
   color: #1a1a1a;
   background: #f1ecdc;
-  border: 3px solid #f1ecdc;
-  outline: 1.5px solid #7a7465;
-  outline-offset: -7px;
-  border-radius: 6px;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+  /* Los botones suaves, en tinta sobre el papel */
+  --suave-letra: #1a1a1a;
+  --suave-borde: #7a7465;
+  --suave-fondo: rgb(255 255 255 / 0.35);
 }
 
 /* Botón principal: verde Gon */
 .boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 18px;
-  font-weight: 700;
-  color: #06160c;
-  background: var(--accent-links);
-  border-radius: 10px;
-  box-shadow: 0 3px 0 #1d5e30;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.boton:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #1d5e30;
-}
-
-.boton:disabled {
-  opacity: 0.45;
+  composes: tecla from global;
 }
 
 /* Botón secundario: oscuro con borde */
 .secundario {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 16px;
-  font-weight: 600;
-  color: #e9f3e6;
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(233 243 230 / 0.25);
-  border-radius: 10px;
-}
-
-.secundario:active {
-  background: rgb(255 255 255 / 0.12);
+  composes: tecla-suave from global;
 }
 
 .peligro {
@@ -77,18 +42,7 @@
 
 /* Campo de texto */
 .campo {
-  width: 100%;
-  min-height: 48px;
-  padding: 8px 12px;
-  color: #1a1a1a;
-  background: #fbfaf6;
-  border: 2px solid #7a7465;
-  border-radius: 8px;
-  outline: none;
-}
-
-.campo:focus {
-  border-color: var(--accent-links);
+  composes: hueco-texto from global;
 }
 
 /* Título con trazo, al estilo del logo de la serie */

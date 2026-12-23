@@ -79,8 +79,7 @@ rounded:
   campo: "10px"
   control: "12px"
   base: "14px"
-  cristal: "18px"
-  slime: "22px"
+  panel: "18px"
   pastilla: "999px"
 spacing:
   xs: "4px"
@@ -93,30 +92,31 @@ components:
   button-gym:
     backgroundColor: "{colors.gym-carmesi}"
     textColor: "{colors.crema}"
-    rounded: "{rounded.tinta}"
-    height: "56px"
+    rounded: "{rounded.base}"
+    padding: "0 18px"
+    height: "48px"
   button-anime:
     backgroundColor: "{colors.anime}"
     textColor: "#0a1030"
-    rounded: "{rounded.pastilla}"
+    rounded: "{rounded.base}"
     padding: "0 18px"
-    height: "44px"
+    height: "48px"
   button-sistema:
-    backgroundColor: "rgb(30 90 180 / 0.25)"
-    textColor: "#e6f7ff"
-    rounded: "{rounded.tinta}"
-    padding: "0 14px"
+    backgroundColor: "{colors.sistema}"
+    textColor: "#021022"
+    rounded: "{rounded.base}"
+    padding: "0 18px"
     height: "48px"
   button-links:
     backgroundColor: "{colors.links}"
     textColor: "#06160c"
-    rounded: "{rounded.campo}"
+    rounded: "{rounded.base}"
     padding: "0 18px"
     height: "48px"
   button-musica:
     backgroundColor: "{colors.musica}"
     textColor: "#0f1a08"
-    rounded: "24px"
+    rounded: "{rounded.base}"
     padding: "0 18px"
     height: "48px"
   button-economia:
@@ -128,15 +128,15 @@ components:
   button-calendario:
     backgroundColor: "{colors.calendario}"
     textColor: "#0f1d16"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.base}"
     padding: "0 18px"
     height: "48px"
   button-ajustes:
     backgroundColor: "{colors.ajustes}"
     textColor: "#10140f"
-    rounded: "{rounded.control}"
-    padding: "0 16px"
-    height: "50px"
+    rounded: "{rounded.base}"
+    padding: "0 18px"
+    height: "48px"
   boton-inicio:
     backgroundColor: "rgb(0 0 0 / 0.45)"
     rounded: "50%"
@@ -162,7 +162,7 @@ Hoshi no debe parecer una app genérica (tarjetas grises iguales y un solo color
 - Tema oscuro siempre; cada apartado tiene su propia noche, no un negro común.
 - Un acento por apartado, que tiñe botones, bordes, foco y su tarjeta en Inicio.
 - Títulos muy grandes en Bebas Neue sobre fotos que se funden con el fondo.
-- Botones y paneles emparentados, con el toque de su mundo en el color, el borde y la textura (dirección; hoy cada apartado tiene los suyos).
+- Botones y paneles emparentados, con el toque de su mundo en el color, el borde y la textura.
 - El movimiento es ambiente en los fondos y espectáculo solo en los logros.
 
 ## Colors
@@ -210,7 +210,7 @@ Escala de rangos, compartida por Sistema y las marcas de Gym: **E** gris (#b7c3d
 **Display Font:** Bebas Neue (con Oswald, Impact)
 **Body Font:** Inter (con system-ui)
 
-Bebas Neue, alta y estrecha, pone la voz de cartel, de portada y de rótulo; Inter se ocupa de todo lo que hay que leer o tocar. Las dos van dentro de la app para que funcionen sin conexión (Inter en 400 y 600).
+Bebas Neue, alta y estrecha, pone la voz de cartel, de portada y de rótulo; Inter se ocupa de todo lo que hay que leer o tocar. Las dos van dentro de la app para que funcionen sin conexión (Inter en 400, 600 y 700).
 
 ### Hierarchy
 - **Display** (400, 56 a 64px en el iPhone y 84px en el PC, interlineado 1): el nombre del apartado sobre la foto de cabecera.
@@ -240,26 +240,23 @@ Bebas Neue, alta y estrecha, pone la voz de cartel, de portada y de rótulo; Int
 
 ## Elevation & Depth
 
-La profundidad depende del material. No hay una escala única de sombras: cada mundo tiene una forma propia de separarse del fondo, y dentro de él siempre es la misma.
+Los botones comparten el canto y los paneles, una sombra suave (`0 8px 22px rgb(0 0 0 / 0.3)`). Encima, cada mundo añade la luz de su material.
 
 ### Shadow Vocabulary
-- **Tinta** (`4px 4px 0 #0a0a0a`, o en carmesí o papel): sombra dura y sin difuminar de Gym.
-- **Cristal** (`0 10px 30px rgb(0 0 0 / 0.35)` con `blur(14px)`): paneles de Anime. En Música, `0 8px 24px rgb(0 0 0 / 0.35)` con `blur(10px)`.
-- **Luz de ventana** (`0 0 14px rgb(60 160 255 / 0.35), inset 0 0 22px rgb(60 160 255 / 0.12)`): ventanas del Sistema.
-- **Canto** (`0 3px 0` en el tono oscuro del acento): botones principales de Links, Economía y Calendario.
-- **Halo** (`0 0 18px` en el acento, al 30 o 35 %): botones principales de Anime, Música y Ajustes.
+- **Canto** (`0 4px 0 var(--tecla-canto)`, el tono oscuro del acento): botones principales de todos los apartados. En los secundarios, 3px y más suave.
+- **Tinta:** sombra dura y sin difuminar, solo en las cartelas y los contadores de Gym.
+- **Cristal:** desenfoque del fondo en los paneles de Anime (`blur(14px)`) y Música (`blur(10px)`).
+- **Luz de ventana** (`0 0 14px rgb(60 160 255 / 0.35), inset 0 0 22px rgb(60 160 255 / 0.12)`): paneles y ventanas del Sistema.
 - **Tarjeta de Inicio** (`0 6px 18px #0008`): flota sobre el cielo; al arrastrarla, `0 18px 40px #000c` con halo del acento.
 
 ### Named Rules
-**The Un Material Rule.** Un apartado no mezcla sistemas de sombra: donde hay tinta no hay cristal, y donde hay luz de ventana no hay canto.
+**The Un Material Rule.** El canto es de todos; el resto de efectos no se mezcla: donde hay tinta no hay cristal, y donde hay cristal no hay luz de ventana.
 
 ## Shapes
 
-La esquina también cuenta de qué mundo es cada cosa: **casi recta** (3px) en Gym y Sistema, que son viñeta y ventana; **media** (10 a 16px) en Links, Calendario y Ajustes; y **muy redonda** (16 a 24px, o pastilla) en Anime, Música y Economía.
+Botones, campos y paneles comparten esquina en toda la app: 14px los dos primeros y 18px los paneles. Quedan casi rectas (3px) las ventanas emergentes del Sistema y las cartelas de Gym. Los filtros y las pestañas usan la misma esquina de 14px.
 
 El borde es parte del dibujo: de 2px en crema o tinta en Gym, luminoso y con dos esquinas marcadas en Sistema, papel con doble filete en Links, filete dorado interior en Calendario y tiza discontinua (1.5px) en Ajustes. El resto usa un borde fino del acento, muy transparente.
-
-**Dirección:** en botones y paneles, estas diferencias de esquina se acercarán a una forma común (ver Components). La esquina deja de ser lo que distingue a cada mundo; lo hacen el color, el borde y la textura.
 
 Las fotos se funden con el fondo por abajo, en la cabecera, o por la izquierda, en el PC. Los círculos quedan para la estrella de Inicio, los botones de cerrar y los retratos.
 
@@ -267,37 +264,46 @@ Las fotos se funden con el fondo por abajo, en la cabecera, o por la izquierda, 
 
 Parecidos entre sí, pero con su toque.
 
-**The Misma Familia Rule.** Decisión del usuario (2026-12-23) para futuras mejoras: todos los botones y paneles comparten una base (misma forma, mismo tamaño y misma respuesta al pulsar), y cada apartado pone su toque en el color, el borde y la textura. Los valores de esa base están por decidir con el usuario.
+**The Misma Familia Rule.** Decisión del usuario (2026-12-23): todos los botones y paneles comparten una base (misma forma, mismo tamaño y misma respuesta al pulsar), y cada apartado pone su toque en el color, el borde y la textura. La base se llama **Tecla** y está en `src/styles/base.css` (`tecla`, `tecla-suave`, `lamina` y `hueco-texto`); cada apartado la usa con `composes` y solo cambia sus variables:
 
-Lo que sigue describe **cómo están hoy** en el código, donde cada apartado tiene su propia forma. Sirve de punto de partida, no de meta.
+- **Botón:** 48px de alto como mínimo, esquinas de 14px, Inter 600 a 16px en todos los apartados. El principal va en el acento con un canto de 4px debajo, en su tono oscuro; el secundario, casi transparente, con borde de 1.5px y canto de 3px más suave. Al pulsar, el botón baja y el canto se acorta.
+- **Panel:** esquinas de 18px, 16px de relleno y borde de 1.5px (2px en Gym).
+- **Campo:** 48px de alto, esquinas de 14px y fondo hundido.
+- **El toque de cada apartado:** trama y rayado en Gym, estrellas y degradado a lavanda en Anime, esquinas luminosas y rayas en Sistema, papel con doble filete en Links, lluvia en Música, brillo de slime en Economía, filete dorado en Calendario y tiza discontinua en Ajustes.
+- **Fuera de la base:** cartas de Links, celebraciones, ventanas emergentes, cabeceras y tarjetas de Inicio.
 
 ### Buttons
-Cada mundo responde al dedo a su manera, y siempre responde.
-- **Tamaño:** 44px de alto como mínimo; los principales, de 44 a 56px.
-- **Gym:** carmesí con borde de tinta y sombra dura de papel (3px), en Bebas Neue. Al pulsar se hunde en la página (`translate(3px, 3px)` y la sombra baja a 1px).
-- **Links, Economía y Calendario:** color plano con canto. Al pulsar baja 2px y el canto se queda en 1px.
-- **Anime, Música y Ajustes:** pastilla o esquina suave con halo. Al pulsar encoge (`scale(0.96)` o `0.97`). El de Anime va de azul cielo a lavanda.
-- **Sistema:** transparente, con borde luminoso y mayúsculas espaciadas. Al pulsar encoge a 0.98 y se llena de azul.
-- **Secundario:** el mismo tamaño con fondo casi transparente y borde fino del acento.
+- **Principal:** acento con la textura del apartado y canto. Al pulsar baja 3px y el canto se queda en 1px.
+- **Secundario:** la misma forma, casi transparente. Al pulsar baja 2px.
 - **Ratón y teclado (PC):** al pasar por encima aclara (`brightness(1.15)`); el foco es un contorno de 2px del acento aclarado, separado 2px.
-- **Desactivado:** opacidad de 0.4 a 0.5.
+- **Desactivado:** opacidad de 0.45.
+- **Crunchyroll:** la misma tecla en naranja.
+- **Controles pequeños:** los − y + de las misiones conservan su tamaño (22px).
+
+### Tabs / Filters
+Base común en `src/styles/base.css` (decisión del usuario, 2026-12-23). La opción elegida (`opcion-elegida`) es siempre una tecla levantada: color y textura del apartado, con canto de 2px.
+- **Carril** (`carril`, `carril-opcion`): dos o tres opciones que se excluyen, en un hueco hundido. Pestañas de Economía y Música, periodo en Gym y Economía, y tipos en Sistema y Calendario.
+- **Ficha** (`filtro-ficha`): muchas opciones, sueltas y en fila. Filtros y estados de Anime, y categorías de Links, donde cada una conserva su color.
+- **Tamaño y texto:** 44px de alto como mínimo; las no elegidas van en un tono claro del apartado, nunca con opacidad.
+- **Rejillas aparte:** los tipos de entreno, las categorías de gasto, los emojis y la dificultad de los retos conservan su propio dibujo.
 
 ### Chips
 - **Rango:** placa de 26px con la letra en Bebas Neue y el borde del mismo color; la S, además, brilla.
 - **Episodio nuevo:** pastilla lavanda de 11px que late despacio.
 
 ### Cards / Containers
-- **Viñeta (Gym):** carbón con rayado diagonal, borde crema de 2px y sombra de tinta; en versión papel, crema con trama roja en la esquina.
-- **Cristal (Anime, Música):** translúcido y desenfocado, con borde de 1px.
+- **Viñeta (Gym):** carbón con rayado diagonal, borde crema de 2px; en versión papel, crema con trama roja en la esquina.
+- **Cristal (Anime, Música):** translúcido y desenfocado; con estrellas en Anime y lluvia en Música.
 - **Ventana (Sistema):** degradado azul casi negro, borde luminoso y dos esquinas brillantes.
-- **Slime (Economía):** translúcido, 22px de radio y un brillo suave arriba.
+- **Slime (Economía):** translúcido, con un brillo suave arriba.
 - **Grimorio (Calendario):** papel verde oscuro con filete dorado interior.
 - **Pizarra (Ajustes):** casi transparente, con borde de tiza discontinuo.
-- **Relleno:** 14 o 16px.
+- **Carta (Links):** papel claro con doble filete.
+- **Relleno:** 16px en los paneles principales.
 
 ### Inputs / Fields
-- **Forma:** la de su mundo, con 44 o 48px de alto, fondo hundido y borde fino. En Links son de papel claro con texto oscuro.
-- **Foco:** el borde pasa al acento; Anime y Economía añaden un anillo de 3px, y Sistema, un brillo.
+- **Forma:** 48px de alto, esquinas de 14px, fondo hundido y borde de 1.5px. En Links y en el papel de Gym son de papel claro con texto oscuro.
+- **Foco:** el borde pasa al acento, con un anillo de 3px al 25 %.
 
 ### Navigation
 - **iPhone:** sin barra inferior. Una estrella ☆ fija arriba a la izquierda (círculo de 44px, negro al 45 %, borde del acento) vuelve a Inicio y se esconde si hay una ventana abierta.

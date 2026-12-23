@@ -3,7 +3,7 @@
 import { format } from 'date-fns';
 import { db } from '../../db/db.js';
 import { episodiosEmitidos } from '../anime/data.js';
-import { cargarCumplidas, cargarMisiones, claveHoy, esSemanal } from '../sistema/data.js';
+import { cargarCumplidas, cargarEstado, cargarMisiones, claveHoy, esSemanal } from '../sistema/data.js';
 import { cargarMes, claveMes, formatoEuros } from '../economia/data.js';
 import { cargarProximas, cuentaAtras } from '../calendario/data.js';
 
@@ -48,6 +48,12 @@ export async function cargarResumen() {
     })(),
     ajustes: 'Copia de seguridad',
   };
+}
+
+/** Nivel y racha, para la tarjeta de Sistema. */
+export async function cargarCazador() {
+  const { nivel, racha } = await cargarEstado();
+  return { nivel, racha };
 }
 
 // ---------- Orden y apartados ocultos (modo editar de Inicio) ----------

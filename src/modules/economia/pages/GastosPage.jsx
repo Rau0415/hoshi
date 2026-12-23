@@ -119,7 +119,7 @@ export default function GastosPage() {
               </button>
             </>
           ) : (
-            <button className={economia.secundario} onClick={() => setEditandoPresupuesto('')}>
+            <button className={`${economia.secundario} ${styles.ponerPresupuesto}`} onClick={() => setEditandoPresupuesto('')}>
               Poner presupuesto mensual
             </button>
           )}

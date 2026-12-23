@@ -8,7 +8,7 @@ import { xpMarcas } from '../gym/marcas.js';
 // ---------- Fechas ----------
 
 const claveDia = (fecha) => format(fecha, 'yyyy-MM-dd');
-export const claveHoy = () => claveDia(new Date());
+export const claveHoy = (fecha = new Date()) => claveDia(fecha);
 const claveAyer = () => claveDia(subDays(new Date(), 1));
 
 // ---------- Números del Sistema (CLAUDE.md, sección 9.2) ----------
@@ -365,6 +365,7 @@ export async function cargarEstado() {
   let rachaPrevia = 0; // días completos seguidos hasta el día anterior
   let xpHoy = 0;
   let multHoy = 1;
+  const dias = new Map(); // lo de cada día, para el resumen semanal: { xp, hechas, completo, racha }
   if (fechas.length) {
     for (let d = parseISO(fechas[0]); claveDia(d) <= hoy; d = addDays(d, 1)) {
       const fecha = claveDia(d);
@@ -383,6 +384,8 @@ export async function cargarEstado() {
         xpHoy = xp;
         multHoy = mult;
       }
+      // Hoy, mientras no esté completo, la racha de ayer sigue viva
+      dias.set(fecha, { xp, hechas: hechas.length, completo, racha: completo ? rachaPrevia + 1 : fecha === hoy ? rachaPrevia : 0 });
       rachaPrevia = completo ? rachaPrevia + 1 : 0;
     }
   }
@@ -415,8 +418,17 @@ export async function cargarEstado() {
     // Multiplicador que se aplica hoy (sigue vivo aunque hoy aún no esté completo)
     multiplicadorHoy: multHoy,
     xpHoy,
+    dias,
   };
 }
+
+// ---------- Resumen semanal ----------
+
+const CLAVE_RESUMEN = 'sistema.resumenVisto';
+
+/** Lunes de la última semana cuyo resumen ya salió solo ('' si ninguno). */
+export const cargarResumenVisto = async () => (await db.settings.get(CLAVE_RESUMEN))?.value ?? '';
+export const guardarResumenVisto = (lunes) => db.settings.put({ key: CLAVE_RESUMEN, value: lunes });
 
 // ---------- Avisos: subida de nivel y penalización ----------
 
