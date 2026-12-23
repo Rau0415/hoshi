@@ -8,7 +8,7 @@ import styles from './SistemaHeader.module.css';
 export default function SistemaHeader() {
   return (
     <header className={styles.cabecera} data-cabecera>
-      <FotoCabecera movil={dagas} pc={bannerJinwoo} encuadrePC="50% 42%" className={styles.imagen} />
+      <FotoCabecera movil={dagas} pc={bannerJinwoo} encuadrePC="50% 50%" className={styles.imagen} />
       <div className={styles.fundido} aria-hidden="true" />
       <div className={styles.contenido} data-titulo>
         <p className={styles.aviso}>[ Has sido elegido como Jugador ]</p>

@@ -4,7 +4,7 @@ import lucyLuna from './assets/lucy-luna.jpg';
 import bannerLucy from './assets/banner-lucy.jpg';
 
 // Fotos de la cabecera: la del móvil y la del PC (Lucy con la Tierra al fondo)
-export const FOTO_CABECERA = { movil: lucyLuna, encuadre: 'center 40%', pc: bannerLucy, encuadrePC: '50% 30%' };
+export const FOTO_CABECERA = { movil: lucyLuna, encuadre: 'center 40%', pc: bannerLucy, encuadrePC: '100% 50%' };
 
 // Foto y texto para cada lista vacía (la misma foto, con distintos encuadres)
 export const VACIOS = {

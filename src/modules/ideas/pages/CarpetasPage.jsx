@@ -42,7 +42,7 @@ export default function CarpetasPage() {
   return (
     <>
       <header className={styles.cabecera} data-cabecera>
-        <FotoCabecera movil={riyo} encuadre="50% 30%" pc={bannerRiyo} encuadrePC="50% 43%" className={styles.imagen} />
+        <FotoCabecera movil={riyo} encuadre="50% 30%" pc={bannerRiyo} encuadrePC="100% 50%" className={styles.imagen} />
         <div className={styles.fundido} aria-hidden="true" />
         <div className={styles.contenido} data-titulo>
           <h1 className={`${ideas.titulo} ${styles.titulo}`}>Ideas</h1>
