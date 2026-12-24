@@ -104,6 +104,11 @@
   background: var(--accent);
 }
 
+/* Hueco de la última fila (solo en el PC) */
+.nueva {
+  display: none;
+}
+
 /* ---------- PC: filas de viñetas cortadas en vertical ---------- */
 @media (min-width: 1000px) {
   .pagina {
@@ -128,9 +133,9 @@
   }
 
   .vineta {
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
-    height: clamp(220px, 29vh, 300px);
+    height: clamp(260px, 34vh, 360px);
   }
 
   .vineta + .vineta {
@@ -149,6 +154,39 @@
 
   .nombre {
     font-size: 42px;
+  }
+
+  /* Con más altura, la sombra solo hace falta abajo: así se ve el dibujo */
+  .dentro::after {
+    background:
+      linear-gradient(to top, rgb(8 11 15 / 0.92) 4%, rgb(8 11 15 / 0.55) 26%, transparent 50%),
+      linear-gradient(to top, color-mix(in srgb, var(--color) 40%, transparent), transparent 36%);
+  }
+
+  .nueva {
+    --color: var(--accent);
+    display: block;
+    background: rgb(243 234 216 / 0.32);
+  }
+
+  .nueva .dentro {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    font: 700 17px/1.2 var(--font-body);
+    color: var(--opcion-letra);
+    /* Trama de manga */
+    background: radial-gradient(circle, rgb(230 217 53 / 0.13) 1.6px, transparent 2px) 0 0 / 11px 11px, #12171e;
+  }
+
+  .nueva .dentro::after {
+    display: none;
+  }
+
+  .mas {
+    font: 400 60px/0.8 var(--font-display);
+    color: var(--accent);
   }
 
   .vineta:hover {

@@ -69,7 +69,7 @@ export default function CarpetasPage() {
         )}
 
         {!buscando ? (
-          <Vinetas carpetas={vinetas} />
+          <Vinetas carpetas={vinetas} onNueva={() => setCreando(true)} />
         ) : resultados?.length === 0 ? (
           <div className={ideas.vacio}>
             <img src={enjin} alt="" />
